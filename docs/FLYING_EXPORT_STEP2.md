@@ -155,3 +155,11 @@ The user subsequently authorized realistic spending rather than a fixed total li
 The first guarded search found no eligible host under the temporarily tightened $0.30/hour ceiling; no offer was selected and no rental was created. The ceiling returned to the original $0.35/hour. Search rejection is recorded as zero cost only when canonical metadata confirms no selected offer and no created instance; uncertain creation still blocks retries.
 
 Final local format verification reproduced the upstream NumPy-int64 checkpoint step. Recovery now allows precisely that scalar encoding while retaining restricted tensor loading; its checkpoint round-trip test uses the actual step type. A just-provisioned rental was cancelled before fitting when this compatibility gap was caught, with verified destruction and approximately $0.0057 rental cost.
+
+## First guard runtime failure and corrected preflight
+
+Run `vast-20261129T023145Z-31499-dc4f69` stopped at the first speed check because the diagnostic JSON payload contained the trainer's NumPy int64 step. This was our instrumentation error, not a measured speed rejection or a quality-gate result. The rental was verified destroyed; estimated cost $0.2060 and campaign spend $2.8265. No completed checkpoint or additional paired cache was produced.
+
+The hook now normalizes the step to a Python int at entry. Regression tests invoke both passing and rejecting windows with np.arange/np.int64, matching the pinned trainer. A new preflight runs the actual guard in the trainer environment, tests both decisions and receipt serialization with synthetic timings, and must succeed before archive download. Synthetic timings validate instrumentation only, not GPU performance. Source/model settings and quality gates remain fixed.
+
+The failed run's first 500 fitting updates took about 28 seconds after the initial warmup, versus about 193 seconds on the earlier slow attempt. This supports improvement from the new host and thread settings together, without isolating either cause or proving later-stage speed.

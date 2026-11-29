@@ -27,16 +27,17 @@ def test_final_checkpoint_roundtrip_identity_and_corruption(tmp_path):
 
 
 def test_speed_guard_rejects_slow_updates_and_records_gpu_diagnostics(tmp_path,monkeypatch):
+    import numpy as np
     from unrealityview.runtime import fitting_guard as g
     monkeypatch.setenv('UNREALITY_MAX_FIT_STEP_SECONDS','.25');target=tmp_path/'speed.json';monkeypatch.setenv('UNREALITY_FIT_SPEED_FILE',str(target))
     monkeypatch.setattr(g.subprocess,'run',lambda *a,**k:SimpleNamespace(stdout='3090, 20%, low clocks'))
     g._samples.clear();moments=iter(i*.8 for i in range(0,1001,100));monkeypatch.setattr(g.time,'monotonic',lambda:next(moments))
-    for step in range(0,1000,100):g.check_fitting_speed(step)
-    with pytest.raises(RuntimeError,match='FIT_SPEED_REJECTED'):g.check_fitting_speed(1000)
+    for step in np.arange(0,1000,100):g.check_fitting_speed(step)
+    with pytest.raises(RuntimeError,match='FIT_SPEED_REJECTED'):g.check_fitting_speed(np.int64(1000))
     r=json.loads(target.read_text());assert not r['passed'] and r['median_wall_seconds_per_update']==pytest.approx(.8)
     assert 'gpu_telemetry' in r
     g._samples.clear();moments=iter(i*.1 for i in range(0,1001,100));monkeypatch.setattr(g.time,'monotonic',lambda:next(moments))
-    for step in range(0,1001,100):g.check_fitting_speed(step)
+    for step in np.arange(0,1001,100):g.check_fitting_speed(step)
     assert json.loads(target.read_text())['passed'];g._samples.clear()
 
 
