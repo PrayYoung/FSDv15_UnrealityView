@@ -57,8 +57,14 @@ def run(chunk_id,output):
             extraction=extract(archive,native,[seq],spec,verified=True);extraction['validated_frames']=validate_native_scene(native,seq)
             atomic_json(scene_output/'extraction.json',extraction)
             atomic_json(output/'progress.json',dict(stage='teacher_fit',chunk=chunk_id,scene=seq))
-            training_env={**env,'UNREALITY_PROGRESS_FILE':str(scene_output/'optimizer_progress.json')}
-            subprocess.run(['.drivestudio-venv/bin/python','-m','tools.chase_3dgs.flying_teacher','--sequence',seq,'--native',str(native),'--processed',str(processed),'--scratch',str(fit/seq),'--work',str(work),'--output',str(scene_output)],check=True,env=training_env)
+            training_env={**env,'UNREALITY_PROGRESS_FILE':str(scene_output/'optimizer_progress.json'),'UNREALITY_MAX_FIT_STEP_SECONDS':'0.25','UNREALITY_FIT_SPEED_FILE':str(scene_output/'fitting_speed.json')}
+            command=['.drivestudio-venv/bin/python','-m','tools.chase_3dgs.flying_teacher','--sequence',seq,'--native',str(native),'--processed',str(processed),'--scratch',str(fit/seq),'--work',str(work),'--output',str(scene_output),'--recovery-output',str(output),'--recipe',recipe]
+            recovery=Path('inputs/resume/recovery')/seq
+            if (recovery/'receipt.json').exists():
+                from tools.chase_3dgs.flying_recovery import restore
+                checkpoint=restore(recovery,fit/seq/'fits/chase'/seq,seq,recipe);command+=['--checkpoint',str(checkpoint)]
+            from tools.chase_3dgs.fitting_watchdog import run_monitored
+            run_monitored(command,training_env,scene_output/'optimizer_progress.json',scene_output/'fit_timings.json',scene_output/'watchdog.json')
             quality=numeric_gate(json.loads((scene_output/'native_quality.json').read_text()),json.loads((scene_output/'render_metrics.json').read_text()))
             atomic_json(scene_output/'quality.json',quality)
             if not quality['passed']:
@@ -67,6 +73,8 @@ def run(chunk_id,output):
             subprocess.run(['.venv/bin/python','-m','tools.chase_3dgs.flying_features','--sequence',seq,'--split',entry['split'],'--recipe',recipe,'--native',str(native),'--processed',str(processed),'--work',str(work),'--output',str(scene_output)],check=True,env=env)
             load_scene(scene_output,recipe)
             summarize(output,entries,recipe,chunk_id)
+            recovery=output/'recovery'/seq
+            if recovery.exists():shutil.rmtree(recovery)
             for path in (native/seq,processed/seq,fit/seq,work):
                 if path.exists():shutil.rmtree(path)
         result=summarize(output,entries,recipe,chunk_id)

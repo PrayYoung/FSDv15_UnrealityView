@@ -131,3 +131,7 @@ After reviewing the partial Step1 result,the user approved IMG0328's
 priority tot/t−5/t−10 and adds one-pass neighbor filling. This later request
 authorizes the three$2chunks despite the earlier wait-before-export decision.
 Step3 still requires all-scene visual approval and is not launched.
+
+## Post-timeout execution recovery
+
+After the scene 034 timeout, the user clarified that total spend has no fixed lifetime ceiling, but must remain realistic and avoid waste. The original $2 chunk / $6 aggregate figures above describe the initial authorization. The current recovery uses explicit operational safeguards and includes all prior rental costs; see [Step 2 recovery protocol](FLYING_EXPORT_STEP2.md#recovery-after-the-slow-scene-034-attempt). Scene selection, fitting schedule, quality gates and the all-scenes visual gate before Step 3 are unchanged.

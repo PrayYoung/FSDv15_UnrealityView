@@ -26,7 +26,8 @@ def remaining_budget(campaign,chunk):
         raise RuntimeError('Previous rental cost is unknown;no new paid job launched')
     spent=sum(float(a['approx_cost_usd']) for c in campaign['chunks'] for a in c.get('attempts',[]) if a.get('approx_cost_usd') is not None)
     own=sum(float(a['approx_cost_usd']) for a in chunk.get('attempts',[]) if a.get('approx_cost_usd') is not None)
-    amount=min(2-own,6-spent)
+    amount=min(chunk.get('budget_cap_usd',campaign.get('per_chunk_cap_usd',2))-own,
+               campaign.get('max_total_budget_usd',6)-spent)
     if amount<=.05:raise RuntimeError('No meaningful budget remains;no paid job launched')
     return round(amount,6)
 
@@ -50,6 +51,15 @@ def stage(campaign,chunk):
             p=source/item['sequence']
             if (p/'manifest.json').exists():
                 load_scene(p,campaign['recipe_hash']);shutil.copytree(p,dest/'inputs/resume/scenes'/item['sequence'])
+        recovery=Path(chunk['result_dir'])/'recovery'
+        for item in campaign['selection']['chunks'][chunk['id']-1]['scenes']:
+            p=recovery/item['sequence']
+            if (p/'receipt.json').exists():
+                from tools.chase_3dgs.flying_recovery import restore
+                # Verify decompressed bytes before paying to upload a recovery.
+                with tempfile.TemporaryDirectory(prefix='flying-verify-',dir='/private/tmp') as check:
+                    restore(p,check,item['sequence'],campaign['recipe_hash'])
+                shutil.copytree(p,dest/'inputs/resume/recovery'/item['sequence'])
     import hashlib
     hashes={str(p.relative_to(dest)):hashlib.sha256(p.read_bytes()).hexdigest() for p in dest.rglob('*') if p.is_file() and '.git' not in p.parts}
     atomic_json(dest/'SOURCE_MANIFEST.json',dict(source_commit=campaign['source_commit'],recipe_hash=campaign['recipe_hash'],files=hashes))
@@ -102,7 +112,7 @@ def run(state_path,resume=False):
                         budget=remaining_budget(campaign,chunk);root=stage(campaign,chunk)
                         attempt=dict(source_commit=campaign['source_commit'],started_at=now(),budget_usd=budget,staging_root=str(root),terminal_processed=False)
                         chunk.setdefault('attempts',[]).append(attempt);chunk['state']='launching';save()
-                        argv=[cli,'run','--project-root',str(root),'--gpu-model','RTX 3090','--min-reliability','0.99','--min-cuda-version','12.4','--preferred-price','0.20','--max-price','0.35','--disk-gb','120','--max-infra-retries','0','--max-cost-usd',str(budget),'--remote-setup-command-file','scripts/flying_export_setup.sh','--sync-path','outputs/flying_cache_return','--command-file','scripts/flying_export_job.sh','--discard-snapshot-after-upload']
+                        argv=[cli,'run','--project-root',str(root),'--gpu-model','RTX 3090','--min-reliability','0.99','--min-cuda-version','12.4','--preferred-price','0.20','--max-price',str(campaign.get('hourly_ceiling_usd',.35)),'--disk-gb','120','--max-infra-retries','0','--max-cost-usd',str(budget),'--remote-setup-command-file','scripts/flying_export_setup.sh','--sync-path','outputs/flying_cache_return','--command-file','scripts/flying_export_job.sh','--discard-snapshot-after-upload']
                         for host in sorted({102063,47374,78246,173122,*campaign.get('excluded_host_ids',[])}):argv+=['--exclude-host-id',str(host)]
                         env={**os.environ,'VAST_RUN_PROGRESS_PATH':'outputs/flying_cache_return/progress.json'}
                         process=subprocess.Popen(argv,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
@@ -133,7 +143,7 @@ def run(state_path,resume=False):
                         for row in summary['scenes']:
                             if row['complete']:load_scene(result/'scenes'/row['sequence'],campaign['recipe_hash'])
                     total=sum(float(a.get('approx_cost_usd') or 0) for c in campaign['chunks'] for a in c.get('attempts',[]))
-                    chunk['state']='complete' if can_advance(summary,attempt) and total<=6 else 'gated' if attempt['classification']=='SUCCESS' else 'failed'
+                    chunk['state']='complete' if can_advance(summary,attempt) and total<=campaign.get('max_total_budget_usd',6) else 'gated' if attempt['classification']=='SUCCESS' else 'failed'
                     chunk['summary']=summary;campaign['total_estimated_cost_usd']=total;save()
                     campaign['publication_commit']=publish(campaign['repo_root'],campaign);save()
                     if chunk['state']!='complete':
