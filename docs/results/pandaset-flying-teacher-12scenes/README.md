@@ -21,7 +21,7 @@ Caches contain paired lossless RGB and FP16 TAESD latents at 512x320 and 320x192
 
 Only reports, receipts and inspection strips are in Git. Compact dataset caches stay in private runner returns. After the timeout failure, one final reconstruction checkpoint may also return for a scene whose export failed; it is retained only until that scene has a verified cache. Native archives, base models and environments are not downloaded. Each scene records its own implementation recipe hash; recovery/throughput safeguards changed after Chunk 1, while selection, model settings and quality gates stayed fixed.
 
-Estimated rental cost recorded so far: **$3.8968**. The current operational aggregate safeguard is $8.00; attempt/chunk allowances are recorded in campaign receipts. These estimates are not provider invoices. Every rental must be verified destroyed before advancing.
+Estimated rental cost recorded so far: **$3.9339**. The current operational aggregate safeguard is $8.00; attempt/chunk allowances are recorded in campaign receipts. These estimates are not provider invoices. Every rental must be verified destroyed before advancing.
 
 [Frozen protocol](../../FLYING_EXPORT_STEP2.md) · [Full summary](summary.json) · [Selection](selection.json)
 
