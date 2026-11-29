@@ -57,6 +57,7 @@ def recipe_hash(root):
         'tools/chase_3dgs/explicit_proof.py','src/unrealityview/data/real_world.py',
         'tools/chase_3dgs/setup_upstream.py','tools/chase_3dgs/requirements.txt',
         'tools/chase_3dgs/flying_recovery.py','tools/chase_3dgs/fitting_watchdog.py','src/unrealityview/runtime/fitting_guard.py',
-        'scripts/flying_export_job.sh','scripts/flying_export_setup.sh','scripts/fitting_guard_preflight.py']
+        'scripts/flying_export_job.sh','scripts/flying_export_setup.sh','scripts/fitting_guard_preflight.py',
+        'tools/chase_3dgs/apt_https.py','tools/chase_3dgs/setup_drivestudio.sh']
     hashes={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in names}
     return hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest(),hashes
