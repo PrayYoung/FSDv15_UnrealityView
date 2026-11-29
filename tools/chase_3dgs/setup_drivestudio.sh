@@ -6,8 +6,8 @@ export PATH="$HOME/.local/bin:$PATH"
 source tools/chase_3dgs/cuda_env.sh
 bash tools/chase_3dgs/check_build_env.sh
 if [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null; then
-  timeout 600 apt-get update -qq
-  DEBIAN_FRONTEND=noninteractive timeout 600 apt-get install -y -qq build-essential git python3.10-dev libgl1-mesa-dev libegl1-mesa-dev
+  timeout 300 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update -qq
+  DEBIAN_FRONTEND=noninteractive timeout 300 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y -qq build-essential git python3.10-dev libgl1-mesa-dev libegl1-mesa-dev
 fi
 bash tools/chase_3dgs/compile_cuda_probe.sh
 uv venv --python 3.10 .drivestudio-venv

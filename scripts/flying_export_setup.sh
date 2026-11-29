@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null; then
+  # Fail before Python environments/models if the system package network is down.
+  source /etc/os-release
+  python3 tools/chase_3dgs/apt_https.py --release "$VERSION_CODENAME"
+fi
 bash scripts/scene040_diagnostic_setup.sh
 export PATH="$HOME/.local/bin:$PATH"
 export PYTHONPATH="$PWD/src:$PWD${PYTHONPATH:+:$PYTHONPATH}"

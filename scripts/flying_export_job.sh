@@ -11,6 +11,7 @@ mkdir -p "$RETURN"
 cp SOURCE_MANIFEST.json "$RETURN/source_manifest.json"
 cp .cache/flying_cache_preflight.json "$RETURN/cache_preflight.json"
 cp .cache/fitting_guard_preflight.json "$RETURN/fitting_guard_preflight.json"
+if [ -f .cache/apt_https_preflight.json ]; then cp .cache/apt_https_preflight.json "$RETURN/apt_https_preflight.json"; fi
 finish() {
   code=$?;trap - EXIT
   # Capture any final fit even when timeout interrupted evaluation or rendering.

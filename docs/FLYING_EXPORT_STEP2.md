@@ -163,3 +163,11 @@ Run `vast-20261129T023145Z-31499-dc4f69` stopped at the first speed check becaus
 The hook now normalizes the step to a Python int at entry. Regression tests invoke both passing and rejecting windows with np.arange/np.int64, matching the pinned trainer. A new preflight runs the actual guard in the trainer environment, tests both decisions and receipt serialization with synthetic timings, and must succeed before archive download. Synthetic timings validate instrumentation only, not GPU performance. Source/model settings and quality gates remain fixed.
 
 The failed run's first 500 fitting updates took about 28 seconds after the initial warmup, versus about 193 seconds on the earlier slow attempt. This supports improvement from the new host and thread settings together, without isolating either cause or proving later-stage speed.
+
+## Chunk 2 completed; retry scope is Chunk 3 only
+
+Run `vast-20261129T041637Z-33412-c51bf1` successfully exported scenes 034, 011, 084 and 073 in about 4 h 5 min for $1.0703 estimated rental cost. Scene 034 fit in 2418 s (40.3 min), and its step-15000 throughput receipt measured 0.126 s/update. All four passed the fixed numeric gates. Scene 084 scored 23.209 dB and retains the predeclared <24 dB visual-review flag; its hard gate remains 22 dB. Eight verified scenes are now preserved.
+
+Chunk 3 began automatically but setup could not connect to Ubuntu package servers over HTTP port 80. No fitting or paired export started. Its rental was verified destroyed for $0.0371; aggregate recorded rental estimate is $3.9339. The runner's ARTIFACT_FAILED label accompanied setup exit code 100 and no workload artifacts; the primary cause in the log is package-network failure, not a scene quality result.
+
+Only Chunk 3 is retried. Disposable-container setup now rewrites official Ubuntu source URIs to HTTPS, preserving suites, components, signing keys and signature verification. A bounded probe of signed release endpoints runs before Python environments or models are prepared. APT connection timeouts and retries are bounded. Source-rewrite tests and a live HTTPS probe passed locally; remote connectivity must still pass on the rented machine. Chunks 1 and 2 are never refitted by this retry.
