@@ -44,7 +44,7 @@ def timed_phase(label,action,record):
         data[label]=dict(seconds=time.monotonic()-start,status=status);atomic_json(record,data)
 
 
-def fit_scene(upstream,native,processed,sequence,scratch,iters,env,timing_record,overlay=None):
+def fit_scene(upstream,native,processed,sequence,scratch,iters,env,timing_record,overlay=None,reuse_checkpoint=None):
     timed_phase('preprocessing',lambda:subprocess.run([sys.executable,'datasets/preprocess.py','--dataset','pandaset',
         '--data_root',str(native),'--target_dir',str(processed),'--workers','1',
         '--scene_ids',sequence,'--process_keys','images','lidar','calib','pose','dynamic_masks','objects'],
@@ -52,6 +52,18 @@ def fit_scene(upstream,native,processed,sequence,scratch,iters,env,timing_record
     timed_phase('sky_masks',lambda:subprocess.run([sys.executable,str(ROOT/'tools/chase_3dgs/extract_sky_masks.py'),
         '--scene',str(processed/sequence)],env=env,check=True),timing_record)
     cfg=build_config(upstream,processed,sequence,scratch,iters,overlay)
+    if reuse_checkpoint is not None:
+        from omegaconf import OmegaConf
+        checkpoint=Path(reuse_checkpoint)
+        if checkpoint.name!='checkpoint_final.pth' or not checkpoint.is_file():raise ValueError('Only a completed final fit can be reused')
+        saved=OmegaConf.load(checkpoint.parent/'config.yaml');current=OmegaConf.load(cfg)
+        for key in ('model','trainer','seed'):
+            old,new=saved[key],current[key]
+            if OmegaConf.is_config(old):old=OmegaConf.to_container(old)
+            if OmegaConf.is_config(new):new=OmegaConf.to_container(new)
+            if old!=new:raise ValueError('Recovery fitting configuration differs: '+key)
+        current.log_dir=str(checkpoint.parent);OmegaConf.save(current,checkpoint.parent/'config.yaml')
+        return checkpoint
     timed_phase('fit_15000' if iters==15000 else 'fit',lambda:subprocess.run([sys.executable,'tools/train.py','--config_file',str(cfg),
         '--output_root',str(scratch/'fits'),'--project','chase','--run_name',sequence],
         cwd=upstream,env=env,check=True),timing_record)

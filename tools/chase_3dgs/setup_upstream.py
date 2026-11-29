@@ -37,6 +37,10 @@ def instrument_optimizer_progress(training):
     if 'unrealityview_optimizer_progress' not in text:
         if text.count(marker)!=1:raise ValueError('Pinned optimizer progress hook does not match upstream')
         text=text.replace(marker,marker+hook,1)
+    speed_hook="\n        # unrealityview_fitting_speed_guard\n        from unrealityview.runtime.fitting_guard import check_fitting_speed\n        check_fitting_speed(step)"
+    if 'unrealityview_fitting_speed_guard' not in text:
+        text=text.replace('        record_optimizer_progress(step, loss_dict)',
+                          '        record_optimizer_progress(step, loss_dict)'+speed_hook,1)
     training.write_text(text)
 
 

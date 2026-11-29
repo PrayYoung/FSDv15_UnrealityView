@@ -6,7 +6,7 @@ from unrealityview.data.cache import atomic_json
 from tools.chase_3dgs.diagnostic_common import FRAMES,SIZE,chase_pose,seal_views
 
 
-def run(native,processed,scratch,work,output,upstream,sequence='040',pose_names=('A','B'),psnr_threshold=26.):
+def run(native,processed,scratch,work,output,upstream,sequence='040',pose_names=('A','B'),psnr_threshold=26.,reuse_checkpoint=None,recovery_output=None,recovery_recipe=None):
     import torch
     from omegaconf import OmegaConf
     from tools.chase_3dgs.runtime_env import configure_runtime_tools
@@ -19,7 +19,10 @@ def run(native,processed,scratch,work,output,upstream,sequence='040',pose_names=
     actual=subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip()
     if actual!=pins['drivestudio']['commit']:raise ValueError('Unpinned DriveStudio')
     sys.path.insert(0,str(upstream));env={**os.environ,'PYTHONPATH':f'{upstream}:{root}/src:{root}'}
-    checkpoint=fit_scene(upstream,native,processed,sequence,scratch,20000,env,output/'fit_timings.json',root/'configs/scene040_diagnostic.yaml')
+    checkpoint=fit_scene(upstream,native,processed,sequence,scratch,20000,env,output/'fit_timings.json',root/'configs/scene040_diagnostic.yaml',reuse_checkpoint=reuse_checkpoint)
+    if recovery_output is not None:
+        from tools.chase_3dgs.flying_recovery import preserve
+        preserve(scratch,recovery_output,sequence,recovery_recipe)
     cfg=OmegaConf.load(checkpoint.parent/'config.yaml')
     assert int(cfg.model.Background.init.near_randoms)==10000
     assert int(cfg.model.Background.init.from_lidar.num_samples)==800000
