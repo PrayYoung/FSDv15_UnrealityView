@@ -357,7 +357,7 @@
     },
     {
       "chunk": 2,
-      "state": "complete",
+      "state": "published",
       "attempts": [
         {
           "run_id": "vast-20261128T073200Z-96195-f6e634",
@@ -402,9 +402,22 @@
           "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d"
         }
       ]
+    },
+    {
+      "chunk": 3,
+      "state": "failed",
+      "attempts": [
+        {
+          "run_id": "vast-20261129T082148Z-37353-e7cb96",
+          "classification": "ARTIFACT_FAILED",
+          "approx_cost_usd": 0.0371,
+          "destroyed_verified": true,
+          "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d"
+        }
+      ]
     }
   ],
-  "total_estimated_rental_cost_usd": 3.8968,
+  "total_estimated_rental_cost_usd": 3.9339,
   "maximum_total_budget_usd": 8,
   "reported_cost_is_provider_invoice": false,
   "visual_approval": false,
