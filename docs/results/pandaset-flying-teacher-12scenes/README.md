@@ -13,15 +13,15 @@
 | 2 | 084 | train | 0.000 | 0.0000 | incomplete / gated |
 | 2 | 073 | train | 0.000 | 0.0000 | incomplete / gated |
 
-PoseB teacher:6cams,800kLiDAR initialization,near_randoms10000,20000configured iterations,held-out native PSNR>=22dB (flag<24),minimum lower-band raw alpha>=0.85. Pinned Difix runs at640x384 with directly resized full native front references. Numerical pass does not establish correct novel geometry.
+Pose B teacher uses six cameras, 800k LiDAR initialization, near_randoms=10000 and 20000 configured iterations. Held-out native PSNR must be >=22 dB (flag <24), and minimum lower-band raw alpha >=0.85. Difix runs at 640x384 with native front references. Numerical pass does not establish correct novel geometry.
 
-Student inputs use frozen FP16 metric Small at392,one new six-camera depth pass per source frame,causal t>t-5>t-10 projection,then a single3x3thresholded neighbor fill. M is the post-fill mask;observed_M separately records actual projection coverage. Large-hole interiors remain unfilled;one-pixel eligible boundary changes are possible. Preserving current-covered pixels is not universal moving-object ghost rejection.
+The student frontend uses FP16 metric Small at 392, causal t>t-5>t-10 projection and one-pass pinhole fill. M includes inferred fills; observed_M records actual projection coverage. Current-covered identity does not establish universal ghost rejection.
 
-Each cache contains both target/rough resolutions512x320and320x192,FP16TAESD latents,packed binary masks,lossless paired RGB for pixel/perceptual-loss evaluation,and full native-source camera256x160TAESD features/calibration/timestamps. Cameras are encoded directly from native JPEGs,not224x140recovery-cache images. Shared letterboxing keeps paired targets,rough and masks aligned.
+Caches contain paired lossless RGB and FP16 TAESD latents at 512x320 and 320x192, binary masks, native-JPEG camera features and full calibration/timestamps. Shared letterboxing preserves paired alignment.
 
-Only this report,compact receipts and inspection strips are in Git. Compact gzip/safetensors dataset caches stay in local runner returns;native archive,fit checkpoints,models and environments are not downloaded or published. Lossless RGB may make the return larger than the original150–300MB estimate;no lossy compression is used to force that estimate.
+Only reports, receipts and inspection strips are in Git. Compact dataset caches stay in private runner returns. After the timeout failure, one final reconstruction checkpoint may also return for a scene whose export failed; it is retained only until that scene has a verified cache. Native archives, base models and environments are not downloaded. Each scene records its own implementation recipe hash; recovery/throughput safeguards changed after Chunk 1, while selection, model settings and quality gates stayed fixed.
 
-Estimated rental cost recorded so far: **$2.6148** of the$6aggregate ceiling,$2maximum per chunk. These are estimates,not provider invoices. Each completed chunk must return verified cache manifests and a verified destroyed instance before another starts.
+Estimated rental cost recorded so far: **$2.6148**. The current operational aggregate safeguard is $8.00; attempt/chunk allowances are recorded in campaign receipts. These estimates are not provider invoices. Every rental must be verified destroyed before advancing.
 
 [Frozen protocol](../../FLYING_EXPORT_STEP2.md) · [Full summary](summary.json) · [Selection](selection.json)
 

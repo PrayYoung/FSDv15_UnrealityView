@@ -1,7 +1,7 @@
 {
   "schema": "unrealityview.flying.export.report.v1",
-  "source_commit": "99ad78f55dbfee6a196e059a198b96dd8444a875",
-  "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
+  "source_commit": "a61434728f531b3586125dae856162beccbeeb18",
+  "recipe_hash": "484897e9b1dd26ee92bebedc6f3b49e616dcdeefef315d61d4f2947db433961a",
   "planned_scenes": 12,
   "completed_scenes": 4,
   "planned_train_val": [
@@ -30,6 +30,7 @@
         "visual_approval": false
       },
       "cache_bytes": 45088871,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
       "holes_mean": {
         "single": {
           "whole": 0.3027178864268696,
@@ -70,6 +71,7 @@
         "visual_approval": false
       },
       "cache_bytes": 46305585,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
       "holes_mean": {
         "single": {
           "whole": 0.30756473365951986,
@@ -110,6 +112,7 @@
         "visual_approval": false
       },
       "cache_bytes": 40680134,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
       "holes_mean": {
         "single": {
           "whole": 0.27653835100286145,
@@ -150,6 +153,7 @@
         "visual_approval": false
       },
       "cache_bytes": 47882976,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
       "holes_mean": {
         "single": {
           "whole": 0.34788330249926624,
@@ -181,7 +185,8 @@
       "complete": false,
       "chunk": 2,
       "quality": null,
-      "cache_bytes": 0
+      "cache_bytes": 0,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339"
     },
     {
       "sequence": "011",
@@ -194,7 +199,8 @@
       "complete": false,
       "chunk": 2,
       "quality": null,
-      "cache_bytes": 0
+      "cache_bytes": 0,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339"
     },
     {
       "sequence": "084",
@@ -206,7 +212,8 @@
       "complete": false,
       "chunk": 2,
       "quality": null,
-      "cache_bytes": 0
+      "cache_bytes": 0,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339"
     },
     {
       "sequence": "073",
@@ -218,7 +225,8 @@
       "complete": false,
       "chunk": 2,
       "quality": null,
-      "cache_bytes": 0
+      "cache_bytes": 0,
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339"
     }
   ],
   "chunks": [
@@ -257,7 +265,7 @@
     }
   ],
   "total_estimated_rental_cost_usd": 2.6148,
-  "maximum_total_budget_usd": 6,
+  "maximum_total_budget_usd": 8,
   "reported_cost_is_provider_invoice": false,
   "visual_approval": false,
   "training_launched": false,
