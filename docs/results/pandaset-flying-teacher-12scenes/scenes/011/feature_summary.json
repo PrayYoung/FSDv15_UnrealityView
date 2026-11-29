@@ -1,0 +1,25 @@
+{
+  "holes": {
+    "single": {
+      "whole": 0.3346819956513012,
+      "lower_band": 0.3923792427077013
+    },
+    "two_timestamp": {
+      "whole": 0.1421940984094844,
+      "lower_band": 0.1612119692213395
+    },
+    "three_timestamp": {
+      "whole": 0.0912337460938622,
+      "lower_band": 0.10821473072556888
+    },
+    "pinhole_closed": {
+      "whole": 0.012283753822831547,
+      "lower_band": 0.016644969582557678
+    }
+  },
+  "live_identity_verified": true,
+  "depth_forward_calls": 78,
+  "target_frames": 68,
+  "preroll_frames": 10,
+  "depth_input_size": 392
+}
