@@ -56,3 +56,18 @@ def test_reallocated_budget_includes_failed_attempt_costs_and_total_ceiling():
     assert remaining_budget(s,c)==2.5
     s['max_total_budget_usd']=3
     assert remaining_budget(s,c)==.3852
+
+
+def test_search_rejection_is_zero_cost_only_when_no_offer_was_selected(tmp_path,monkeypatch):
+    import io
+    from tools.chase_3dgs.flying_campaign import terminal_receipt
+    path=tmp_path/'metadata.json';meta=dict(status='INFRA_FAILURE',final_classification='INFRASTRUCTURE_FAILED',instance_id=None,instance_created_at=None,attempts=[dict(attempt=1)])
+    path.write_text(json.dumps(meta));calls=[]
+    def status(argv,**kw):
+        calls.append(argv)
+        return SimpleNamespace(returncode=1 if '--verify-destroyed' in argv else 0,stdout=f'metadata={path}\n',stderr='')
+    monkeypatch.setattr('tools.chase_3dgs.flying_campaign.subprocess.run',status)
+    assert terminal_receipt('vast-run','unleased',io.StringIO())[2]==0
+    assert calls==[['vast-run','status','unleased','--verify-destroyed'],['vast-run','status','unleased']]
+    meta['attempts'][0]['selected_offer']={'id':123};path.write_text(json.dumps(meta))
+    with pytest.raises(RuntimeError,match='not verified'):terminal_receipt('vast-run','uncertain-create',io.StringIO())

@@ -15,9 +15,15 @@ from tools.chase_3dgs.flying_plan import validate_selection
 def now():return datetime.now(timezone.utc).isoformat()
 
 
+def never_rented(meta):
+    return bool(meta.get('status')=='INFRA_FAILURE' and meta.get('final_classification')=='INFRASTRUCTURE_FAILED'
+                and not meta.get('instance_id') and not meta.get('instance_created_at')
+                and meta.get('attempts') and all(not a.get('selected_offer') for a in meta['attempts']))
+
+
 def recorded_terminal(meta):
     # Failure classification and rental destruction are separate facts.
-    return bool(meta.get('instance_destroyed_at') and meta.get('status') in
+    return never_rented(meta) or bool(meta.get('instance_destroyed_at') and meta.get('status') in
                 ('DESTROYED','INFRA_FAILURE','WORKLOAD_FAILURE','ARTIFACT_FAILURE'))
 
 
@@ -69,7 +75,16 @@ def stage(campaign,chunk):
 def terminal_receipt(cli,run_id,log):
     result=subprocess.run([cli,'status',run_id,'--verify-destroyed'],capture_output=True,text=True,timeout=60)
     log.write(result.stdout+result.stderr);log.flush()
-    if result.returncode or 'cleanup_verified_absent=true' not in result.stdout:raise RuntimeError('Exact rental destruction not verified;no next chunk')
+    if result.returncode or 'cleanup_verified_absent=true' not in result.stdout:
+        # A rejected search has no instance to destroy. Only canonical metadata
+        # proving no offer was selected permits a zero-cost no-rental receipt.
+        result=subprocess.run([cli,'status',run_id],capture_output=True,text=True,timeout=60)
+        log.write(result.stdout+result.stderr);log.flush()
+        path=re.search(r'^metadata=(.+)$',result.stdout,re.MULTILINE)
+        if result.returncode or not path:raise RuntimeError('Exact rental destruction not verified;no next chunk')
+        metadata_path=Path(path[1]);meta=json.loads(metadata_path.read_text())
+        if not never_rented(meta):raise RuntimeError('Exact rental destruction not verified;no next chunk')
+        return metadata_path,meta,0.
     path=re.search(r'^metadata=(.+)$',result.stdout,re.MULTILINE)
     cost=re.search(r'^approx_cost_usd=\$([0-9.]+)$',result.stdout,re.MULTILINE)
     if not path or not cost:raise RuntimeError('Missing canonical terminal receipt')
