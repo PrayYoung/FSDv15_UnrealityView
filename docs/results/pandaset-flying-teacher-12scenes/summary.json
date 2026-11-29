@@ -1,7 +1,7 @@
 {
   "schema": "unrealityview.flying.export.report.v1",
-  "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d",
-  "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+  "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393",
+  "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
   "planned_scenes": 12,
   "completed_scenes": 8,
   "planned_train_val": [
@@ -413,11 +413,18 @@
           "approx_cost_usd": 0.0371,
           "destroyed_verified": true,
           "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d"
+        },
+        {
+          "run_id": "vast-20261129T191245Z-45402-85c2a3",
+          "classification": "INFRASTRUCTURE_FAILED",
+          "approx_cost_usd": 0.0058,
+          "destroyed_verified": true,
+          "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
         }
       ]
     }
   ],
-  "total_estimated_rental_cost_usd": 3.9339,
+  "total_estimated_rental_cost_usd": 3.9396999999999998,
   "maximum_total_budget_usd": 8,
   "reported_cost_is_provider_invoice": false,
   "visual_approval": false,
