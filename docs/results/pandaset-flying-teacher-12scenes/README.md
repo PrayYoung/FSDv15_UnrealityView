@@ -1,6 +1,6 @@
 # PandaSet flying teacher / paired explicit3D export
 
-**4/12 scenes exported.** Three resumable four-scene chunks;10train/2val from the existing split. No reserved scene is opened or listed. Training remains gated by visual approval of all scenes.
+**8/12 scenes exported.** Three resumable four-scene chunks;10train/2val from the existing split. No reserved scene is opened or listed. Training remains gated by visual approval of all scenes.
 
 | Chunk | Scene | Split | Native PSNR | Ground alpha min | Status |
 | --- | --- | --- | ---: | ---: | --- |
@@ -8,10 +8,10 @@
 | 1 | [006](scenes/006/inspection.png) | train | 24.844 | 0.9980 | exported |
 | 1 | [067](scenes/067/inspection.png) | train | 30.124 | 0.9936 | exported |
 | 1 | [047](scenes/047/inspection.png) | val | 25.584 | 0.9981 | exported |
-| 2 | 034 | train | 0.000 | 0.0000 | incomplete / gated |
-| 2 | 011 | train | 0.000 | 0.0000 | incomplete / gated |
-| 2 | 084 | train | 0.000 | 0.0000 | incomplete / gated |
-| 2 | 073 | train | 0.000 | 0.0000 | incomplete / gated |
+| 2 | [034](scenes/034/inspection.png) | train | 25.157 | 0.9947 | exported |
+| 2 | [011](scenes/011/inspection.png) | train | 24.690 | 0.9974 | exported |
+| 2 | [084](scenes/084/inspection.png) | train | 23.209 | 0.9679 | exported;PSNR<24 review flag |
+| 2 | [073](scenes/073/inspection.png) | train | 29.877 | 0.9993 | exported |
 
 Pose B teacher uses six cameras, 800k LiDAR initialization, near_randoms=10000 and 20000 configured iterations. Held-out native PSNR must be >=22 dB (flag <24), and minimum lower-band raw alpha >=0.85. Difix runs at 640x384 with native front references. Numerical pass does not establish correct novel geometry.
 
@@ -21,7 +21,7 @@ Caches contain paired lossless RGB and FP16 TAESD latents at 512x320 and 320x192
 
 Only reports, receipts and inspection strips are in Git. Compact dataset caches stay in private runner returns. After the timeout failure, one final reconstruction checkpoint may also return for a scene whose export failed; it is retained only until that scene has a verified cache. Native archives, base models and environments are not downloaded. Each scene records its own implementation recipe hash; recovery/throughput safeguards changed after Chunk 1, while selection, model settings and quality gates stayed fixed.
 
-Estimated rental cost recorded so far: **$2.8265**. The current operational aggregate safeguard is $8.00; attempt/chunk allowances are recorded in campaign receipts. These estimates are not provider invoices. Every rental must be verified destroyed before advancing.
+Estimated rental cost recorded so far: **$3.8968**. The current operational aggregate safeguard is $8.00; attempt/chunk allowances are recorded in campaign receipts. These estimates are not provider invoices. Every rental must be verified destroyed before advancing.
 
 [Frozen protocol](../../FLYING_EXPORT_STEP2.md) · [Full summary](summary.json) · [Selection](selection.json)
 
@@ -32,3 +32,11 @@ Estimated rental cost recorded so far: **$2.8265**. The current operational aggr
 ![Scene 067:front,3-ts rough,M,teacher](scenes/067/inspection.png)
 
 ![Scene 047:front,3-ts rough,M,teacher](scenes/047/inspection.png)
+
+![Scene 034:front,3-ts rough,M,teacher](scenes/034/inspection.png)
+
+![Scene 011:front,3-ts rough,M,teacher](scenes/011/inspection.png)
+
+![Scene 084:front,3-ts rough,M,teacher](scenes/084/inspection.png)
+
+![Scene 073:front,3-ts rough,M,teacher](scenes/073/inspection.png)

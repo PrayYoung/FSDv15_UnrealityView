@@ -1,9 +1,9 @@
 {
   "schema": "unrealityview.flying.export.report.v1",
-  "source_commit": "729f38ece4907a0d12e55e1c76b72ea10522c701",
-  "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851",
+  "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d",
+  "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
   "planned_scenes": 12,
-  "completed_scenes": 4,
+  "completed_scenes": 8,
   "planned_train_val": [
     10,
     2
@@ -182,11 +182,39 @@
         "hill",
         "downtown"
       ],
-      "complete": false,
+      "complete": true,
       "chunk": 2,
-      "quality": null,
-      "cache_bytes": 0,
-      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 25.157069842394556,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.99465,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": false,
+        "visual_approval": false
+      },
+      "cache_bytes": 47017522,
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "holes_mean": {
+        "single": {
+          "whole": 0.34096652094055624,
+          "lower_band": 0.4233199620948118
+        },
+        "two_timestamp": {
+          "whole": 0.16008158554049098,
+          "lower_band": 0.19886960001552806
+        },
+        "three_timestamp": {
+          "whole": 0.10797748407896827,
+          "lower_band": 0.14222851570914774
+        },
+        "pinhole_closed": {
+          "whole": 0.05491059142000535,
+          "lower_band": 0.08074147736324984
+        }
+      },
+      "all_live_identity_checks_passed": true
     },
     {
       "sequence": "011",
@@ -196,11 +224,39 @@
         "waterfront",
         "multi_lane"
       ],
-      "complete": false,
+      "complete": true,
       "chunk": 2,
-      "quality": null,
-      "cache_bytes": 0,
-      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 24.689784774108585,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.9974,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": false,
+        "visual_approval": false
+      },
+      "cache_bytes": 48167851,
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "holes_mean": {
+        "single": {
+          "whole": 0.3346819956513012,
+          "lower_band": 0.3923792427077013
+        },
+        "two_timestamp": {
+          "whole": 0.1421940984094844,
+          "lower_band": 0.1612119692213395
+        },
+        "three_timestamp": {
+          "whole": 0.0912337460938622,
+          "lower_band": 0.10821473072556888
+        },
+        "pinhole_closed": {
+          "whole": 0.012283753822831547,
+          "lower_band": 0.016644969582557678
+        }
+      },
+      "all_live_identity_checks_passed": true
     },
     {
       "sequence": "084",
@@ -209,11 +265,39 @@
         "day",
         "multi_lane_avenue"
       ],
-      "complete": false,
+      "complete": true,
       "chunk": 2,
-      "quality": null,
-      "cache_bytes": 0,
-      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 23.208515541140088,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.96795,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": true,
+        "visual_approval": false
+      },
+      "cache_bytes": 50930589,
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "holes_mean": {
+        "single": {
+          "whole": 0.32128723141025095,
+          "lower_band": 0.3945966117522296
+        },
+        "two_timestamp": {
+          "whole": 0.1841166352524477,
+          "lower_band": 0.2377947805558934
+        },
+        "three_timestamp": {
+          "whole": 0.14560452717192032,
+          "lower_band": 0.20330010968096116
+        },
+        "pinhole_closed": {
+          "whole": 0.049668984378085416,
+          "lower_band": 0.07424358935917125
+        }
+      },
+      "all_live_identity_checks_passed": true
     },
     {
       "sequence": "073",
@@ -222,11 +306,39 @@
         "night",
         "intersection"
       ],
-      "complete": false,
+      "complete": true,
       "chunk": 2,
-      "quality": null,
-      "cache_bytes": 0,
-      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 29.877417614159423,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.9993,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": false,
+        "visual_approval": false
+      },
+      "cache_bytes": 43090331,
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "holes_mean": {
+        "single": {
+          "whole": 0.2837335554992451,
+          "lower_band": 0.3467303470653646
+        },
+        "two_timestamp": {
+          "whole": 0.10550095491549548,
+          "lower_band": 0.12175002343514386
+        },
+        "three_timestamp": {
+          "whole": 0.060183606603566336,
+          "lower_band": 0.07202640088165507
+        },
+        "pinhole_closed": {
+          "whole": 0.0195001425111995,
+          "lower_band": 0.02552245031384861
+        }
+      },
+      "all_live_identity_checks_passed": true
     }
   ],
   "chunks": [
@@ -245,7 +357,7 @@
     },
     {
       "chunk": 2,
-      "state": "failed",
+      "state": "complete",
       "attempts": [
         {
           "run_id": "vast-20261128T073200Z-96195-f6e634",
@@ -281,11 +393,18 @@
           "approx_cost_usd": 0.206,
           "destroyed_verified": true,
           "source_commit": "729f38ece4907a0d12e55e1c76b72ea10522c701"
+        },
+        {
+          "run_id": "vast-20261129T041637Z-33412-c51bf1",
+          "classification": "SUCCESS",
+          "approx_cost_usd": 1.0703,
+          "destroyed_verified": true,
+          "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d"
         }
       ]
     }
   ],
-  "total_estimated_rental_cost_usd": 2.8265,
+  "total_estimated_rental_cost_usd": 3.8968,
   "maximum_total_budget_usd": 8,
   "reported_cost_is_provider_invoice": false,
   "visual_approval": false,
