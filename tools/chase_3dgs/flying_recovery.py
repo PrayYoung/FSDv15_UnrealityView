@@ -13,7 +13,11 @@ def digest(path):
 
 def verify_final_model(path):
     import torch
-    state=torch.load(path,map_location='cpu',weights_only=True)
+    import numpy as np
+    # The pinned trainer iterates np.arange: its saved step is np.int64.
+    # Permit that exact scalar encoding without unrestricted pickle loading.
+    with torch.serialization.safe_globals([np.core.multiarray.scalar,np.dtype,type(np.dtype(np.int64))]):
+        state=torch.load(path,map_location='cpu',weights_only=True)
     if not isinstance(state,dict) or state.get('step')!=20000 or not isinstance(state.get('models'),dict) or not state['models']:
         raise ValueError('Recovery requires a complete step-20000 model checkpoint')
     count=0
