@@ -12,8 +12,8 @@ def test_final_checkpoint_roundtrip_identity_and_corruption(tmp_path):
     (p/'checkpoint_15000.pth').write_bytes(b'partial')
     output=tmp_path/'return'
     assert not preserve(fit,output,'034','recipe')
-    import torch
-    torch.save(dict(step=20000,models=dict(Background=dict(points=torch.randn(200,3)))),p/'checkpoint_final.pth')
+    import torch,numpy as np
+    torch.save(dict(step=np.int64(20000),models=dict(Background=dict(points=torch.randn(200,3)))),p/'checkpoint_final.pth')
     data=(p/'checkpoint_final.pth').read_bytes();(p/'config.yaml').write_text('seed: 42\n')
     assert preserve(fit,output,'034','recipe')
     recovery=output/'recovery/034';receipt=json.loads((recovery/'receipt.json').read_text())
