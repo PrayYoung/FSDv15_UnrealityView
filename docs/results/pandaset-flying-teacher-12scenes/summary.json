@@ -1,7 +1,7 @@
 {
   "schema": "unrealityview.flying.export.report.v1",
-  "source_commit": "a0a4e23e93d9d04a88b715b83a7d71b0a7773b2b",
-  "recipe_hash": "484897e9b1dd26ee92bebedc6f3b49e616dcdeefef315d61d4f2947db433961a",
+  "source_commit": "729f38ece4907a0d12e55e1c76b72ea10522c701",
+  "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851",
   "planned_scenes": 12,
   "completed_scenes": 4,
   "planned_train_val": [
@@ -173,6 +173,60 @@
         }
       },
       "all_live_identity_checks_passed": true
+    },
+    {
+      "sequence": "034",
+      "split": "train",
+      "tags": [
+        "dusk",
+        "hill",
+        "downtown"
+      ],
+      "complete": false,
+      "chunk": 2,
+      "quality": null,
+      "cache_bytes": 0,
+      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
+    },
+    {
+      "sequence": "011",
+      "split": "train",
+      "tags": [
+        "day",
+        "waterfront",
+        "multi_lane"
+      ],
+      "complete": false,
+      "chunk": 2,
+      "quality": null,
+      "cache_bytes": 0,
+      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
+    },
+    {
+      "sequence": "084",
+      "split": "train",
+      "tags": [
+        "day",
+        "multi_lane_avenue"
+      ],
+      "complete": false,
+      "chunk": 2,
+      "quality": null,
+      "cache_bytes": 0,
+      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
+    },
+    {
+      "sequence": "073",
+      "split": "train",
+      "tags": [
+        "night",
+        "intersection"
+      ],
+      "complete": false,
+      "chunk": 2,
+      "quality": null,
+      "cache_bytes": 0,
+      "recipe_hash": "a2cc4613792ea0fc0cff1f0d36cd3e8401a60ba5c62273ddd10eee28243f1851"
     }
   ],
   "chunks": [
@@ -216,15 +270,22 @@
         },
         {
           "run_id": "vast-20261129T022900Z-31199-30cdde",
-          "classification": null,
+          "classification": "CANCELLED_BEFORE_WORKLOAD",
           "approx_cost_usd": 0.0057,
           "destroyed_verified": true,
           "source_commit": "a0a4e23e93d9d04a88b715b83a7d71b0a7773b2b"
+        },
+        {
+          "run_id": "vast-20261129T023145Z-31499-dc4f69",
+          "classification": "WORKLOAD_FAILED",
+          "approx_cost_usd": 0.206,
+          "destroyed_verified": true,
+          "source_commit": "729f38ece4907a0d12e55e1c76b72ea10522c701"
         }
       ]
     }
   ],
-  "total_estimated_rental_cost_usd": 2.6205,
+  "total_estimated_rental_cost_usd": 2.8265,
   "maximum_total_budget_usd": 8,
   "reported_cost_is_provider_invoice": false,
   "visual_approval": false,
