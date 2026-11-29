@@ -5,6 +5,7 @@ _samples={}
 
 
 def check_fitting_speed(step):
+    step=int(step) # Pinned DriveStudio iterates np.arange, yielding np.int64.
     limit=os.environ.get('UNREALITY_MAX_FIT_STEP_SECONDS')
     if not limit or step%100:return
     moment=time.monotonic();_samples[step]=moment
