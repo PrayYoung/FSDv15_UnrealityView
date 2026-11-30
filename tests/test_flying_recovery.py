@@ -72,3 +72,7 @@ def test_search_rejection_is_zero_cost_only_when_no_offer_was_selected(tmp_path,
     assert calls==[['vast-run','status','unleased','--verify-destroyed'],['vast-run','status','unleased']]
     meta['attempts'][0]['selected_offer']={'id':123};path.write_text(json.dumps(meta))
     with pytest.raises(RuntimeError,match='not verified'):terminal_receipt('vast-run','uncertain-create',io.StringIO())
+    meta['infrastructure_failure']='Vast API rejected request (HTTP 400): no_such_ask';path.write_text(json.dumps(meta))
+    assert terminal_receipt('vast-run','expired-offer',io.StringIO())[2]==0
+    meta['infrastructure_failure']='Network timeout during create request';path.write_text(json.dumps(meta))
+    with pytest.raises(RuntimeError,match='not verified'):terminal_receipt('vast-run','ambiguous-create',io.StringIO())
