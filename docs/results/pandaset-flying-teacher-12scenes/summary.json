@@ -3,7 +3,7 @@
   "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393",
   "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
   "planned_scenes": 12,
-  "completed_scenes": 8,
+  "completed_scenes": 12,
   "planned_train_val": [
     10,
     2
@@ -339,6 +339,172 @@
         }
       },
       "all_live_identity_checks_passed": true
+    },
+    {
+      "sequence": "027",
+      "split": "train",
+      "tags": [
+        "day",
+        "hill",
+        "downtown"
+      ],
+      "complete": true,
+      "chunk": 3,
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 25.94703835353111,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.995375,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": false,
+        "visual_approval": false
+      },
+      "cache_bytes": 46620279,
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "holes_mean": {
+        "single": {
+          "whole": 0.3050223790547427,
+          "lower_band": 0.3878861358937095
+        },
+        "two_timestamp": {
+          "whole": 0.1391168499694151,
+          "lower_band": 0.17892088521929347
+        },
+        "three_timestamp": {
+          "whole": 0.08391126289087183,
+          "lower_band": 0.10946895445094389
+        },
+        "pinhole_closed": {
+          "whole": 0.028119082836543813,
+          "lower_band": 0.040201955858398884
+        }
+      },
+      "all_live_identity_checks_passed": true
+    },
+    {
+      "sequence": "024",
+      "split": "train",
+      "tags": [
+        "dusk",
+        "sun_glare",
+        "avenue"
+      ],
+      "complete": true,
+      "chunk": 3,
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 24.538346315659386,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.9896,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": false,
+        "visual_approval": false
+      },
+      "cache_bytes": 46633380,
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "holes_mean": {
+        "single": {
+          "whole": 0.3081449857529472,
+          "lower_band": 0.3755742776043275
+        },
+        "two_timestamp": {
+          "whole": 0.13729925891932318,
+          "lower_band": 0.16449901023331812
+        },
+        "three_timestamp": {
+          "whole": 0.09584722799413345,
+          "lower_band": 0.12581638553563287
+        },
+        "pinhole_closed": {
+          "whole": 0.009288601139012505,
+          "lower_band": 0.013296349960214952
+        }
+      },
+      "all_live_identity_checks_passed": true
+    },
+    {
+      "sequence": "099",
+      "split": "train",
+      "tags": [
+        "day",
+        "multi_lane_avenue"
+      ],
+      "complete": true,
+      "chunk": 3,
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 23.647509476564448,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.963725,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": true,
+        "visual_approval": false
+      },
+      "cache_bytes": 53289399,
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "holes_mean": {
+        "single": {
+          "whole": 0.3368452734806958,
+          "lower_band": 0.4177010269726024
+        },
+        "two_timestamp": {
+          "whole": 0.19646584023447597,
+          "lower_band": 0.2553722630528843
+        },
+        "three_timestamp": {
+          "whole": 0.15533400633755853,
+          "lower_band": 0.21862474609823787
+        },
+        "pinhole_closed": {
+          "whole": 0.06007895136580748,
+          "lower_band": 0.09154708420529085
+        }
+      },
+      "all_live_identity_checks_passed": true
+    },
+    {
+      "sequence": "074",
+      "split": "val",
+      "tags": [
+        "night",
+        "intersection"
+      ],
+      "complete": true,
+      "chunk": 3,
+      "quality": {
+        "passed": true,
+        "heldout_psnr_db": 27.242384962977752,
+        "heldout_samples": 42,
+        "ground_alpha_min": 0.9969,
+        "psnr_threshold": 22.0,
+        "ground_alpha_threshold": 0.85,
+        "flag_psnr_below24": false,
+        "visual_approval": false
+      },
+      "cache_bytes": 44900590,
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "holes_mean": {
+        "single": {
+          "whole": 0.30980466218555675,
+          "lower_band": 0.36043209188124714
+        },
+        "two_timestamp": {
+          "whole": 0.1775163990609786,
+          "lower_band": 0.21493696815827312
+        },
+        "three_timestamp": {
+          "whole": 0.09895325758877922,
+          "lower_band": 0.11791711519746219
+        },
+        "pinhole_closed": {
+          "whole": 0.06549228903125315,
+          "lower_band": 0.08559368024854098
+        }
+      },
+      "all_live_identity_checks_passed": true
     }
   ],
   "chunks": [
@@ -405,7 +571,7 @@
     },
     {
       "chunk": 3,
-      "state": "failed",
+      "state": "complete",
       "attempts": [
         {
           "run_id": "vast-20261129T082148Z-37353-e7cb96",
@@ -427,11 +593,18 @@
           "approx_cost_usd": 0.0,
           "destroyed_verified": true,
           "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
+        },
+        {
+          "run_id": "vast-20261130T021401Z-50812-ebdc1b",
+          "classification": "SUCCESS",
+          "approx_cost_usd": 0.9192,
+          "destroyed_verified": true,
+          "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
         }
       ]
     }
   ],
-  "total_estimated_rental_cost_usd": 3.9396999999999998,
+  "total_estimated_rental_cost_usd": 4.8589,
   "maximum_total_budget_usd": 8,
   "reported_cost_is_provider_invoice": false,
   "visual_approval": false,

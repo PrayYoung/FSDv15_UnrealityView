@@ -1,0 +1,27 @@
+{
+  "schema": "unrealityview.flying.v1",
+  "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+  "sequence": "099",
+  "split": "train",
+  "frames": 68,
+  "raw_safetensors_bytes": 53773586,
+  "raw_safetensors_sha256": "59061ca4444803f89b569ae5a2048327f56b5bfbff887a68d983f54da3646a00",
+  "files": {
+    "cache.safetensors.gz": {
+      "bytes": 50636485,
+      "sha256": "cae4ad99c53d9421b717114460a3e24a6b631a450ef3019c342160e2c9654e1c"
+    },
+    "metadata.json": {
+      "bytes": 25187,
+      "sha256": "6277078d1d9a45f6f17b419a905d551e946d6c642e0ba1226038edf3dc924011"
+    },
+    "quality.json": {
+      "bytes": 236,
+      "sha256": "70e4fa1401dd1d755a818480f98868f42ec1a0d3141510f7fe853fac53f90ecc"
+    },
+    "inspection.png": {
+      "bytes": 1609446,
+      "sha256": "d3a638b47b9f48e92478ba399f831f30a6088a0e34d3fe52069b707a890adc9a"
+    }
+  }
+}
