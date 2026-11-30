@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "completed_updates": 2000,
+  "preflight_updates_excluded": 3,
+  "train_scenes": 10,
+  "val_scenes": 2,
+  "total_seconds": 6883.918572212104,
+  "best_checkpoint": {
+    "step": 1500,
+    "val_vgg": 1.2098442614078522,
+    "val_psnr": 22.276103496551514
+  },
+  "source": "generative3DGS+Difixteacher;notrealnovelviewgroundtruth",
+  "no_style_or_orbit_training": true
+}

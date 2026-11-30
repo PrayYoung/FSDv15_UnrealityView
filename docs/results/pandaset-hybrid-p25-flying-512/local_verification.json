@@ -1,0 +1,9 @@
+{
+  "classification": "SUCCESS",
+  "complete": true,
+  "checkpoint_verified": true,
+  "checkpoint_bytes": 79112392,
+  "best_step": 1500,
+  "tensors": 363,
+  "validation_frames": 136
+}
