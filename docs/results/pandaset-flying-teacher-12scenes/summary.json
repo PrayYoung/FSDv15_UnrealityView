@@ -420,6 +420,13 @@
           "approx_cost_usd": 0.0058,
           "destroyed_verified": true,
           "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
+        },
+        {
+          "run_id": "vast-20261130T021037Z-50575-f60186",
+          "classification": "INFRASTRUCTURE_FAILED",
+          "approx_cost_usd": 0.0,
+          "destroyed_verified": true,
+          "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
         }
       ]
     }
