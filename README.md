@@ -54,9 +54,11 @@ resident inputs (4.40fps including JPEG I/O),below the proposed20–30fps target
 Residual holes/seams and stale-content risk remain documented. The user approved
 [updated Step2](docs/FLYING_EXPORT_STEP2.md):392depth,causal t>t−5>t−10fill and one-pass
 pinhole closing for a10train/2val paired export in three budgeted chunks.
-[Export progress and scene strips](docs/results/pandaset-flying-teacher-12scenes/README.md)
-will update after each verified chunk. Hybrid P2.5 training remains gated by visual
-approval of all exported scenes.
+[All12 scene exports and strips](docs/results/pandaset-flying-teacher-12scenes/README.md)
+are verified locally. The user subsequently declared visual approval, including
+flagged084and099, and authorized the [512×320 Hybrid P2.5 pilot](docs/HYBRID_P25_TRAINING.md).
+Its [training report](docs/results/pandaset-hybrid-p25-flying-512/README.md) will
+record the best EMA selected during2000updates and full validation results.
 
 The independent [stateless PixArt-LCM pilot](docs/PROMPT_D_PROTOCOL.md) uses six
 raw cameras from frame t-1 to predict the observed **native front camera** at t,

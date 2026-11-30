@@ -1,0 +1,25 @@
+{
+  "visual_approval": true,
+  "approved_scenes": [
+    "040",
+    "006",
+    "067",
+    "047",
+    "034",
+    "011",
+    "084",
+    "073",
+    "027",
+    "024",
+    "099",
+    "074"
+  ],
+  "flagged_scenes_included": [
+    "084",
+    "099"
+  ],
+  "source": "User-declared approval in IMG0334/IMG0335, adopted by request to implement and train",
+  "recorded_at": "2026-11-30T06:21:00.629498+00:00",
+  "independent_agent_visual_review_claimed": false,
+  "immutable_cache_quality_files_unchanged": true
+}
