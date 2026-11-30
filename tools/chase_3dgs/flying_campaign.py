@@ -16,9 +16,13 @@ def now():return datetime.now(timezone.utc).isoformat()
 
 
 def never_rented(meta):
+    # A definitive expired-offer API rejection also proves no lease was created;
+    # transport timeouts after selecting an offer remain ambiguous and blocked.
+    rejected=str(meta.get('infrastructure_failure',''))
+    expired_offer='HTTP 400' in rejected and 'no_such_ask' in rejected
     return bool(meta.get('status')=='INFRA_FAILURE' and meta.get('final_classification')=='INFRASTRUCTURE_FAILED'
                 and not meta.get('instance_id') and not meta.get('instance_created_at')
-                and meta.get('attempts') and all(not a.get('selected_offer') for a in meta['attempts']))
+                and meta.get('attempts') and (expired_offer or all(not a.get('selected_offer') for a in meta['attempts'])))
 
 
 def recorded_terminal(meta):
