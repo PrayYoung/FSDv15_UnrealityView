@@ -1,0 +1,16 @@
+{
+  "run_id": "vast-20261130T062636Z-59411-83bda8",
+  "source_commit": "e5c650912abb99fa1acba66adef81768e08b5928",
+  "classification": "SUCCESS",
+  "approx_cost_usd": 0.518,
+  "destroyed_verified": true,
+  "verification": {
+    "classification": "SUCCESS",
+    "complete": true,
+    "checkpoint_verified": true,
+    "checkpoint_bytes": 79112392,
+    "best_step": 1500,
+    "tensors": 363,
+    "validation_frames": 136
+  }
+}

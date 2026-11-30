@@ -1,0 +1,60 @@
+{
+  "experiment": "hybrid_p25_flying_512",
+  "resolution": [
+    512,
+    320
+  ],
+  "target_latent_shape": [
+    4,
+    40,
+    64
+  ],
+  "tokens": 1600,
+  "steps": 2000,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "effective_batch": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.02,
+  "warmup": 150,
+  "ema_decay": 0.992,
+  "grad_clip": 1.0,
+  "seed": 42,
+  "validation_every": 250,
+  "selection": "minimum_fixed16frame_ema_val_vgg",
+  "active_rows": [
+    6,
+    313
+  ],
+  "hole_augmentation_probability": 0.3,
+  "single_camera_dropout_probability": 0.1,
+  "rough_input_noise_std_max": 0.06,
+  "loss_weights": {
+    "pseudo_huber": 0.5,
+    "charbonnier": 2.0,
+    "vgg": 0.8
+  },
+  "residual": "rough*augmented_mask + 0.1identity_initialized_head(raw_DiT_first4channels)",
+  "stateless": true,
+  "generated_history": false,
+  "maximum_paid_attempts": 1,
+  "max_cost_usd": 1.5,
+  "hourly_ceiling_usd": 0.35,
+  "visual_approval": true,
+  "visual_approval_basis": "User-declared in IMG0334/IMG0335 and request to implement and train",
+  "pins": {
+    "transformer": {
+      "repo": "PixArt-alpha/PixArt-LCM-XL-2-1024-MS",
+      "revision": "e153060b10990994d2ed31304b3224da47fbd740"
+    },
+    "taesd": {
+      "repo": "madebyollin/taesd",
+      "revision": "614f76814bbe30edbe2e627ace1c2234c81a2c0e"
+    }
+  },
+  "visual_approval_source": "User-declared approval in IMG0334/0335;user requested implement and train",
+  "reserved_test_access": false,
+  "archive_download": false
+}
