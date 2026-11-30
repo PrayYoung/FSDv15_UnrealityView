@@ -52,3 +52,5 @@ Estimated rental cost recorded so far: **$4.8589**. The current operational aggr
 ![Scene 099:front,3-ts rough,M,teacher](scenes/099/inspection.png)
 
 ![Scene 074:front,3-ts rough,M,teacher](scenes/074/inspection.png)
+
+The subsequent Step3 request records user-declared visual approval of all twelve scenes, including084and099. [Approval receipt](visual_approval.json) supersedes the at-export pending-review fields; immutable cache quality records are preserved. [Updated512×320training protocol](../../HYBRID_P25_TRAINING.md).
