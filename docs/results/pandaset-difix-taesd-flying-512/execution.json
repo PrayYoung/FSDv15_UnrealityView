@@ -1,0 +1,11 @@
+{
+  "run_id": "vast-20261201T052236Z-78033-328880",
+  "source_commit": "3cfd5284d5e6bd28cc839553359327bfc3ded696",
+  "classification": "WORKLOAD_FAILED",
+  "approx_cost_usd": 0.039,
+  "destroyed_verified": true,
+  "verification": {
+    "complete": false,
+    "classification": "WORKLOAD_FAILED"
+  }
+}
