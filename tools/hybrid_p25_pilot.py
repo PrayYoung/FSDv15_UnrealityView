@@ -10,7 +10,7 @@ from tools.chase_3dgs.flying_campaign import terminal_receipt
 from tools.remote_runner.artifact_sync import validate_return
 
 
-def verify_results(root,classification):
+def verify_results(root,classification,expected_steps=2000):
     root=Path(root);validate_return(root);report=dict(classification=classification,complete=False,checkpoint_verified=False)
     weight=root/'best_val_ema.safetensors'
     if weight.exists():
@@ -21,9 +21,13 @@ def verify_results(root,classification):
         report.update(checkpoint_verified=True,checkpoint_bytes=weight.stat().st_size,best_step=best['step'],tensors=len(state));del state
     if classification=='SUCCESS':
         if not report['checkpoint_verified']:raise ValueError('Successful pilot is missing the best EMA')
-        if [r['step'] for r in curve]!=list(range(250,2001,250)):raise ValueError('Mandatory250-update validation checkpoints missing')
+        if [r['step'] for r in curve]!=list(range(250,expected_steps+1,250)):raise ValueError('Mandatory250-update validation checkpoints missing')
         summary=json.loads((root/'summary.json').read_text());evaluation=json.loads((root/'evaluation.json').read_text())
-        if summary['completed_updates']!=2000 or len(evaluation['scene_reports'])!=2 or {s['sequence'] for s in evaluation['scene_reports']}!={'047','074'} or any(s['frames']!=68 for s in evaluation['scene_reports']):raise ValueError('Incomplete final validation')
+        if summary['completed_updates']!=expected_steps or len(evaluation['scene_reports'])!=2 or {s['sequence'] for s in evaluation['scene_reports']}!={'047','074'} or any(s['frames']!=68 for s in evaluation['scene_reports']):raise ValueError('Incomplete final validation')
+        if expected_steps==3000:
+            sanity=json.loads((root/'step0_sanity.json').read_text());preflight=json.loads((root/'cuda_preflight.json').read_text());config=json.loads((root/'run_config.json').read_text())
+            if not sanity['passed'] or sanity['step0_val_psnr']<15 or sanity['optimizer_updates']!=0 or not preflight['cond_embed_gradient_checked']:raise ValueError('V2 required preflight failed')
+            if config['timestep']!=200 or config['scheduler_prediction_type']!='epsilon' or config['lora_rank']!=32 or any('res_head' in k for k in expected):raise ValueError('V2 architecture contract failed')
         for seq,tag in (('047','day'),('074','night')):
             with Image.open(root/f'val_{seq}_comparison.png') as image:
                 if image.size!=(2048,1376):raise ValueError('Comparison panel size mismatch')
@@ -38,6 +42,9 @@ def verify_results(root,classification):
 
 
 def publish(repo,root,state,verification):
+    if state.get('version')==2:
+        from tools.hybrid_p25_v2_report import publish_v2
+        return publish_v2(repo,root,state,verification)
     repo=Path(repo);root=Path(root);relative=Path('docs/results/pandaset-hybrid-p25-flying-512');out=repo/relative;out.mkdir(parents=True,exist_ok=True)
     for name in ('summary.json','evaluation.json','training_curve.json','validation_curve.json','best_checkpoint.json','cuda_preflight.json','parameters.json','run_config.json'):
         if (root/name).is_file():shutil.copy2(root/name,out/name)
@@ -73,7 +80,8 @@ def run(path):
         def save():s['last_updated_at']=datetime.now(timezone.utc).isoformat();atomic_json(path,s)
         s.update(state='launching',controller_pid=os.getpid());save()
         try:
-            argv=['vast-run','run','--project-root',s['staging_root'],'--gpu-model','RTX 3090','--min-reliability','.99','--min-cuda-version','12.4','--preferred-price','.20','--max-price','.35','--disk-gb','50','--max-infra-retries','0','--max-cost-usd','1.50','--remote-setup-command-file','scripts/hybrid_p25_setup.sh','--sync-path','outputs/hybrid_p25_return','--command-file','scripts/hybrid_p25_job.sh','--discard-snapshot-after-upload']
+            return_path=s.get('return_path','outputs/hybrid_p25_return')
+            argv=['vast-run','run','--project-root',s['staging_root'],'--gpu-model','RTX 3090','--min-reliability','.99','--min-cuda-version','12.4','--preferred-price','.20','--max-price','.35','--disk-gb','50','--max-infra-retries','0','--max-cost-usd',str(s.get('max_cost_usd',1.5)),'--remote-setup-command-file','scripts/hybrid_p25_setup.sh','--sync-path',return_path,'--command-file',s.get('job_file','scripts/hybrid_p25_job.sh'),'--discard-snapshot-after-upload']
             for host in (102063,47374,78246,173122,108684,558902,302421):argv+=['--exclude-host-id',str(host)]
             with path.with_suffix('.log').open('a',buffering=1) as log:
                 process=subprocess.Popen(argv,cwd=s['staging_root'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1);s['owner_cli_pid']=process.pid;save()
@@ -84,8 +92,8 @@ def run(path):
                 s['cli_exit_code']=process.wait()
                 if not s.get('run_id'):raise RuntimeError('Canonical runner did not return a run identity')
                 mp,meta,cost=terminal_receipt('vast-run',s['run_id'],log)
-                s.update(metadata_path=str(mp),classification=meta.get('final_classification'),approx_cost_usd=cost,destroyed_verified=True,result_dir=str(Path(meta['outputs_dir'])/'outputs/hybrid_p25_return'));save()
-            root=Path(s['result_dir']);verification=verify_results(root,s['classification']) if root.exists() else dict(complete=False,reason='No workload return')
+                s.update(metadata_path=str(mp),classification=meta.get('final_classification'),approx_cost_usd=cost,destroyed_verified=True,result_dir=str(Path(meta['outputs_dir'])/return_path));save()
+            root=Path(s['result_dir']);verification=verify_results(root,s['classification'],s.get('expected_steps',2000)) if root.exists() else dict(complete=False,reason='No workload return')
             s['state']='complete' if verification.get('complete') else 'needs_review';s['verification']=verification;save();publish(s['repo_root'],root,s,verification);s['published']=True;save()
         except Exception as error:s.update(state='stopped',error=str(error));save();raise
 

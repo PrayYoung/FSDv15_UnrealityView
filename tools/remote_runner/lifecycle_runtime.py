@@ -45,7 +45,7 @@ def compact_progress(metadata,key,ssh_argv):
     root=shlex.quote(metadata['remote_workdir'])
     script=f'''set -euo pipefail
 cd {root}
-for file in outputs/hybrid_p25_return/progress.json outputs/hybrid_p25_return/cuda_preflight.json outputs/hybrid_p25_return/optimizer_progress.json outputs/hybrid_p25_return/best_checkpoint.json outputs/flying_cache_return/progress.json outputs/flying_cache_return/chunk_summary.json outputs/chase_teacher/stage_times.json outputs/chase_teacher/archive_record.json outputs/chase_teacher_return/optimizer_progress.json outputs/pixart_stateless_return/optimizer_progress.json; do
+for file in outputs/hybrid_p25_v2_return/progress.json outputs/hybrid_p25_v2_return/step0_sanity.json outputs/hybrid_p25_v2_return/cuda_preflight.json outputs/hybrid_p25_v2_return/optimizer_progress.json outputs/hybrid_p25_v2_return/best_checkpoint.json outputs/hybrid_p25_return/progress.json outputs/hybrid_p25_return/cuda_preflight.json outputs/hybrid_p25_return/optimizer_progress.json outputs/hybrid_p25_return/best_checkpoint.json outputs/flying_cache_return/progress.json outputs/flying_cache_return/chunk_summary.json outputs/chase_teacher/stage_times.json outputs/chase_teacher/archive_record.json outputs/chase_teacher_return/optimizer_progress.json outputs/pixart_stateless_return/optimizer_progress.json; do
   if [ -f "$file" ]; then printf '\\n%s\\n' "$file"; head -c 4096 "$file"; fi
 done
 for file in .vast-managed/*/worker.log; do
