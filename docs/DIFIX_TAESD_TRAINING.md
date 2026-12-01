@@ -35,3 +35,7 @@ Local checks: six contract unit tests plus preserved PixArt tests; isolated exec
 ## Pre-experiment critic review
 
 Potential confounders remain: this bundles a different restoration backbone, reference interface and codec; it cannot attribute quality changes to one component alone. Native fallback sacrifices the tiny-codec objective and is labeled accordingly. Finetuning and checkpoint selection use two validation scenes, so generalization is unresolved. The tiny codec may be incompatible with the native VAE's trained skip path; the frozen zero-shot gates specifically test that risk. A scientific gate failure is a retained result and does not authorize another paid attempt.
+
+## Parity debugging follow-up
+
+The first attempt failed the unchanged parity gate before training. [Investigation](results/pandaset-difix-taesd-flying-512/DEBUGGING.md) distinguishes confirmed local checks from the still-unverified CUDA correction. The optional `--parity-only` entry point accepts only the validation caches and skips VGG/training; its separate job script does not resubmit the original training attempt.

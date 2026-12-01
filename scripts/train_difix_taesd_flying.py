@@ -115,14 +115,10 @@ def save_adapter(output,model,state,step,score,label):
 
 @torch.no_grad()
 def parity(pipe,model,native,val,output):
-    rough=val.data[0]['rough_rgb'][0:1].cuda().float()/255;ref=val.data[0]['reference_rgb'][0:1].cuda()
-    with torch.autocast('cuda',dtype=torch.bfloat16):
-        oracle=pipe(prompt_embeds=model.prompt,image=rough,ref_image=ref,num_inference_steps=1,timesteps=[199],guidance_scale=0.,height=320,width=512,output_type='latent',generator=torch.Generator(device='cuda').manual_seed(71)).images
-        g=torch.Generator(device='cuda').manual_seed(71)
-        z,_=native.encode(torch.cat((rough,ref)),sample=True,generator=g)
-        ours=model.joint_step(z,generator=g)[:1]
-    difference=float((oracle.float()-ours.float()).abs().max())
-    return dict(max_abs=difference,tolerance=.001,passed=difference<.001,space='post_scheduler_target_latent',native_pipeline_posterior='sample',production_posterior='mode',generator_seed=71)
+    from unrealityview.pipeline2.difix_parity import pipeline_parity
+    rough=val.data[0]['rough_rgb'][0:1].cuda().float()/255
+    ref=val.data[0]['reference_rgb'][0:1].cuda()
+    return pipeline_parity(pipe,model,native,rough,ref)
 
 
 @torch.no_grad()
@@ -184,14 +180,14 @@ def evaluate(model,codecs,selected,val,vgg,output,zero_state,trained_state,basel
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--parity-only',action='store_true',help='Only two validation caches, no VGG download or optimizer; preserve the strict parity gate');a=p.parse_args()
     if not torch.cuda.is_available() or torch.cuda.get_device_properties(0).total_memory<23*2**30:raise RuntimeError('24GB CUDA required')
     seed();torch.set_num_threads(4);output=a.output;output.mkdir(parents=True,exist_ok=True);start=time.monotonic()
     config=json.loads(Path('configs/difix_taesd_flying.json').read_text());contract=json.loads(Path('configs/difix_taesd_contract.json').read_text())
-    atomic_json(output/'run_config.json',dict(**config,contract=contract));atomic_json(output/'progress.json',dict(stage='verify_caches'))
-    selection=json.loads(Path('configs/flying_export_selection.json').read_text());train=FlyingScenes(a.cache,selection,'train');val=FlyingScenes(a.cache,selection,'val')
-    if val.ids!=['047','074'] or set(train.ids)&set(val.ids):raise ValueError('Split mismatch')
-    atomic_json(output/'data_receipt.json',dict(train=train.ids,val=val.ids,frames_per_scene=68,manifests=train.receipts+val.receipts,reserved_test_access=False,native_archive_download=False))
+    atomic_json(output/'run_config.json',dict(**config,contract=contract,parity_only=a.parity_only));atomic_json(output/'progress.json',dict(stage='verify_caches'))
+    selection=json.loads(Path('configs/flying_export_selection.json').read_text());train=None if a.parity_only else FlyingScenes(a.cache,selection,'train');val=FlyingScenes(a.cache,selection,'val')
+    if val.ids!=['047','074'] or (train is not None and set(train.ids)&set(val.ids)):raise ValueError('Split mismatch')
+    atomic_json(output/'data_receipt.json',dict(train=train.ids if train is not None else [],val=val.ids,frames_per_scene=68,manifests=(train.receipts if train is not None else [])+val.receipts,reserved_test_access=False,native_archive_download=False))
     atomic_json(output/'progress.json',dict(stage='load_pinned_models'))
     # Pin and hash executable remote code before trusting the model loader.
     for name,spec in contract['files'].items():
@@ -208,12 +204,18 @@ def main():
     tiny_ae=AutoencoderTiny.from_pretrained(pins['repo'],revision=pins['revision'],use_safetensors=True,torch_dtype=torch.bfloat16).cuda().eval().requires_grad_(False)
     codecs={'taesd':Codec(tiny_ae),'native_vae':Codec(pipe.vae,True)}
     model=DifixRefiner(pipe.unet,pipe.scheduler,prompt,config['lora_rank'],config['lora_alpha']);model.eval()
-    vgg=ChannelNormalizedVGG16().cuda().eval();refs(val,codecs['taesd'])
+    refs(val,codecs['taesd'])
     atomic_json(output/'progress.json',dict(stage='pipeline_parity'))
     check=parity(pipe,model,codecs['native_vae'],val,output)
     sanity=dict(parity=check,codec=codec_sanity(codecs['native_vae'],codecs['taesd'],val),view_order='target0,reference0,target1,reference1',native_decode_skips='rough-only; explicit per-call context',scheduler=contract['scheduler_config'])
     atomic_json(output/'step_sanity.json',sanity)
-    if not check['passed']:raise RuntimeError('Pipeline latent parity gate failed')
+    if not check['passed']:
+        atomic_json(output/'summary.json',dict(status='pipeline_parity_failed',completed_updates=0,parity_only=a.parity_only,first_divergent_stage=check['first_stage_above_tolerance'],total_seconds=time.monotonic()-start))
+        raise RuntimeError('Pipeline latent parity gate failed')
+    if a.parity_only:
+        atomic_json(output/'summary.json',dict(status='parity_diagnostic_completed',completed_updates=0,parity_only=True,total_seconds=time.monotonic()-start))
+        return
+    vgg=ChannelNormalizedVGG16().cuda().eval()
     pipe.text_encoder.to('cpu');pipe.text_encoder=None;torch.cuda.empty_cache()
     zero=model.adapter_state();zero_scores={};zero_images={};latency={}
     atomic_json(output/'progress.json',dict(stage='zero_shot_benchmarks'))

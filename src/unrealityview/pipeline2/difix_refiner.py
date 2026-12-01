@@ -53,9 +53,12 @@ class DifixRefiner(nn.Module):
         delta=self.mask_embed(self.current_masks.float()).to(out.dtype)
         return out+interleave(delta,torch.zeros_like(delta))
     def joint_step(self,z, generator=None):
-        prompt=self.prompt.expand(len(z),-1,-1)
-        eps=self.unet(self.scheduler.scale_model_input(z,199),199,encoder_hidden_states=prompt,return_dict=False)[0]
-        return self.scheduler.step(eps,199,z,generator=generator,return_dict=False)[0]
+        # Match the oracle's materialized two-view prompt and scheduled tensor.
+        # A broadcast (stride-zero) prompt can choose different BF16 CUDA kernels.
+        prompt=self.prompt.expand(len(z),-1,-1).contiguous()
+        timestep=self.scheduler.timesteps[0]
+        eps=self.unet(self.scheduler.scale_model_input(z,timestep),timestep,encoder_hidden_states=prompt,return_dict=False)[0]
+        return self.scheduler.step(eps,timestep,z,generator=generator,return_dict=False)[0]
     def forward(self,rough,reference,mask,observed):
         self.current_masks=torch.cat((mask,observed),1)
         try: return self.joint_step(interleave(rough,reference))[::2]
