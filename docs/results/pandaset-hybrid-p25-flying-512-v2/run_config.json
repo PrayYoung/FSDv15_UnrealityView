@@ -1,0 +1,70 @@
+{
+  "experiment": "hybrid_p25_flying_512_v2",
+  "architecture": "t200_polishing_v2",
+  "resolution": [
+    512,
+    320
+  ],
+  "target_latent_shape": [
+    4,
+    40,
+    64
+  ],
+  "tokens": 1600,
+  "steps": 3000,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "effective_batch": 16,
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "learning_rate": 0.0002,
+  "min_learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "warmup": 150,
+  "ema_decay": 0.992,
+  "grad_clip": 1.0,
+  "seed": 42,
+  "validation_every": 250,
+  "selection": "minimum_fixed16frame_ema_val_vgg",
+  "active_rows": [
+    6,
+    313
+  ],
+  "hole_augmentation_probability": 0.3,
+  "single_camera_dropout_probability": 0.1,
+  "rough_input_noise_std_max": 0.06,
+  "rough_noise_location": "cond_embed_copy_only",
+  "loss_weights": {
+    "pseudo_huber": 0.5,
+    "charbonnier": 2.0,
+    "vgg": 0.8
+  },
+  "stateless": true,
+  "generated_history": false,
+  "timestep": 200,
+  "step0_minimum_validation_psnr_db": 15.0,
+  "maximum_paid_attempts": 1,
+  "max_cost_usd": 2.0,
+  "hourly_ceiling_usd": 0.35,
+  "baseline_result_commit": "0c2dfb54d61053eed2856e65f5b474d72fba43c0",
+  "visual_approval": true,
+  "visual_approval_basis": "User approved original12caches and requested IMG0336/0337 v2 experiment",
+  "pins": {
+    "transformer": {
+      "repo": "PixArt-alpha/PixArt-LCM-XL-2-1024-MS",
+      "revision": "e153060b10990994d2ed31304b3224da47fbd740"
+    },
+    "taesd": {
+      "repo": "madebyollin/taesd",
+      "revision": "614f76814bbe30edbe2e627ace1c2234c81a2c0e"
+    }
+  },
+  "visual_approval_source": "User approved original12caches and requested IMG0336/0337 v2 experiment",
+  "reserved_test_access": false,
+  "archive_download": false,
+  "alpha_bar": 0.6563470363616943,
+  "a": 0.8101524772298696,
+  "b": 0.5862192112497727,
+  "scheduler_prediction_type": "epsilon",
+  "scheduler_revision": "e153060b10990994d2ed31304b3224da47fbd740"
+}

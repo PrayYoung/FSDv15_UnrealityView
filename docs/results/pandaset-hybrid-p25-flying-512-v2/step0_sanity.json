@@ -1,0 +1,16 @@
+{
+  "step0_val_psnr": 15.832413911819458,
+  "step0_val_vgg": 1.4612649083137512,
+  "passed": true,
+  "threshold_db": 15.0,
+  "validation_frames": 16,
+  "optimizer_updates": 0,
+  "zero_effective_lora_and_cond_embed_verified": true,
+  "scheduler": {
+    "timestep": 200,
+    "alpha_bar": 0.6563470363616943,
+    "a": 0.8101524772298696,
+    "b": 0.5862192112497727,
+    "scheduler_prediction_type": "epsilon"
+  }
+}

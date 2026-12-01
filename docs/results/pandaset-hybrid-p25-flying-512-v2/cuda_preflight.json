@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "optimizer_updates": 3,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "peak_vram_bytes": 4260211200,
+  "seconds_per_update": 3.430647373548709,
+  "per_update_seconds": [
+    3.5270325331948698,
+    3.4285862990655005,
+    3.432708448031917
+  ],
+  "preflight_grad_norms": [
+    4.103384017944336,
+    1.7897863388061523,
+    0.6750010848045349
+  ],
+  "cond_embed_gradient_checked": true,
+  "throughput_excludes_first_warmup_update": true,
+  "all28blocks_gradient_checked": true,
+  "finite_losses": true,
+  "synthetic_timing": false
+}
