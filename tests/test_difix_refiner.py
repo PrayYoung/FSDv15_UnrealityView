@@ -16,7 +16,7 @@ def test_pairing_and_target_only_mask_identity_gradients():
         def forward(self,x,*args,**kwargs):
             h=self.conv_in(x);return (self.to_q(h.permute(0,2,3,1)).permute(0,3,1,2),)
     class Scheduler:
-        def set_timesteps(self,**kw):pass
+        def set_timesteps(self,**kw):self.timesteps=torch.tensor([199])
         def scale_model_input(self,z,t):return z
         def step(self,eps,t,z,**kw):return (z-eps,)
     base=UNet();x=torch.randn(4,4,5,7);r=torch.randn_like(x);m=torch.ones(4,1,5,7)
@@ -79,3 +79,45 @@ def test_frozen_gate_does_not_relax_after_failure():
     assert choose_codec(16,20,81,c) is None
     assert choose_codec(16,18,70,c) is None
     assert choose_codec(float('nan'),20,70,c) is None
+
+
+def test_joint_step_uses_scheduled_timestep_and_materialized_prompt():
+    class UNet(nn.Module):
+        def __init__(self):
+            super().__init__();self.conv_in=nn.Conv2d(4,4,1);self.to_q=nn.Linear(4,4);self.seen=[]
+        def forward(self,x,t,encoder_hidden_states,**kwargs):
+            self.seen.append((t,encoder_hidden_states.stride(),encoder_hidden_states.is_contiguous()))
+            return (self.conv_in(x),)
+    class Scheduler:
+        def set_timesteps(self,**kwargs):self.timesteps=torch.tensor([199])
+        def scale_model_input(self,z,t):assert t is self.saved;return z
+        def step(self,eps,t,z,**kwargs):assert t is self.saved;return (z-eps,)
+    # Record object identity on indexing to ensure one tensor is passed through.
+    class Steps:
+        def __init__(self,t):self.t=t
+        def __getitem__(self,key):return self.t
+    base=UNet();scheduler=Scheduler();m=DifixRefiner(base,scheduler,torch.randn(1,5,4),rank=2,alpha=4)
+    scheduler.saved=torch.tensor(199);scheduler.timesteps=Steps(scheduler.saved)
+    m.joint_step(torch.randn(8,4,3,3))
+    assert base.seen[0][0] is scheduler.saved and base.seen[0][2]
+    assert base.seen[0][1][0]>0
+
+
+def test_parity_capture_preserves_signature_and_removes_hooks_after_error():
+    import inspect
+    from unrealityview.pipeline2.difix_parity import capture,tensor_difference
+    class Scheduler:
+        def step(self,epsilon,timestep,sample,generator=None,return_dict=False):return (sample,)
+    vae=nn.Module();vae.encoder=nn.Module();vae.encoder.conv_in=nn.Conv2d(3,4,1)
+    class Pipeline:
+        def __init__(self):self.vae=vae;self.scheduler=Scheduler();self.unet=nn.Linear(2,2)
+        def prepare_latents(self,image,batch_size,num_images_per_prompt,dtype,device,generator=None):return image
+    pipe=Pipeline();prepare=pipe.prepare_latents;step=pipe.scheduler.step
+    with pytest.raises(RuntimeError,match='deliberate'):
+        with capture(pipe):
+            assert inspect.signature(pipe.scheduler.step)==inspect.signature(step)
+            assert inspect.signature(pipe.prepare_latents)==inspect.signature(prepare)
+            raise RuntimeError('deliberate')
+    assert pipe.scheduler.step==step and pipe.prepare_latents==prepare
+    assert not pipe.unet._forward_hooks and not pipe.unet._forward_pre_hooks and not vae.encoder.conv_in._forward_pre_hooks
+    assert tensor_difference(torch.ones(2),torch.zeros(2))['max_abs']==1
