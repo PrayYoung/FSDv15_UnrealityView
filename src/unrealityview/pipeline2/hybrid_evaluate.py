@@ -36,7 +36,7 @@ def metrics(pred,truth,mask,observed,vgg):
 
 
 @torch.no_grad()
-def evaluate(model,ae,vgg,val,output):
+def evaluate(model,ae,vgg,val,output,method_label='Hybrid best-val EMA'):
     from scripts.train_hybrid_flying import inference
     example=val.batch([(0,0)],'cuda');eps=torch.randn_like(example['rough'])
     with torch.autocast('cuda',dtype=torch.bfloat16):unfused=inference(model,example,eps).float()
@@ -63,7 +63,7 @@ def evaluate(model,ae,vgg,val,output):
         report['camera_conditioning_vgg_improvement']=report['variants']['drop_all_6_cams']['vgg_distance']-report['variants']['with_6_cams']['vgg_distance']
         reports.append(report);atomic_json(output/'per_scene.json',reports)
         sheet=Image.new('RGB',(2048,344*4),'#111820');draw=ImageDraw.Draw(sheet)
-        labels=['Native front: cached inspection preview','Raw 3-ts rough','Hybrid best-val EMA','PoseB generative teacher']
+        labels=['Native front: cached inspection preview','Raw 3-ts rough',method_label,'PoseB generative teacher']
         for row,index in enumerate((12,35,55,75)):
             pictures=[val.front_preview(scene,index),rgb_image(rough[index-12]),rgb_image(predictions['with_6_cams'][index-12]),rgb_image(truth[index-12])]
             for col,(picture,label) in enumerate(zip(pictures,labels)):

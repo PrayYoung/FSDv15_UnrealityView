@@ -60,6 +60,12 @@ flagged084and099, and authorized the [512×320 Hybrid P2.5 pilot](docs/HYBRID_P2
 Its [training report](docs/results/pandaset-hybrid-p25-flying-512/README.md) will
 record the best EMA selected during2000updates and full validation results.
 
+The completed v1 pilot is preserved. The user authorized a separate
+[v2 timestep200 polishing experiment](docs/HYBRID_P25_V2.md), with rank32LoRA,
+3000updates and no separate output skip/residual head. Its
+[v2 report](docs/results/pandaset-hybrid-p25-flying-512-v2/README.md) will compare
+against the frozen v1 results on the same validation frames.
+
 The independent [stateless PixArt-LCM pilot](docs/PROMPT_D_PROTOCOL.md) uses six
 raw cameras from frame t-1 to predict the observed **native front camera** at t,
 with1200tokens, LoRA, calibrated rays and no previous latent input. Its completed v2 GPU result is reported above; the
