@@ -1,0 +1,66 @@
+{
+  "train": [],
+  "val": [
+    "047",
+    "074"
+  ],
+  "frames_per_scene": 68,
+  "manifests": [
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
+      "sequence": "047",
+      "split": "val",
+      "frames": 68,
+      "raw_safetensors_bytes": 48944282,
+      "raw_safetensors_sha256": "9b3cac34445e1ef20a3c5d32c627be0e8c10c6a4f361a56bbe0538a692ac5e92",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 45474454,
+          "sha256": "c1b6fa04243d10e0c8702c1d41c0e9469156566b1cf0776e0a967055dff615be"
+        },
+        "metadata.json": {
+          "bytes": 25186,
+          "sha256": "6e2b6a4329db55c4fdc6b4036c3095df77ddf3fb52031cd58a0c150bc1d012fe"
+        },
+        "quality.json": {
+          "bytes": 237,
+          "sha256": "c285d8e24c35e74d99182132409121b5dc09ef3ddedb46256fe3660ec6f68a0b"
+        },
+        "inspection.png": {
+          "bytes": 1405538,
+          "sha256": "ca6ce6c4c02e01d1e923c7641f4830f2867a56cc8c18d8b9bb87be795b279595"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "sequence": "074",
+      "split": "val",
+      "frames": 68,
+      "raw_safetensors_bytes": 46673022,
+      "raw_safetensors_sha256": "0b357ddf23c216e0499ac876e1591dc086154c5d80f12cb6be8ec3b36799346d",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 42864537,
+          "sha256": "ae4893399aecfeee0f8d75934cb7420b98a08cbdcdc40a4985c44a3f83ea918a"
+        },
+        "metadata.json": {
+          "bytes": 25184,
+          "sha256": "6efbb5e914c5126424fa39b0705c8e6e21aa0cbf6f028e90edae6d706ce1bf8c"
+        },
+        "quality.json": {
+          "bytes": 235,
+          "sha256": "0a69bf010076afc4f6681264843e599e550feeba7ba16c2f4d735d098e50b01d"
+        },
+        "inspection.png": {
+          "bytes": 1188697,
+          "sha256": "79ce38b46b60fc7431aa2b142d032ebd9af7d643b186abb77632ef877e138a1f"
+        }
+      }
+    }
+  ],
+  "reserved_test_access": false,
+  "native_archive_download": false
+}
