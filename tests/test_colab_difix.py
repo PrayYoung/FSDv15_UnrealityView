@@ -123,3 +123,16 @@ def test_status_read_failure_is_unavailable_not_a_worker_failure(tmp_path):
     for error in (subprocess.TimeoutExpired('colab',30),OSError('temporary IO')):
         def cli(*args,**kwargs):raise error
         assert download_json(cli,'session','/content/status.json',tmp_path/'status.json') is None
+
+
+def test_vast_keeps_resumable_state_without_colab_chunk_duplicates(tmp_path,monkeypatch):
+    import torch
+    from unrealityview.runtime.training_recovery import save_recovery
+    monkeypatch.setenv('UNREALITY_RECOVERY_CHUNKS','0')
+    class Model:
+        def adapter_state(self):return {'x':torch.ones(2)}
+    model=Model();optimizer=torch.optim.AdamW([torch.nn.Parameter(torch.ones(2))])
+    save_recovery(tmp_path,model,optimizer,model.adapter_state(),300,1.,[],[],'taesd',{})
+    assert (tmp_path/'resume_latest.pt').exists()
+    assert not (tmp_path/'recovery').exists() and not (tmp_path/'recovery_manifest.json').exists()
+    assert torch.load(tmp_path/'resume_latest.pt',weights_only=False)['step']==300

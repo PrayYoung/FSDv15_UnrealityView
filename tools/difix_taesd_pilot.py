@@ -1,5 +1,5 @@
 """Single canonical Vast attempt, validated critical returns and isolated report."""
-import argparse,fcntl,hashlib,json,os,re,shutil,subprocess
+import argparse,fcntl,hashlib,json,os,re,shutil,subprocess,sys
 from datetime import datetime,timezone
 from pathlib import Path
 import torch
@@ -48,11 +48,11 @@ def verify(root,classification):
 
 
 def publish(repo,root,state,verification):
-    repo=Path(repo);verify_v1(repo,state['baseline_files']);out=repo/RESULT;out.mkdir(parents=True,exist_ok=True)
-    allow=('summary.json','evaluation.json','training_curve.json','validation_curve.json','best_checkpoint.json','cuda_preflight.json','step_sanity.json','parameters.json','run_config.json','data_receipt.json','step0_val_047.png','step0_val_074.png','val_047_comparison.png','val_074_comparison.png','val_047_day_difix.gif','val_074_night_difix.gif')
+    repo=Path(repo);verify_v1(repo,state['baseline_files']);relative=Path(state.get('result_relative_path',str(RESULT)));out=repo/relative;out.mkdir(parents=True,exist_ok=True)
+    allow=('summary.json','evaluation.json','training_curve.json','validation_curve.json','best_checkpoint.json','cuda_preflight.json','step_sanity.json','parameters.json','run_config.json','data_receipt.json','resume_receipt.json','step0_val_047.png','step0_val_074.png','val_047_comparison.png','val_074_comparison.png','val_047_day_difix.gif','val_074_night_difix.gif')
     for name in allow:
         if (root/name).is_file():shutil.copy2(root/name,out/name)
-    receipt={k:state.get(k) for k in ('run_id','source_commit','classification','approx_cost_usd','destroyed_verified')};receipt['verification']=verification;atomic_json(out/'execution.json',receipt)
+    receipt={k:state.get(k) for k in ('run_id','source_commit','classification','approx_cost_usd','destroyed_verified','resumed_from_step','resume_checkpoint_sha256','backend')};receipt['verification']=verification;atomic_json(out/'execution.json',receipt)
     lines=['# Difix refiner with a TAESD compatibility gate','',f"Execution: **{state['classification']}**. Full training completed: **{verification.get('complete',False)}**. Prior PixArt result folders remain unchanged. Weights and prompt embeddings stay private.",'']
     if (root/'step_sanity.json').exists():
         sanity=json.loads((root/'step_sanity.json').read_text());lines += [f"Selected codec: `{sanity.get('selected_codec')}`. Compatibility gate passed: **{sanity.get('passed',False)}**.",'']
@@ -67,12 +67,12 @@ def publish(repo,root,state,verification):
         lines+=['',f"Best selected variant: `{data['trained_variant']}`. The step0 baseline was eligible to win checkpoint selection. Temporal and region metrics, BF16 fusion differences and component timings are in evaluation.json.",'']
     for name in ('step0_val_047.png','step0_val_074.png','val_047_comparison.png','val_074_comparison.png','val_047_day_difix.gif','val_074_night_difix.gif'):
         if (out/name).exists():lines += [f'![{name}]({name})','']
-    lines+=['All scores compare against generated dynamic3DGS+Difix teachers, not real novel-view ground truth. These validation scenes also select checkpoints; no independent-test claim. M1 includes pinhole-filled pixels. Reference/prompt encoding and the explicit reconstruction front end are excluded from measured refiner latency. No reserved scenes, native archives, style training or orbit training.','', '[Frozen protocol](../../DIFIX_TAESD_TRAINING.md)','']
+    lines+=['All scores compare against generated dynamic3DGS+Difix teachers, not real novel-view ground truth. These validation scenes also select checkpoints; no independent-test claim. M1 includes pinhole-filled pixels. Reference/prompt encoding and the explicit reconstruction front end are excluded from measured refiner latency. No reserved scenes, native archives, style training or orbit training.','', '[Frozen protocol](https://github.com/PrayYoung/FSDv15_UnrealityView/blob/main/docs/DIFIX_TAESD_TRAINING.md)','']
     (out/'README.md').write_text('\n'.join(lines));verify_v1(repo,state['baseline_files'])
     if subprocess.check_output(['git','-C',str(repo),'branch','--show-current'],text=True).strip()!='main':raise RuntimeError('Publishing requires main')
-    subprocess.run(['git','-C',str(repo),'add',str(RESULT)],check=True)
-    if subprocess.run(['git','-C',str(repo),'diff','--cached','--quiet','--',str(RESULT)]).returncode:
-        subprocess.run(['git','-C',str(repo),'-c','user.name=UnrealityView contributors','-c','user.email=contributors@unrealityview.invalid','commit','--only','-m','Publish gated Difix flying-view pilot results','--',str(RESULT)],check=True)
+    subprocess.run(['git','-C',str(repo),'add',str(relative)],check=True)
+    if subprocess.run(['git','-C',str(repo),'diff','--cached','--quiet','--',str(relative)]).returncode:
+        subprocess.run(['git','-C',str(repo),'-c','user.name=UnrealityView contributors','-c','user.email=contributors@unrealityview.invalid','commit','--only','-m','Publish gated Difix flying-view pilot results','--',str(relative)],check=True)
     subprocess.run(['git','-C',str(repo),'-c','http.postBuffer=52428800','push','origin','main'],check=True,timeout=120)
 
 
@@ -81,9 +81,11 @@ def run(path):
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);s=json.loads(path.read_text())
         if s.get('run_id') or s['state']!='ready':raise RuntimeError('Single paid attempt already consumed or not ready')
         def save():s['last_updated_at']=datetime.now(timezone.utc).isoformat();atomic_json(path,s)
+        if sys.platform=='darwin' and shutil.which('caffeinate'):
+            guard=subprocess.Popen(['caffeinate','-i','-w',str(os.getpid())],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);s['idle_sleep_guard_pid']=guard.pid
         s.update(state='launching',controller_pid=os.getpid());save()
         try:
-            argv=['vast-run','run','--project-root',s['staging_root'],'--gpu-model','RTX 3090','--min-reliability','.99','--min-cuda-version','12.4','--preferred-price','.20','--max-price','.35','--disk-gb','50','--max-infra-retries','0','--max-cost-usd','1.50','--remote-setup-command-file','scripts/difix_setup.sh','--sync-path',RETURN,'--command-file','scripts/difix_taesd_job.sh','--discard-snapshot-after-upload']
+            argv=['vast-run','run','--project-root',s['staging_root'],'--gpu-model','RTX 3090','--min-reliability','.99','--min-cuda-version','12.4','--preferred-price','.20','--max-price','.35','--disk-gb','50','--max-infra-retries','0','--max-cost-usd','1.50','--remote-setup-command-file','scripts/difix_setup.sh','--sync-path',RETURN,'--command-file',s.get('job_file','scripts/difix_taesd_job.sh'),'--discard-snapshot-after-upload']
             for h in (102063,47374,78246,173122,108684,558902,302421):argv+=['--exclude-host-id',str(h)]
             with path.with_suffix('.log').open('a',buffering=1) as log:
                 process=subprocess.Popen(argv,cwd=s['staging_root'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1);s['owner_cli_pid']=process.pid;save()
