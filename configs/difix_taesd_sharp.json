@@ -1,0 +1,66 @@
+{
+  "experiment": "pandaset-difix-taesd-sharp-512",
+  "steps": 1000,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "effective_batch": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "learning_rate": 0.0001,
+  "min_learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "warmup": 100,
+  "grad_clip": 1.0,
+  "ema_decay": 0.992,
+  "validation_every": 100,
+  "active_rows": [
+    6,
+    313
+  ],
+  "timestep": 199,
+  "prompt": "remove degradation",
+  "pixel_hole_probability": 0.3,
+  "reference_dropout_probability": 0.15,
+  "maximum_paid_attempts": 1,
+  "max_cost_usd": 1.0,
+  "hourly_ceiling_usd": 0.35,
+  "taesd_min_psnr_db": 17.0,
+  "max_taesd_drop_db": 2.5,
+  "native_fallback_max_ms": 80.0,
+  "pipeline_latent_parity_tolerance": 0.001,
+  "baseline_v1_commit": "0c2dfb54d61053eed2856e65f5b474d72fba43c0",
+  "baseline_v2_commit": "ff9562c",
+  "no_reserved_test": true,
+  "no_native_archive": true,
+  "no_style_or_orbit": true,
+  "charbonnier_effective_weight": 1.0,
+  "charbonnier_interpretation": "literal0.5*(2.0*Charbonnier);proseconflictflagged",
+  "vgg_weight": 1.0,
+  "gram_weight": 0.5,
+  "adversarial_max_weight": 0.015,
+  "adversarial_warmup": [
+    150,
+    300
+  ],
+  "discriminator_lr": 0.0001,
+  "discriminator_betas": [
+    0.0,
+    0.99
+  ],
+  "discriminator_weight_decay": 0.01,
+  "discriminator_channels": [
+    32,
+    96,
+    160
+  ],
+  "discriminator_receptive_field": 34,
+  "fresh_from_pristine": true,
+  "selected_codec": "taesd",
+  "progression_steps": [
+    400,
+    600,
+    800,
+    1000
+  ],
+  "baseline_result_commit": "9f09d2c"
+}
