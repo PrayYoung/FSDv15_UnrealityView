@@ -1,0 +1,333 @@
+{
+  "status": "completed",
+  "trained_variant": "difix_taesd_sharp",
+  "scene_reports": [
+    {
+      "sequence": "047",
+      "frames": 68,
+      "variants": {
+        "difix_taesd_sharp": {
+          "psnr_db": 20.37874412536621,
+          "l1": 0.06318718194961548,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 20.34705924987793,
+            "l1": 0.06345438957214355,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 22.673078536987305,
+            "l1": 0.051823753863573074,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 20.213224411010742,
+            "l1": 0.06468291580677032,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.1535977475783403,
+          "sobel_edge_l1": 0.020046727074419752
+        },
+        "difix_taesd_sharp_dropref": {
+          "psnr_db": 20.332500457763672,
+          "l1": 0.06420081108808517,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 20.301925659179688,
+            "l1": 0.06441591680049896,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 22.763900756835938,
+            "l1": 0.05322761461138725,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 20.168445587158203,
+            "l1": 0.06569382548332214,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.1597032687243294,
+          "sobel_edge_l1": 0.019895010463455143
+        },
+        "taesd_codec": {
+          "psnr_db": 25.238037109375,
+          "l1": 0.033025044947862625,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 25.20461082458496,
+            "l1": 0.033179670572280884,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 27.681045532226562,
+            "l1": 0.026588859036564827,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 25.05411720275879,
+            "l1": 0.0338946208357811,
+            "valid_frames": 68
+          },
+          "vgg_distance": 0.6416913200827206,
+          "sobel_edge_l1": 0.015450582072577056
+        },
+        "raw_rough": {
+          "psnr_db": 18.405672073364258,
+          "l1": 0.0816909596323967,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 18.682600021362305,
+            "l1": 0.07912810891866684,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 11.939379692077637,
+            "l1": 0.23191657662391663,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 18.57021141052246,
+            "l1": 0.08042420446872711,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.2903609416064095,
+          "sobel_edge_l1": 0.02608113845481592
+        },
+        "pixart_v2": {
+          "psnr_db": 20.78917694091797,
+          "l1": 0.061716970056295395,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 20.758594512939453,
+            "l1": 0.06195054203271866,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 22.899477005004883,
+            "l1": 0.0520029217004776,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 20.64202308654785,
+            "l1": 0.06296069920063019,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.1955727829652674,
+          "sobel_edge_l1": 0.017574600053622443
+        },
+        "difix_taesd_lora": {
+          "psnr_db": 21.080028533935547,
+          "l1": 0.058739304542541504,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 21.048168182373047,
+            "l1": 0.05898521840572357,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 23.374235153198242,
+            "l1": 0.04760907590389252,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 20.921369552612305,
+            "l1": 0.06008753925561905,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.1483266634099625,
+          "sobel_edge_l1": 0.017589828492525744
+        }
+      },
+      "temporal": {
+        "difix_taesd_sharp": {
+          "frame_delta_l1": 0.04022465646266937,
+          "motion_residual_l1": 0.06725525856018066,
+          "consecutive_frames": 68
+        },
+        "difix_taesd_sharp_dropref": {
+          "frame_delta_l1": 0.040607109665870667,
+          "motion_residual_l1": 0.06738647073507309,
+          "consecutive_frames": 68
+        },
+        "taesd_codec": {
+          "frame_delta_l1": 0.05055537447333336,
+          "motion_residual_l1": 0.04274522140622139,
+          "consecutive_frames": 68
+        },
+        "raw_rough": {
+          "frame_delta_l1": 0.059782061725854874,
+          "motion_residual_l1": 0.08213203400373459,
+          "consecutive_frames": 68
+        }
+      }
+    },
+    {
+      "sequence": "074",
+      "frames": 68,
+      "variants": {
+        "difix_taesd_sharp": {
+          "psnr_db": 23.628568649291992,
+          "l1": 0.04248965159058571,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 23.433826446533203,
+            "l1": 0.04355660825967789,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 28.26404571533203,
+            "l1": 0.028681904077529907,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 23.437835693359375,
+            "l1": 0.04349055886268616,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.1025108379476212,
+          "sobel_edge_l1": 0.009061329724157558
+        },
+        "difix_taesd_sharp_dropref": {
+          "psnr_db": 23.279634475708008,
+          "l1": 0.04675829038023949,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 23.109310150146484,
+            "l1": 0.04780066758394241,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 26.95562744140625,
+            "l1": 0.03481164202094078,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 23.12604522705078,
+            "l1": 0.047607868909835815,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.1202152757083668,
+          "sobel_edge_l1": 0.008972325663575354
+        },
+        "taesd_codec": {
+          "psnr_db": 28.666765213012695,
+          "l1": 0.023905692622065544,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 28.572656631469727,
+            "l1": 0.023798273876309395,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 30.544645309448242,
+            "l1": 0.02429218217730522,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 28.560134887695312,
+            "l1": 0.023849105462431908,
+            "valid_frames": 68
+          },
+          "vgg_distance": 0.642921549432418,
+          "sobel_edge_l1": 0.007184984737678486
+        },
+        "raw_rough": {
+          "psnr_db": 19.682170867919922,
+          "l1": 0.06852667033672333,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 20.20155143737793,
+            "l1": 0.061808712780475616,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 16.262697219848633,
+            "l1": 0.15066032111644745,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 20.227237701416016,
+            "l1": 0.06140119209885597,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.2485463969847734,
+          "sobel_edge_l1": 0.013940288630478522
+        },
+        "pixart_v2": {
+          "psnr_db": 24.28723907470703,
+          "l1": 0.03935398906469345,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 24.1101131439209,
+            "l1": 0.04009750857949257,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 28.260883331298828,
+            "l1": 0.03045760467648506,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 24.10500144958496,
+            "l1": 0.040072012692689896,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.1300942547181074,
+          "sobel_edge_l1": 0.00810455032350386
+        },
+        "difix_taesd_lora": {
+          "psnr_db": 24.131681442260742,
+          "l1": 0.04153818637132645,
+          "valid_frames": 68,
+          "covered_M1": {
+            "psnr_db": 23.93781852722168,
+            "l1": 0.04265483096241951,
+            "valid_frames": 68
+          },
+          "holes_M0": {
+            "psnr_db": 28.50833511352539,
+            "l1": 0.028296533972024918,
+            "valid_frames": 68
+          },
+          "actual_observed": {
+            "psnr_db": 23.948440551757812,
+            "l1": 0.042546674609184265,
+            "valid_frames": 68
+          },
+          "vgg_distance": 1.0939545491162468,
+          "sobel_edge_l1": 0.00811319935190327
+        }
+      },
+      "temporal": {
+        "difix_taesd_sharp": {
+          "frame_delta_l1": 0.01694216951727867,
+          "motion_residual_l1": 0.029936140403151512,
+          "consecutive_frames": 68
+        },
+        "difix_taesd_sharp_dropref": {
+          "frame_delta_l1": 0.016831709071993828,
+          "motion_residual_l1": 0.02990397810935974,
+          "consecutive_frames": 68
+        },
+        "taesd_codec": {
+          "frame_delta_l1": 0.02228965424001217,
+          "motion_residual_l1": 0.020776474848389626,
+          "consecutive_frames": 68
+        },
+        "raw_rough": {
+          "frame_delta_l1": 0.033952973783016205,
+          "motion_residual_l1": 0.044119641184806824,
+          "consecutive_frames": 68
+        }
+      }
+    }
+  ],
+  "active_rows": [
+    6,
+    313
+  ],
+  "ground_truth": "Generated3DGS+Difixteacher;notrealnovelviewtruth",
+  "selection_note": "Samevalidation scenesselectcheckpoint;noindependenttestclaim",
+  "mask_note": "M1includespinholefill;actual_observedseparate"
+}

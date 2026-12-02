@@ -1,0 +1,1457 @@
+{
+  "shapes": {
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      2560,
+      16
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.0.attentions.0.transformer_blocks.0.ff.net.2.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      320
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      2560,
+      16
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.0.attentions.1.transformer_blocks.0.ff.net.2.lora_b": [
+      320,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      5120,
+      16
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      2560
+    ],
+    "unet.down_blocks.1.attentions.0.transformer_blocks.0.ff.net.2.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      640
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      5120,
+      16
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      2560
+    ],
+    "unet.down_blocks.1.attentions.1.transformer_blocks.0.ff.net.2.lora_b": [
+      640,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      10240,
+      16
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      5120
+    ],
+    "unet.down_blocks.2.attentions.0.transformer_blocks.0.ff.net.2.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      1280
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      10240,
+      16
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      5120
+    ],
+    "unet.down_blocks.2.attentions.1.transformer_blocks.0.ff.net.2.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      10240,
+      16
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      5120
+    ],
+    "unet.up_blocks.1.attentions.0.transformer_blocks.0.ff.net.2.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      10240,
+      16
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      5120
+    ],
+    "unet.up_blocks.1.attentions.1.transformer_blocks.0.ff.net.2.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      10240,
+      16
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      5120
+    ],
+    "unet.up_blocks.1.attentions.2.transformer_blocks.0.ff.net.2.lora_b": [
+      1280,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      5120,
+      16
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      2560
+    ],
+    "unet.up_blocks.2.attentions.0.transformer_blocks.0.ff.net.2.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      5120,
+      16
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      2560
+    ],
+    "unet.up_blocks.2.attentions.1.transformer_blocks.0.ff.net.2.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_q.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_k.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_v.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      640
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      5120,
+      16
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      2560
+    ],
+    "unet.up_blocks.2.attentions.2.transformer_blocks.0.ff.net.2.lora_b": [
+      640,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      2560,
+      16
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.3.attentions.0.transformer_blocks.0.ff.net.2.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      2560,
+      16
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.3.attentions.1.transformer_blocks.0.ff.net.2.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_q.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_k.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_v.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      320,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      320
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      2560,
+      16
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      1280
+    ],
+    "unet.up_blocks.3.attentions.2.transformer_blocks.0.ff.net.2.lora_b": [
+      320,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_k.lora_a": [
+      16,
+      1280
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_v.lora_a": [
+      16,
+      1280
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn1.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_q.lora_a": [
+      16,
+      1280
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_q.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_k.lora_a": [
+      16,
+      1024
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_k.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_v.lora_a": [
+      16,
+      1024
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_v.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_a": [
+      16,
+      1280
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.attn2.to_out.0.lora_b": [
+      1280,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_a": [
+      16,
+      1280
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.ff.net.0.proj.lora_b": [
+      10240,
+      16
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.ff.net.2.lora_a": [
+      16,
+      5120
+    ],
+    "unet.mid_block.attentions.0.transformer_blocks.0.ff.net.2.lora_b": [
+      1280,
+      16
+    ],
+    "mask_embed.weight": [
+      320,
+      2,
+      3,
+      3
+    ],
+    "mask_embed.bias": [
+      320
+    ]
+  },
+  "trainable": 6121408,
+  "discriminator_parameters": 299297,
+  "targets": [
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_q",
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_k",
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_v",
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn1.to_out.0",
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_q",
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_k",
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_v",
+    "down_blocks.0.attentions.0.transformer_blocks.0.attn2.to_out.0",
+    "down_blocks.0.attentions.0.transformer_blocks.0.ff.net.0.proj",
+    "down_blocks.0.attentions.0.transformer_blocks.0.ff.net.2",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_q",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_k",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_v",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn1.to_out.0",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_q",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_k",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_v",
+    "down_blocks.0.attentions.1.transformer_blocks.0.attn2.to_out.0",
+    "down_blocks.0.attentions.1.transformer_blocks.0.ff.net.0.proj",
+    "down_blocks.0.attentions.1.transformer_blocks.0.ff.net.2",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v",
+    "down_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0",
+    "down_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj",
+    "down_blocks.1.attentions.0.transformer_blocks.0.ff.net.2",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v",
+    "down_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0",
+    "down_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj",
+    "down_blocks.1.attentions.1.transformer_blocks.0.ff.net.2",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_q",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_k",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_v",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn1.to_out.0",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_q",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_k",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_v",
+    "down_blocks.2.attentions.0.transformer_blocks.0.attn2.to_out.0",
+    "down_blocks.2.attentions.0.transformer_blocks.0.ff.net.0.proj",
+    "down_blocks.2.attentions.0.transformer_blocks.0.ff.net.2",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_q",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_k",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_v",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn1.to_out.0",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_q",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_k",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_v",
+    "down_blocks.2.attentions.1.transformer_blocks.0.attn2.to_out.0",
+    "down_blocks.2.attentions.1.transformer_blocks.0.ff.net.0.proj",
+    "down_blocks.2.attentions.1.transformer_blocks.0.ff.net.2",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_q",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_k",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_v",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_q",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_k",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_v",
+    "up_blocks.1.attentions.0.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.1.attentions.0.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.1.attentions.0.transformer_blocks.0.ff.net.2",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_q",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_k",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_v",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_q",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_k",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_v",
+    "up_blocks.1.attentions.1.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.1.attentions.1.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.1.attentions.1.transformer_blocks.0.ff.net.2",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_q",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_k",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_v",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_q",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_k",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_v",
+    "up_blocks.1.attentions.2.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.1.attentions.2.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.1.attentions.2.transformer_blocks.0.ff.net.2",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_q",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_k",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_v",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_q",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_k",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_v",
+    "up_blocks.2.attentions.0.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.2.attentions.0.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.2.attentions.0.transformer_blocks.0.ff.net.2",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_q",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_k",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_v",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_q",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_k",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_v",
+    "up_blocks.2.attentions.1.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.2.attentions.1.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.2.attentions.1.transformer_blocks.0.ff.net.2",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_q",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_k",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_v",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_q",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_k",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_v",
+    "up_blocks.2.attentions.2.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.2.attentions.2.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.2.attentions.2.transformer_blocks.0.ff.net.2",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_q",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_k",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_v",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_q",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_k",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_v",
+    "up_blocks.3.attentions.0.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.3.attentions.0.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.3.attentions.0.transformer_blocks.0.ff.net.2",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_q",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_k",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_v",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_q",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_k",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_v",
+    "up_blocks.3.attentions.1.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.3.attentions.1.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.3.attentions.1.transformer_blocks.0.ff.net.2",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_q",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_k",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_v",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn1.to_out.0",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_q",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_k",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_v",
+    "up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_out.0",
+    "up_blocks.3.attentions.2.transformer_blocks.0.ff.net.0.proj",
+    "up_blocks.3.attentions.2.transformer_blocks.0.ff.net.2",
+    "mid_block.attentions.0.transformer_blocks.0.attn1.to_q",
+    "mid_block.attentions.0.transformer_blocks.0.attn1.to_k",
+    "mid_block.attentions.0.transformer_blocks.0.attn1.to_v",
+    "mid_block.attentions.0.transformer_blocks.0.attn1.to_out.0",
+    "mid_block.attentions.0.transformer_blocks.0.attn2.to_q",
+    "mid_block.attentions.0.transformer_blocks.0.attn2.to_k",
+    "mid_block.attentions.0.transformer_blocks.0.attn2.to_v",
+    "mid_block.attentions.0.transformer_blocks.0.attn2.to_out.0",
+    "mid_block.attentions.0.transformer_blocks.0.ff.net.0.proj",
+    "mid_block.attentions.0.transformer_blocks.0.ff.net.2"
+  ]
+}
