@@ -41,7 +41,7 @@ def prepare(repo,resume=None,make_parts=True,backend='colab'):
     stage=Path(tempfile.mkdtemp(prefix='unrealityview-colab-',dir='/private/tmp'));files={};cache_bytes=0
     tracked=subprocess.check_output(['git','-C',str(repo),'ls-files','-z'],text=True).split('\0')
     for name in tracked:
-        if not name or not (name.startswith(('src/','scripts/','tools/','configs/')) or name in ('pyproject.toml','LICENSE','docs/results/pandaset-hybrid-p25-flying-512/evaluation.json','docs/results/pandaset-hybrid-p25-flying-512-v2/evaluation.json')):continue
+        if not name or not (name.startswith(('src/','scripts/','tools/','configs/')) or name in ('pyproject.toml','LICENSE','docs/results/pandaset-hybrid-p25-flying-512/evaluation.json','docs/results/pandaset-hybrid-p25-flying-512-v2/evaluation.json','docs/results/pandaset-difix-taesd-flying-512/vast-resume300/evaluation.json')):continue
         source=repo/name;target=stage/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
         files[name]=dict(bytes=source.stat().st_size,sha256=sha(source))
     selection=json.loads((repo/'configs/flying_export_selection.json').read_text())
