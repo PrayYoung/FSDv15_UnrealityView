@@ -38,3 +38,32 @@ def save_recovery(output,model,optimizer,ema,step,best,curve,train_curve,codec,c
             parts.append(dict(name=str(path.relative_to(output)),bytes=len(block),sha256=hashlib.sha256(block).hexdigest()))
     archive.unlink();atomic_json(output/'recovery_manifest.json',dict(step=step,archive_bytes=size,archive_sha256=digest,parts=parts))
     for old in sorted(root.glob('bundle-*'))[:-2]:shutil.rmtree(old)
+
+
+def restore_recovery(directory,model,optimizer,config,codec):
+    """Restore trusted, checksum-verified private state after all fresh preflights."""
+    directory=Path(directory);state=torch.load(directory/'resume_latest.pt',map_location='cpu',weights_only=False)
+    if state.get('format')!='unrealityview-difix-resume-v1':raise ValueError('Unknown recovery format')
+    if state['config']!=config or state['codec']!=codec:raise ValueError('Resume recipe/codec mismatch')
+    step=state['step']
+    if type(step) is not int or not 0<=step<config['steps']:raise ValueError('Invalid resume step')
+    params={n:p for n,p in model.named_parameters() if p.requires_grad}
+    if list(state['parameters'])!=list(params) or set(state['ema'])!=set(params):raise ValueError('Resume parameter identity/order mismatch')
+    for role in ('parameters','ema'):
+        if any(state[role][n].shape!=p.shape or not torch.isfinite(state[role][n]).all() for n,p in params.items()):raise ValueError('Invalid resume tensor')
+    curve=state['validation_curve']
+    if [row['step'] for row in curve]!=list(range(0,step+1,config['validation_every'])):raise ValueError('Resume validation schedule mismatch')
+    best=json.loads((directory/'best_checkpoint.json').read_text())
+    if best['step']!=min(curve,key=lambda row:row['val_vgg'])['step'] or best['val_vgg']!=state['best']:raise ValueError('Resume best-checkpoint selection mismatch')
+    from safetensors import safe_open
+    from safetensors.torch import load_file
+    best_weights=load_file(str(directory/'best_val_ema.safetensors'))
+    with safe_open(str(directory/'best_val_ema.safetensors'),framework='pt') as file:metadata=file.metadata() or {}
+    if int(metadata.get('step','-1'))!=best['step'] or set(best_weights)!=set(params):raise ValueError('Resume best adapter identity mismatch')
+    if any(best_weights[n].shape!=p.shape or not torch.isfinite(best_weights[n]).all() for n,p in params.items()):raise ValueError('Invalid resume best adapter')
+    model.restore_adapter(state['parameters']);optimizer.load_state_dict(state['optimizer'])
+    state['ema']={n:value.to(params[n].device).clone() for n,value in state['ema'].items()}
+    if torch.cuda.is_available() and len(state['cuda_rng'])!=torch.cuda.device_count():raise ValueError('Resume CUDA RNG device count mismatch')
+    random.setstate(state['python_rng']);np.random.set_state(state['numpy_rng']);torch.set_rng_state(state['torch_rng'])
+    if torch.cuda.is_available():torch.cuda.set_rng_state_all(state['cuda_rng'])
+    return state

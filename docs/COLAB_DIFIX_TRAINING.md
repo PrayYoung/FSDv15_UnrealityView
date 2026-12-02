@@ -40,3 +40,21 @@ The final return is also transferred in bounded checksummed chunks. Duplicate re
 An independent runtime-side timer invokes Colab's [official runtime.unassign function](https://github.com/googlecolab/colabtools/blob/main/google/colab/runtime.py) after the job deadline plus a10minute retrieval grace period, and a10minute idle timer starts after final archive creation. The local controller normally downloads/verifies and releases sooner. This bounds idle billing if the local controller disappears; it is not durable cloud storage. If the entire runtime vanishes before the next backup, updates since the last verified local snapshot can still be lost.
 
 Regression coverage includes a simulated CLI failure while the worker continues to successful completion, full optimizer/EMA/RNG snapshot roundtrip, corrupt-transfer preservation, remote-generation pruning and chunked final-return integrity.
+
+## Controlled step300 resume
+
+The user authorized continuation from the recovered step300 checkpoint and will keep the Mac awake with its lid open. `--resume-directory` transfers only five private resume/provenance files in addition to the existing compact caches. Source/archive checksums cover these inputs. The remote entry checks the frozen configuration, pinned model contract, complete data receipts, codec, parameter identity/order/shapes, prior validation schedule and best-adapter metadata before restoration.
+
+Setup, parity/quality checks and three disposable CUDA preflight updates run on pristine adapters. After those checks, the saved current weights, AdamW state, EMA and Python/NumPy/Torch/CUDA RNG states are restored, and training starts at301, continuing the original learning-rate and validation schedule through1500. The prior best adapter and validation/training curves are retained; the step0 candidate is not substituted for the trained best. Resume provenance is written to `resume_receipt.json`. Setup/preflight work is excluded from completed optimizer-update counts, and the runtime projection uses only1200remaining updates.
+
+CPU tests under the pinned Torch2.5.1 show exact agreement between uninterrupted toy training and restored training for losses, weights, AdamW moments and EMA after further stochastic updates. The actual recovered payload was also restored into matching trainable tensor containers, validating the complete optimizer/EMA/RNG payload. This tests state continuity; it is not a claim of bitwise-deterministic full CUDA training.
+
+On macOS, the local controller starts a PID-bound `caffeinate -i` assertion to prevent idle system sleep while the job is owned. It does not promise protection against lid-closure sleep: keep the lid open. The verified source step300 backup remains available while the resumed run uploads/starts; the monitor skips downloading an identical step300 backup again and replaces the latest local snapshot only when a later generation passes checks.
+
+Example:
+
+```sh
+PYTHONPATH=src:. .venv/bin/python -m tools.colab_difix_pilot \
+  --state .private/colab_difix_resume300_state.json --gpu L4 \
+  --resume-directory /path/to/verified/latest_checkpoint
+```
