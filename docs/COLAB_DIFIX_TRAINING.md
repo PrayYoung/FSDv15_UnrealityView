@@ -58,3 +58,9 @@ PYTHONPATH=src:. .venv/bin/python -m tools.colab_difix_pilot \
   --state .private/colab_difix_resume300_state.json --gpu L4 \
   --resume-directory /path/to/verified/latest_checkpoint
 ```
+
+### Progress-read timeout regression
+
+The first step300 continuation stopped before loading its trained state: one `colab download ... progress.json` subprocess exceeded30seconds, escaped the monitor and entered cleanup. It used0.26units; the verified source step300 checkpoint remained intact. This was a controller bug, not evidence that training failed.
+
+Status downloads now treat subprocess timeout, temporary IO failure or invalid JSON as an unavailable snapshot. Only the monitor's existing ten-minute no-contact bound or hard deadline can end recovery; an isolated progress-read failure does not cancel an otherwise reachable worker. Unexpected controller exceptions are classified as infrastructure failures unless the remote worker has supplied an actual workload exit. Regression tests simulate a timed-out progress download followed by worker success. An engineering retry continues the same authorized step300 experiment without changing data, optimizer, learning-rate schedule or quality gates.

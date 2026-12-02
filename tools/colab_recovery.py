@@ -11,9 +11,14 @@ REMOTE='/content/unrealityview-difix/outputs/difix_taesd_return/'
 
 def download_json(cli,session,remote,local):
     local=Path(local);local.parent.mkdir(parents=True,exist_ok=True)
-    p=cli(['download','-s',session,remote,str(local)],timeout=30)
-    if p.returncode:return None
-    return json.loads(local.read_text())
+    try:
+        p=cli(['download','-s',session,remote,str(local)],timeout=30)
+        if p.returncode:return None
+        return json.loads(local.read_text())
+    except (subprocess.TimeoutExpired,OSError,ValueError):
+        # An unavailable status snapshot is not a worker failure. The monitor's
+        # last-contact/deadline policy decides when recovery is exhausted.
+        return None
 
 
 def sync_checkpoint(cli,session,directory,previous=-1):
