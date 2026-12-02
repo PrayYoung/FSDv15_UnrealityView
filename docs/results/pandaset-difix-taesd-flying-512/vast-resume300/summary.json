@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "completed_updates": 1500,
+  "resumed_from_step": 300,
+  "new_optimizer_updates": 1200,
+  "selected_codec": "taesd",
+  "best_checkpoint": {
+    "step": 600,
+    "val_vgg": 1.1190217956900597,
+    "val_psnr": 22.655718445777893,
+    "codec": "taesd"
+  },
+  "preflight_updates_excluded": 3,
+  "total_seconds": 3203.967526274966,
+  "train_scenes": 10,
+  "val_scenes": 2,
+  "validation_frames": 136,
+  "no_style_or_orbit_training": true
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "vast-20261202T054713Z-88212-12a483",
+  "source_commit": "4d007cd210e2ebb7e2d804c467946c680dc62473",
+  "classification": "SUCCESS",
+  "approx_cost_usd": 0.2751,
+  "destroyed_verified": true,
+  "resumed_from_step": 300,
+  "resume_checkpoint_sha256": "0340f75d06b9b6ec2a48fde462c165421e9466b9a407b625213282bfe43298a6",
+  "backend": "vast",
+  "verification": {
+    "complete": true,
+    "classification": "SUCCESS",
+    "checkpoint_verified": true,
+    "checkpoint_bytes": 24530672,
+    "best_step": 600,
+    "validation_frames": 136
+  }
+}
