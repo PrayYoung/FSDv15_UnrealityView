@@ -49,7 +49,7 @@ class FlyingScenes:
                 cr,tr=ego_local_rays(t['camera_to_world'],t['target_to_world'],t['camera_intrinsics'],t['target_intrinsics_512'])
                 def rgb(role):return torch.from_numpy(np.stack([np.array(im,copy=True) for im in decode_images(t,role+'_rgb_512')])).permute(0,3,1,2).contiguous()
                 m=unpack_mask(t['M_512_packed'],512)[:,None];obs=unpack_mask(t['observed_M_512_packed'],512)[:,None]
-                self.data.append(dict(rough=t['rough_latents_512'],target=t['target_latents_512'],cameras=t['camera_latents'],camera_rays=cr,target_rays=tr,mask=F.avg_pool2d(m.float(),8).half(),observed=F.avg_pool2d(obs.float(),8).half(),pixel_mask=m,pixel_observed=obs,truth=rgb('target'),rough_rgb=rgb('rough')))
+                self.data.append(dict(camera_to_world=t['camera_to_world'],target_to_world=t['target_to_world'],camera_intrinsics=t['camera_intrinsics'],target_intrinsics=t['target_intrinsics_512'],rough=t['rough_latents_512'],target=t['target_latents_512'],cameras=t['camera_latents'],camera_rays=cr,target_rays=tr,mask=F.avg_pool2d(m.float(),8).half(),observed=F.avg_pool2d(obs.float(),8).half(),pixel_mask=m,pixel_observed=obs,truth=rgb('target'),rough_rgb=rgb('rough')))
                 self.ids.append(entry['sequence']);self.directories.append(path);self.receipts.append(receipt)
         if len(self.ids)!=(10 if split=='train' else 2) or len(set(self.ids))!=len(self.ids):raise ValueError('Frozen scene count/identity mismatch')
 
