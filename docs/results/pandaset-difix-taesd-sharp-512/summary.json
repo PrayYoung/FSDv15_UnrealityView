@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "completed_updates": 1000,
+  "best_checkpoint": {
+    "step": 700,
+    "val_vgg": 1.1249059289693832,
+    "val_psnr": 22.064906001091003,
+    "codec": "taesd"
+  },
+  "selected_codec": "taesd",
+  "train_scenes": 10,
+  "val_scenes": 2,
+  "validation_frames": 136,
+  "total_seconds": 2425.4058954670327,
+  "preflight_updates_excluded": 3,
+  "style_or_orbit_training": false
+}

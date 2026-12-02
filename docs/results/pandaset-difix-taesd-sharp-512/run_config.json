@@ -1,0 +1,234 @@
+{
+  "experiment": "pandaset-difix-taesd-sharp-512",
+  "steps": 1000,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "effective_batch": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "learning_rate": 0.0001,
+  "min_learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "warmup": 100,
+  "grad_clip": 1.0,
+  "ema_decay": 0.992,
+  "validation_every": 100,
+  "active_rows": [
+    6,
+    313
+  ],
+  "timestep": 199,
+  "prompt": "remove degradation",
+  "pixel_hole_probability": 0.3,
+  "reference_dropout_probability": 0.15,
+  "maximum_paid_attempts": 1,
+  "max_cost_usd": 1.0,
+  "hourly_ceiling_usd": 0.35,
+  "taesd_min_psnr_db": 17.0,
+  "max_taesd_drop_db": 2.5,
+  "native_fallback_max_ms": 80.0,
+  "pipeline_latent_parity_tolerance": 0.001,
+  "baseline_v1_commit": "0c2dfb54d61053eed2856e65f5b474d72fba43c0",
+  "baseline_v2_commit": "ff9562c",
+  "no_reserved_test": true,
+  "no_native_archive": true,
+  "no_style_or_orbit": true,
+  "charbonnier_effective_weight": 1.0,
+  "charbonnier_interpretation": "literal0.5*(2.0*Charbonnier);proseconflictflagged",
+  "vgg_weight": 1.0,
+  "gram_weight": 0.5,
+  "adversarial_max_weight": 0.015,
+  "adversarial_warmup": [
+    150,
+    300
+  ],
+  "discriminator_lr": 0.0001,
+  "discriminator_betas": [
+    0.0,
+    0.99
+  ],
+  "discriminator_weight_decay": 0.01,
+  "discriminator_channels": [
+    32,
+    96,
+    160
+  ],
+  "discriminator_receptive_field": 34,
+  "fresh_from_pristine": true,
+  "selected_codec": "taesd",
+  "progression_steps": [
+    400,
+    600,
+    800,
+    1000
+  ],
+  "baseline_result_commit": "9f09d2c",
+  "contract": {
+    "model_repo": "nvidia/difix_ref",
+    "model_revision": "d4830559772a5795c9d136302c5b197d6418d3fb",
+    "pipeline_revision": "c76edc595586e16732c91ddee82f3a6d83a8a9cc",
+    "files": {
+      "unet/config.json": {
+        "sha256": "7d12877cd698d80a4f028c75f5b6e81dd73c984054610a4e5e501ffaecfe1fe9",
+        "bytes": 1856
+      },
+      "unet/unet_2d_condition.py": {
+        "sha256": "d2acb23ac4d0bd164311b6622006c7184cf5e3469086cb255cfa8b32e6a184b5",
+        "bytes": 69247
+      },
+      "vae/config.json": {
+        "sha256": "a4c243c684069c913f79da23d23c9cd8ac98f4cb957b899b2603e2adbfbebc19",
+        "bytes": 702
+      },
+      "vae/autoencoder_kl.py": {
+        "sha256": "a0c16e2fe489d0386b04274b25e6cec212f37264283f8ce1c042270d27250edf",
+        "bytes": 24456
+      },
+      "scheduler/scheduler_config.json": {
+        "sha256": "78e1c4d74df2c94c7d886f0d3f9ccff9c88851dda9c6ae4ccab3356a18efa855",
+        "bytes": 700
+      }
+    },
+    "vae_config": {
+      "_class_name": "AutoencoderKL",
+      "_diffusers_version": "0.25.1",
+      "_name_or_path": "nvidia/difix_ref/vae",
+      "act_fn": "silu",
+      "block_out_channels": [
+        128,
+        256,
+        512,
+        512
+      ],
+      "down_block_types": [
+        "DownEncoderBlock2D",
+        "DownEncoderBlock2D",
+        "DownEncoderBlock2D",
+        "DownEncoderBlock2D"
+      ],
+      "force_upcast": true,
+      "gamma": 1.0,
+      "ignore_skip": false,
+      "in_channels": 3,
+      "latent_channels": 4,
+      "layers_per_block": 2,
+      "lora_rank": 4,
+      "norm_num_groups": 32,
+      "out_channels": 3,
+      "sample_size": 768,
+      "scaling_factor": 0.18215,
+      "up_block_types": [
+        "UpDecoderBlock2D",
+        "UpDecoderBlock2D",
+        "UpDecoderBlock2D",
+        "UpDecoderBlock2D"
+      ]
+    },
+    "unet_config": {
+      "_class_name": "UNet2DConditionModel",
+      "_diffusers_version": "0.25.1",
+      "_name_or_path": "nvidia/difix_ref/unet",
+      "act_fn": "silu",
+      "addition_embed_type": null,
+      "addition_embed_type_num_heads": 64,
+      "addition_time_embed_dim": null,
+      "attention_head_dim": [
+        5,
+        10,
+        20,
+        20
+      ],
+      "attention_type": "default",
+      "block_out_channels": [
+        320,
+        640,
+        1280,
+        1280
+      ],
+      "center_input_sample": false,
+      "class_embed_type": null,
+      "class_embeddings_concat": false,
+      "conv_in_kernel": 3,
+      "conv_out_kernel": 3,
+      "cross_attention_dim": 1024,
+      "cross_attention_norm": null,
+      "down_block_types": [
+        "CrossAttnDownBlock2D",
+        "CrossAttnDownBlock2D",
+        "CrossAttnDownBlock2D",
+        "DownBlock2D"
+      ],
+      "downsample_padding": 1,
+      "dropout": 0.0,
+      "dual_cross_attention": false,
+      "encoder_hid_dim": null,
+      "encoder_hid_dim_type": null,
+      "flip_sin_to_cos": true,
+      "freq_shift": 0,
+      "in_channels": 4,
+      "layers_per_block": 2,
+      "mid_block_only_cross_attention": null,
+      "mid_block_scale_factor": 1,
+      "mid_block_type": "UNetMidBlock2DCrossAttn",
+      "norm_eps": 1e-05,
+      "norm_num_groups": 32,
+      "num_attention_heads": null,
+      "num_class_embeds": null,
+      "only_cross_attention": false,
+      "out_channels": 4,
+      "projection_class_embeddings_input_dim": null,
+      "resnet_out_scale_factor": 1.0,
+      "resnet_skip_time_act": false,
+      "resnet_time_scale_shift": "default",
+      "reverse_transformer_layers_per_block": null,
+      "sample_size": 64,
+      "time_cond_proj_dim": null,
+      "time_embedding_act_fn": null,
+      "time_embedding_dim": null,
+      "time_embedding_type": "positional",
+      "timestep_post_act": null,
+      "transformer_layers_per_block": 1,
+      "up_block_types": [
+        "UpBlock2D",
+        "CrossAttnUpBlock2D",
+        "CrossAttnUpBlock2D",
+        "CrossAttnUpBlock2D"
+      ],
+      "upcast_attention": null,
+      "use_linear_projection": true
+    },
+    "scheduler_config": {
+      "_class_name": "DDPMScheduler",
+      "_diffusers_version": "0.25.1",
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "beta_start": 0.00085,
+      "clip_sample": false,
+      "clip_sample_range": 1.0,
+      "dynamic_thresholding_ratio": 0.995,
+      "interpolation_type": "linear",
+      "num_train_timesteps": 1000,
+      "prediction_type": "epsilon",
+      "rescale_betas_zero_snr": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "sigma_max": null,
+      "sigma_min": null,
+      "skip_prk_steps": true,
+      "steps_offset": 1,
+      "thresholding": false,
+      "timestep_spacing": "trailing",
+      "timestep_type": "discrete",
+      "trained_betas": null,
+      "use_karras_sigmas": false,
+      "variance_type": "fixed_small"
+    },
+    "view_order": "interleavedtarget,reference;customBasicTransformerBlockgroupsadjacent2views",
+    "native_vae_has_trained_skip_convs": true,
+    "native_skip_count": 4,
+    "native_scaling_factor": 0.18215,
+    "pipeline_vae_posterior": "sample",
+    "deployment_posterior": "mode;deterministic reference latents cached once",
+    "parity_gate": "Native sampled latents with identical generator vsDifixPipeline output_type=latent;maxabs<1e-3"
+  }
+}
