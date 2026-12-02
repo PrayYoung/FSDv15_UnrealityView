@@ -29,3 +29,16 @@ def test_difix_publisher_preserves_both_prior_folders_and_keeps_weights_private(
     assert not list(out.glob('*.safetensors')) and (out/'step_sanity.json').exists()
     first=next(iter(baseline));(repo/first).write_text('changed')
     with pytest.raises(ValueError,match='baseline changed'):publish(repo,root,dict(baseline_files=baseline),{})
+
+
+def test_vast_resume_publishes_separately_and_never_copies_private_tensors(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';prior=repo/'docs/results/pandaset-difix-taesd-flying-512/README.md';prior.parent.mkdir(parents=True);prior.write_text('preserve original diagnosis')
+    root=tmp_path/'return';root.mkdir();(root/'resume_receipt.json').write_text('{"resumed_from_step":300}')
+    (root/'resume_latest.pt').write_bytes(b'privateoptimizer');(root/'best_val_ema.safetensors').write_bytes(b'privateadapter')
+    monkeypatch.setattr('tools.difix_taesd_pilot.subprocess.check_output',lambda *a,**kw:'main\n')
+    monkeypatch.setattr('tools.difix_taesd_pilot.subprocess.run',lambda *a,**kw:SimpleNamespace(returncode=0))
+    target='docs/results/pandaset-difix-taesd-flying-512/vast-resume300'
+    publish(repo,root,dict(baseline_files={},classification='SUCCESS',result_relative_path=target,resumed_from_step=300),dict(complete=False))
+    assert prior.read_text()=='preserve original diagnosis'
+    assert (repo/target/'resume_receipt.json').exists()
+    assert not list((repo/target).glob('*.pt')) and not list((repo/target).glob('*.safetensors'))

@@ -1,5 +1,5 @@
 """Atomic private training recovery snapshots; keep two remote generations."""
-import hashlib,json,random,shutil,tarfile
+import hashlib,json,os,random,shutil,tarfile
 from pathlib import Path
 import numpy as np
 import torch
@@ -25,6 +25,7 @@ def save_recovery(output,model,optimizer,ema,step,best,curve,train_curve,codec,c
     output=Path(output);temporary=output/'resume_latest.tmp'
     state=dict(format='unrealityview-difix-resume-v1',step=step,parameters=model.adapter_state(),optimizer=cpu(optimizer.state_dict()),ema=cpu(ema),best=best,validation_curve=curve,training_curve=train_curve,codec=codec,config=config,python_rng=random.getstate(),numpy_rng=np.random.get_state(),torch_rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [])
     torch.save(state,temporary);temporary.replace(output/'resume_latest.pt')
+    if os.environ.get('UNREALITY_RECOVERY_CHUNKS','1')=='0':return
     root=output/'recovery';root.mkdir(exist_ok=True);generation=root/f'bundle-{step:04d}';generation.mkdir(exist_ok=True)
     archive=generation/'snapshot.tar.gz'
     names=('resume_latest.pt','best_val_ema.safetensors','best_checkpoint.json','parameters.json','run_config.json','validation_curve.json','training_curve.json','step_sanity.json','cuda_preflight.json','prompt_embedding.safetensors','data_receipt.json')

@@ -37,7 +37,7 @@ class Parts:
         if self.current is not None:self.current.close();self.current=None
 
 
-def prepare(repo,resume=None):
+def prepare(repo,resume=None,make_parts=True,backend='colab'):
     stage=Path(tempfile.mkdtemp(prefix='unrealityview-colab-',dir='/private/tmp'));files={};cache_bytes=0
     tracked=subprocess.check_output(['git','-C',str(repo),'ls-files','-z'],text=True).split('\0')
     for name in tracked:
@@ -58,7 +58,8 @@ def prepare(repo,resume=None):
             files[str(target.relative_to(stage))]=dict(bytes=source.stat().st_size,sha256=sha(source))
     if cache_bytes!=549583822:raise ValueError('Unexpected frozen cache transfer size')
     commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
-    atomic_json(stage/'SOURCE_MANIFEST.json',dict(source_commit=commit,backend='colab',files=files,cache_upload_bytes=cache_bytes))
+    atomic_json(stage/'SOURCE_MANIFEST.json',dict(source_commit=commit,backend=backend,files=files,cache_upload_bytes=cache_bytes))
+    if not make_parts:return dict(stage=str(stage),cache_upload_bytes=cache_bytes,source_commit=commit,source_files=len(files))
     parts_dir=Path(tempfile.mkdtemp(prefix='unrealityview-colab-upload-',dir='/private/tmp'));writer=Parts(parts_dir)
     try:
         with tarfile.open(fileobj=writer,mode='w|') as archive:
