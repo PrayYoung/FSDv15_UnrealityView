@@ -103,7 +103,7 @@ def run(path,gpu):
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if path.exists():raise RuntimeError('Existing Colab submission must be resumed, not duplicated')
         package=prepare(repo);session='uv-difix-'+datetime.now(timezone.utc).strftime('%m%d-%H%M%S')
-        result_dir=repo/'.private/colab_difix_return';result_dir.mkdir(parents=True,exist_ok=True)
+        result_dir=repo/'.private/colab_difix_returns'/session;result_dir.mkdir(parents=True,exist_ok=True)
         state=dict(state='prepared',backend='colab',session=session,gpu=gpu,unit_ceiling=20,source_commit=package['source_commit'],package=package,controller_pid=os.getpid(),created_at=datetime.now(timezone.utc).isoformat(),baseline_files={})
         for name in ('pandaset-hybrid-p25-flying-512','pandaset-hybrid-p25-flying-512-v2'):
             for file in (repo/'docs/results'/name).rglob('*'):
@@ -126,19 +126,35 @@ def run(path,gpu):
                 Path(name).unlink()
             state['state']='running_remote';save();print('COLAB_UPLOADED',package['upload_bytes'],'bytes;starting gated experiment',flush=True)
             args=['colab','exec','-s',session,'-f',str(repo/'scripts/colab_difix_remote.py'),'--timeout','0','--env',f"UV_UPLOAD_PARTS={len(package['parts'])}",'--env',f"UV_UPLOAD_SHA256={package['archive_sha256']}",'--env',f'UV_MAX_SECONDS={limit}','--env',f'UV_GPU={gpu}','--env',f'UV_UNIT_RATE={rate}','--env',f"UV_UNIT_CEILING={state['unit_ceiling']}"]
-            process=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1);state['exec_cli_pid']=process.pid;save()
-            for line in process.stdout:
-                log.write(line);print(line.rstrip(),flush=True)
-                if line.startswith('COLAB_RETURN_JSON '):state['return_archive']=json.loads(line.split(' ',1)[1]);save()
-            state['exec_exit_code']=process.wait();state['classification']='SUCCESS' if state['exec_exit_code']==0 else 'WORKLOAD_FAILED';save()
+            from tools.colab_recovery import monitor
+            with path.with_suffix('.exec.log').open('a',buffering=1) as execution_log:
+                process=subprocess.Popen(args,stdout=execution_log,stderr=subprocess.STDOUT,text=True)
+                state['exec_cli_pid']=process.pid;save()
+                monitor(cli,session,result_dir,process,limit,state,save)
+                # Close only the local client after the worker terminates or its
+                # bounded recovery/deadline expires; VM release remains below.
+                if process.poll() is None:
+                    process.terminate()
+                    try:process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:process.kill();process.wait(timeout=10)
+
         except Exception as error:
             state.update(state='failed',error=str(error),classification='INFRASTRUCTURE_FAILED' if not allocated else 'WORKLOAD_FAILED');save();print('COLAB_CONTROLLER_ERROR',str(error),flush=True)
         finally:
             if allocated:
                 try:
-                    archive=result_dir/'critical_return.tar.gz';p=cli(['download','-s',session,'/content/unrealityview-difix-return.tar.gz',str(archive)],timeout=600)
-                    if p.returncode:raise RuntimeError('Critical artifact download failed: '+p.stdout[-1200:])
-                    receipt=state.get('return_archive')
+                    from tools.colab_recovery import sync_checkpoint
+                    backup=sync_checkpoint(cli,session,result_dir,state.get('verified_checkpoint',{}).get('step',-1))
+                    if backup:state['verified_checkpoint']=backup;save()
+                except Exception as error:state['checkpoint_backup_error']=str(error);save()
+                try:
+                    archive=result_dir/'critical_return.tar.gz';receipt=state.get('return_archive')
+                    if receipt and receipt.get('parts'):
+                        from tools.colab_recovery import download_archive
+                        download_archive(cli,session,receipt,archive)
+                    else:
+                        p=cli(['download','-s',session,'/content/unrealityview-difix-return.tar.gz',str(archive)],timeout=600)
+                        if p.returncode:raise RuntimeError('Critical artifact download failed: '+p.stdout[-1200:])
                     if receipt and (archive.stat().st_size!=receipt['bytes'] or sha(archive)!=receipt['sha256']):raise ValueError('Downloaded return archive checksum mismatch')
                     root=extract_return(archive,result_dir);state['result_dir']=str(root);state['returned_bytes']=archive.stat().st_size;archive.unlink();save()
                 except Exception as error:state['artifact_error']=str(error);save()
@@ -157,6 +173,8 @@ def run(path,gpu):
             save();log.close()
             # Uploaded parts are regenerable and should not fill the user's disk.
             shutil.rmtree(package['parts_dir'],ignore_errors=True);shutil.rmtree(package['stage'],ignore_errors=True)
+        if root is None:
+            state['state']='failed_with_checkpoint' if state.get('verified_checkpoint') else 'failed';save()
         if root is not None and state.get('released_verified'):
             verification=verify(root,state['classification']);state['verification']=verification;state['state']='complete' if verification.get('complete') or verification.get('scientific_gate_stop') else 'needs_review';save();publish(repo,root,state,verification);state['published']=True;save()
         research_path=repo/'.private/RESEARCH_STATE.json';research=json.loads(research_path.read_text());research['active_experiment'].update(state='completed' if state.get('verification',{}).get('complete') or state.get('verification',{}).get('scientific_gate_stop') else 'failed',job_ref=session,backend='colab',output_ref=str(RESULT),last_checked_at=datetime.now(timezone.utc).isoformat());atomic_json(research_path,research)

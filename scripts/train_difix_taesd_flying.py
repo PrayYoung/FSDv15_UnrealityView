@@ -269,6 +269,8 @@ def main():
     model.restore_adapter(zero);del opt;opt=optimizer();seed();ema={n:p.detach().clone() for n,p in params.items()}
     score=zero_scores[selected];best=score['vgg'];curve=[dict(step=0,val_vgg=score['vgg'],val_psnr=score['psnr'])];train_curve=[]
     save_adapter(output,model,zero,0,score,selected);atomic_json(output/'validation_curve.json',curve)
+    from unrealityview.runtime.training_recovery import save_recovery
+    save_recovery(output,model,opt,ema,0,best,curve,train_curve,selected,config)
     for step in range(1,1501):
         rate=config['learning_rate']*step/100 if step<=100 else 1e-5+(1e-4-1e-5)*.5*(1+math.cos(math.pi*(step-100)/1400))
         for group in opt.param_groups:group['lr']=rate
@@ -285,6 +287,7 @@ def main():
             curve.append(dict(step=step,val_vgg=score['vgg'],val_psnr=score['psnr']));atomic_json(output/'validation_curve.json',curve)
             if score['vgg']<best:best=score['vgg'];save_adapter(output,model,ema,step,score,selected)
             model.restore_adapter(raw)
+        if step%300==0:save_recovery(output,model,opt,ema,step,best,curve,train_curve,selected,config)
     trained=load_file(str(output/'best_val_ema.safetensors'));del opt,ema,params;torch.cuda.empty_cache();model.eval()
     baseline={tag:json.loads(Path(path).read_text()) for tag,path in (('pixart_v1','docs/results/pandaset-hybrid-p25-flying-512/evaluation.json'),('pixart_v2','docs/results/pandaset-hybrid-p25-flying-512-v2/evaluation.json'))}
     evaluate(model,codecs,selected,val,vgg,output,zero,trained,baseline)

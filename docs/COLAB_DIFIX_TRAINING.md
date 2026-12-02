@@ -24,3 +24,19 @@ PYTHONPATH=src:. .venv/bin/python -m tools.colab_difix_pilot \
 A persistent local CLI process owns this submission, artifact return and cleanup. No assistant log polling is required after submission. Colab runtimes remain ephemeral: service interruption is an infrastructure failure, and partial critical artifacts are recovered when available rather than claiming completed training.
 
 The user subsequently specified **L4 only**. The A100 probe timed out without registering a runtime; a server-side session inventory confirmed no active assignments,80.00units and0.00units/hour before the L4 training submission. No A100 training allocation is authorized. L4 was observed at2.33units/hour; final execution records the live rate again.
+
+## Connection recovery revision
+
+The first allocated training attempt reached898reported updates before its CLI websocket was reset. The old controller tried only the final archive, then explicitly deleted the runtime. No trained adapter was recovered. This was a recovery-design failure; a lost websocket did not establish that the GPU worker had failed.
+
+The replacement controller treats the remote worker's atomic HTTP-readable status as authoritative. A local CLI exit no longer determines training completion or triggers immediate release. HTTP status/progress checks continue against the same session, with no duplicate training submission. Ten minutes without worker-status contact or the hard experiment deadline bounds recovery. A worker-reported exit determines workload classification. Only the task-owned runtime is released after verified return or the bounded recovery/deadline path.
+
+The training script now writes a private recovery snapshot atstep0 and every300updates. It includes current trainable weights, AdamW state, EMA, Python/NumPy/Torch/CUDA RNG states, step, configuration and curves, plus the best adapter and small provenance/validation reports. The recipe and RNG sequence are otherwise unchanged. Snapshot serialization does not authorize extra training updates or alter validation selection.
+
+Immutable checksummed16MiB recovery parts are fetched automatically when a new generation appears. The local copy is replaced only after whole-archive hashes, checkpoint format/step and adapter tensors pass validation. One latest verified local checkpoint is retained; at most two remote chunk generations exist. A transfer failure leaves the previous verified copy intact. These are critical recovery artifacts; they deliberately add some transmission to avoid losing an entire run. No model caches or dataset copies are downloaded. Checkpoints contain the state needed for a controlled resume; automatic resubmission of a failed experiment is not enabled.
+
+The final return is also transferred in bounded checksummed chunks. Duplicate recovery bundles are removed before final sealing; the return retains one latest resume file plus the best adapter, reports and media. Session-specific local output directories prevent overlapping attempts from overwriting each other's checkpoints. All tensor checkpoints remain outside Git.
+
+An independent runtime-side timer invokes Colab's [official runtime.unassign function](https://github.com/googlecolab/colabtools/blob/main/google/colab/runtime.py) after the job deadline plus a10minute retrieval grace period, and a10minute idle timer starts after final archive creation. The local controller normally downloads/verifies and releases sooner. This bounds idle billing if the local controller disappears; it is not durable cloud storage. If the entire runtime vanishes before the next backup, updates since the last verified local snapshot can still be lost.
+
+Regression coverage includes a simulated CLI failure while the worker continues to successful completion, full optimizer/EMA/RNG snapshot roundtrip, corrupt-transfer preservation, remote-generation pruning and chunked final-return integrity.
