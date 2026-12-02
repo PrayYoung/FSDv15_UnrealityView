@@ -156,7 +156,7 @@ def run(path,gpu,resume=None):
                     except subprocess.TimeoutExpired:process.kill();process.wait(timeout=10)
 
         except Exception as error:
-            state.update(state='failed',error=str(error),classification='INFRASTRUCTURE_FAILED' if not allocated else 'WORKLOAD_FAILED');save();print('COLAB_CONTROLLER_ERROR',str(error),flush=True)
+            state.update(state='failed',error=str(error),classification=state.get('classification') or 'INFRASTRUCTURE_FAILED');save();print('COLAB_CONTROLLER_ERROR',str(error),flush=True)
         finally:
             if allocated:
                 try:

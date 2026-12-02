@@ -97,3 +97,29 @@ def test_chunked_final_return_checks_integrity_before_replacing(tmp_path):
     corrupt[0]=True
     with pytest.raises(ValueError,match='integrity'):download_archive(cli,'session',receipt,dest)
     assert dest.read_bytes()==whole and not dest.with_suffix('.partial').exists()
+
+
+def test_transient_progress_timeout_does_not_stop_running_worker(tmp_path,monkeypatch):
+    import json,subprocess
+    from pathlib import Path
+    from tools.colab_recovery import monitor
+    state={};ticks=[0.];reads=[0]
+    class Process:
+        def poll(self):return None
+    def cli(args,timeout=0):
+        remote=args[-2];local=Path(args[-1])
+        if remote.endswith('progress.json'):raise subprocess.TimeoutExpired(args,30)
+        if remote.endswith('recovery_manifest.json'):return subprocess.CompletedProcess(args,1,'not written yet')
+        reads[0]+=1
+        value={'state':'running'} if reads[0]==1 else {'state':'archive_ready','exit_code':0,'archive':{'bytes':0,'sha256':'test'}}
+        local.write_text(json.dumps(value));return subprocess.CompletedProcess(args,0,'')
+    monitor(cli,'session',tmp_path,Process(),600,state,lambda:None,sleep=lambda seconds:ticks.__setitem__(0,ticks[0]+seconds),clock=lambda:ticks[0])
+    assert state['classification']=='SUCCESS' and state['worker_exit_code']==0 and ticks[0]==60
+
+
+def test_status_read_failure_is_unavailable_not_a_worker_failure(tmp_path):
+    import subprocess
+    from tools.colab_recovery import download_json
+    for error in (subprocess.TimeoutExpired('colab',30),OSError('temporary IO')):
+        def cli(*args,**kwargs):raise error
+        assert download_json(cli,'session','/content/status.json',tmp_path/'status.json') is None
