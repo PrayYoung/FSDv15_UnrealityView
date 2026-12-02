@@ -1,5 +1,5 @@
 """One frozen, gated Difix/TAESD experiment; no reserved/native data access."""
-import argparse, hashlib, json, math, random, sys, time
+import argparse, hashlib, json, math, os, random, sys, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -181,7 +181,7 @@ def evaluate(model,codecs,selected,val,vgg,output,zero_state,trained_state,basel
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--parity-only',action='store_true',help='Only two validation caches, no VGG download or optimizer; preserve the strict parity gate');a=p.parse_args()
-    if not torch.cuda.is_available() or torch.cuda.get_device_properties(0).total_memory<23*2**30:raise RuntimeError('24GB CUDA required')
+    if not torch.cuda.is_available() or torch.cuda.get_device_properties(0).total_memory<22*2**30:raise RuntimeError('24GB-class CUDA GPU required (at least22GiB usable VRAM)')
     seed();torch.set_num_threads(4);output=a.output;output.mkdir(parents=True,exist_ok=True);start=time.monotonic()
     config=json.loads(Path('configs/difix_taesd_flying.json').read_text());contract=json.loads(Path('configs/difix_taesd_contract.json').read_text())
     atomic_json(output/'run_config.json',dict(**config,contract=contract,parity_only=a.parity_only));atomic_json(output/'progress.json',dict(stage='verify_caches'))
@@ -265,7 +265,7 @@ def main():
     seconds=sum(durations[1:])/2
     atomic_json(output/'cuda_preflight.json',dict(status='passed',optimizer_updates=3,effective_batch=16,batch_size=4,grad_accum=4,seconds_per_update=seconds,per_update_seconds=durations,peak_vram_bytes=torch.cuda.max_memory_allocated(),finite_nonzero_lora_b_and_mask_gradients=True))
     # Leave headroom for full136-frame comparisons, setup and artifact return.
-    if seconds*1500+time.monotonic()-start+1500>.9*config['max_cost_usd']/config['hourly_ceiling_usd']*3600:raise RuntimeError('Measured throughput cannot fit frozen cost cap; no full training started')
+    if seconds*1500+time.monotonic()-start+1500>min(.9*config['max_cost_usd']/config['hourly_ceiling_usd']*3600,float(os.environ.get('UNREALITY_WALL_BUDGET_SECONDS','inf'))):raise RuntimeError('Measured throughput cannot fit runtime/cost budget; no full training started')
     model.restore_adapter(zero);del opt;opt=optimizer();seed();ema={n:p.detach().clone() for n,p in params.items()}
     score=zero_scores[selected];best=score['vgg'];curve=[dict(step=0,val_vgg=score['vgg'],val_psnr=score['psnr'])];train_curve=[]
     save_adapter(output,model,zero,0,score,selected);atomic_json(output/'validation_curve.json',curve)
