@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "optimizer_updates": 3,
+  "effective_batch": 16,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "seconds_per_update": 2.600639178941492,
+  "per_update_seconds": [
+    2.7740630690241233,
+    2.439702041912824,
+    2.76157631597016
+  ],
+  "peak_vram_bytes": 4839542272,
+  "finite_nonzero_lora_b_and_mask_gradients": true
+}

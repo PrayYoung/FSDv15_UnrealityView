@@ -1,0 +1,7 @@
+{
+  "resumed_from_step": 300,
+  "next_optimizer_update": 301,
+  "remaining_updates": 1200,
+  "optimizer_ema_rng_restored": true,
+  "config_and_data_verified": true
+}
