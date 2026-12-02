@@ -3,7 +3,7 @@
 Only named task-owned sessions are stopped. A finally block retrieves critical
 artifacts before release; all provider operations go through the installed CLI.
 """
-import argparse,fcntl,hashlib,json,os,re,shutil,subprocess,tarfile,tempfile,time
+import argparse,fcntl,hashlib,json,os,re,shutil,subprocess,sys,tarfile,tempfile,time
 from datetime import datetime,timezone
 from pathlib import Path
 from unrealityview.data.cache import atomic_json
@@ -37,7 +37,7 @@ class Parts:
         if self.current is not None:self.current.close();self.current=None
 
 
-def prepare(repo):
+def prepare(repo,resume=None):
     stage=Path(tempfile.mkdtemp(prefix='unrealityview-colab-',dir='/private/tmp'));files={};cache_bytes=0
     tracked=subprocess.check_output(['git','-C',str(repo),'ls-files','-z'],text=True).split('\0')
     for name in tracked:
@@ -50,6 +50,12 @@ def prepare(repo):
             for name in ('manifest.json','metadata.json','quality.json','inspection.png','cache.safetensors.gz'):
                 source=repo/'.private/hybrid_p25_cache_links'/entry['sequence']/name;target=stage/'inputs/flying_scenes'/entry['sequence']/name;target.parent.mkdir(parents=True,exist_ok=True);os.link(source,target);cache_bytes+=source.stat().st_size
                 files[str(target.relative_to(stage))]=dict(bytes=source.stat().st_size,sha256=sha(source))
+    if resume is not None:
+        for name in ('resume_latest.pt','best_val_ema.safetensors','best_checkpoint.json','run_config.json','data_receipt.json'):
+            source=Path(resume)/name
+            if not source.is_file():raise ValueError('Missing resume artifact: '+name)
+            target=stage/'inputs/resume'/name;target.parent.mkdir(parents=True,exist_ok=True);os.link(source,target)
+            files[str(target.relative_to(stage))]=dict(bytes=source.stat().st_size,sha256=sha(source))
     if cache_bytes!=549583822:raise ValueError('Unexpected frozen cache transfer size')
     commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
     atomic_json(stage/'SOURCE_MANIFEST.json',dict(source_commit=commit,backend='colab',files=files,cache_upload_bytes=cache_bytes))
@@ -73,7 +79,7 @@ def extract_return(archive,directory):
 
 def publish(repo,root,state,verification):
     verify_v1(repo,state['baseline_files']);out=repo/RESULT;out.mkdir(parents=True,exist_ok=True)
-    names=('summary.json','evaluation.json','training_curve.json','validation_curve.json','best_checkpoint.json','cuda_preflight.json','step_sanity.json','parameters.json','run_config.json','backend.json','data_receipt.json','step0_val_047.png','step0_val_074.png','val_047_comparison.png','val_074_comparison.png','val_047_day_difix.gif','val_074_night_difix.gif')
+    names=('summary.json','evaluation.json','training_curve.json','validation_curve.json','best_checkpoint.json','cuda_preflight.json','step_sanity.json','parameters.json','run_config.json','backend.json','data_receipt.json','resume_receipt.json','step0_val_047.png','step0_val_074.png','val_047_comparison.png','val_074_comparison.png','val_047_day_difix.gif','val_074_night_difix.gif')
     for name in names:
         if (root/name).exists():shutil.copy2(root/name,out/name)
     receipt={k:state.get(k) for k in ('source_commit','classification','gpu','unit_rate_per_hour','unit_ceiling','usage_before','usage_after','released_verified','verification')};atomic_json(out/'execution.json',receipt)
@@ -97,17 +103,28 @@ def publish(repo,root,state,verification):
     subprocess.run(['git','-C',str(repo),'-c','http.postBuffer=52428800','push','origin','main'],check=True,timeout=120)
 
 
-def run(path,gpu):
+def run(path,gpu,resume=None):
     repo=Path.cwd();path=path.resolve()
     with path.with_suffix('.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if path.exists():raise RuntimeError('Existing Colab submission must be resumed, not duplicated')
-        package=prepare(repo);session='uv-difix-'+datetime.now(timezone.utc).strftime('%m%d-%H%M%S')
+        awake_guard=None
+        if sys.platform=='darwin' and shutil.which('caffeinate'):
+            awake_guard=subprocess.Popen(['caffeinate','-i','-w',str(os.getpid())],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        package=prepare(repo,resume);session='uv-difix-'+datetime.now(timezone.utc).strftime('%m%d-%H%M%S')
         result_dir=repo/'.private/colab_difix_returns'/session;result_dir.mkdir(parents=True,exist_ok=True)
         state=dict(state='prepared',backend='colab',session=session,gpu=gpu,unit_ceiling=20,source_commit=package['source_commit'],package=package,controller_pid=os.getpid(),created_at=datetime.now(timezone.utc).isoformat(),baseline_files={})
         for name in ('pandaset-hybrid-p25-flying-512','pandaset-hybrid-p25-flying-512-v2'):
             for file in (repo/'docs/results'/name).rglob('*'):
                 if file.is_file():state['baseline_files'][str(file.relative_to(repo))]=sha(file)
+        if awake_guard is not None:state['idle_sleep_guard_pid']=awake_guard.pid
+        if resume is not None:
+            import torch
+            recovery=torch.load(Path(resume)/'resume_latest.pt',map_location='cpu',weights_only=False)
+            if recovery.get('format')!='unrealityview-difix-resume-v1':raise ValueError('Unknown input checkpoint')
+            state['resumed_from_step']=int(recovery['step']);state['resume_checkpoint_sha256']=sha(Path(resume)/'resume_latest.pt')
+            state['verified_checkpoint']=dict(step=int(recovery['step']),directory=str(Path(resume).resolve()),source='verified previous run')
+            del recovery
         def save():state['last_updated_at']=datetime.now(timezone.utc).isoformat();atomic_json(path,state)
         save();log=path.with_suffix('.log').open('a',buffering=1);allocated=False;archive=None;root=None
         def cli(args,timeout=180):
@@ -173,6 +190,7 @@ def run(path,gpu):
             save();log.close()
             # Uploaded parts are regenerable and should not fill the user's disk.
             shutil.rmtree(package['parts_dir'],ignore_errors=True);shutil.rmtree(package['stage'],ignore_errors=True)
+            if awake_guard is not None and awake_guard.poll() is None:awake_guard.terminate();awake_guard.wait(timeout=10)
         if root is None:
             state['state']='failed_with_checkpoint' if state.get('verified_checkpoint') else 'failed';save()
         if root is not None and state.get('released_verified'):
@@ -181,4 +199,4 @@ def run(path,gpu):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--state',type=Path,required=True);p.add_argument('--gpu',choices=['L4','A100'],required=True);a=p.parse_args();run(a.state,a.gpu)
+    p=argparse.ArgumentParser();p.add_argument('--state',type=Path,required=True);p.add_argument('--gpu',choices=['L4','A100'],required=True);p.add_argument('--resume-directory',type=Path);a=p.parse_args();run(a.state,a.gpu,a.resume_directory)

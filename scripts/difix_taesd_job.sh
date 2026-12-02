@@ -16,4 +16,6 @@ finish() {
 }
 trap finish EXIT
 .venv/bin/python scripts/cuda_preflight.py
-timeout --signal=TERM --kill-after=60s 14400 .venv/bin/python scripts/train_difix_taesd_flying.py --cache inputs/flying_scenes --output "$RETURN"
+resume_args=()
+if [[ -f inputs/resume/resume_latest.pt ]]; then resume_args=(--resume inputs/resume); fi
+timeout --signal=TERM --kill-after=60s 14400 .venv/bin/python scripts/train_difix_taesd_flying.py --cache inputs/flying_scenes --output "$RETURN" "${resume_args[@]}"

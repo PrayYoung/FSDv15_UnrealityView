@@ -1,5 +1,5 @@
 """One frozen, gated Difix/TAESD experiment; no reserved/native data access."""
-import argparse, hashlib, json, math, os, random, sys, time
+import argparse, hashlib, json, math, os, random, shutil, sys, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -180,14 +180,22 @@ def evaluate(model,codecs,selected,val,vgg,output,zero_state,trained_state,basel
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--parity-only',action='store_true',help='Only two validation caches, no VGG download or optimizer; preserve the strict parity gate');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--resume',type=Path,help='Verified recovery directory; resumes after fresh preflights');p.add_argument('--parity-only',action='store_true',help='Only two validation caches, no VGG download or optimizer; preserve the strict parity gate');a=p.parse_args()
     if not torch.cuda.is_available() or torch.cuda.get_device_properties(0).total_memory<22*2**30:raise RuntimeError('24GB-class CUDA GPU required (at least22GiB usable VRAM)')
     seed();torch.set_num_threads(4);output=a.output;output.mkdir(parents=True,exist_ok=True);start=time.monotonic()
     config=json.loads(Path('configs/difix_taesd_flying.json').read_text());contract=json.loads(Path('configs/difix_taesd_contract.json').read_text())
+    resume_step=0
+    if a.resume:
+        if a.parity_only:raise ValueError('Resume cannot be combined with parity-only')
+        prior=torch.load(a.resume/'resume_latest.pt',map_location='cpu',weights_only=False)
+        if prior['config']!=config:raise ValueError('Frozen resume configuration changed')
+        resume_step=int(prior['step']);del prior
+        if json.loads((a.resume/'run_config.json').read_text())['contract']!=contract:raise ValueError('Resume pinned model contract changed')
     atomic_json(output/'run_config.json',dict(**config,contract=contract,parity_only=a.parity_only));atomic_json(output/'progress.json',dict(stage='verify_caches'))
     selection=json.loads(Path('configs/flying_export_selection.json').read_text());train=None if a.parity_only else FlyingScenes(a.cache,selection,'train');val=FlyingScenes(a.cache,selection,'val')
     if val.ids!=['047','074'] or (train is not None and set(train.ids)&set(val.ids)):raise ValueError('Split mismatch')
     atomic_json(output/'data_receipt.json',dict(train=train.ids if train is not None else [],val=val.ids,frames_per_scene=68,manifests=(train.receipts if train is not None else [])+val.receipts,reserved_test_access=False,native_archive_download=False))
+    if a.resume and json.loads((a.resume/'data_receipt.json').read_text())!=json.loads((output/'data_receipt.json').read_text()):raise ValueError('Resume data manifests/splits changed')
     atomic_json(output/'progress.json',dict(stage='load_pinned_models'))
     # Pin and hash executable remote code before trusting the model loader.
     for name,spec in contract['files'].items():
@@ -265,13 +273,23 @@ def main():
     seconds=sum(durations[1:])/2
     atomic_json(output/'cuda_preflight.json',dict(status='passed',optimizer_updates=3,effective_batch=16,batch_size=4,grad_accum=4,seconds_per_update=seconds,per_update_seconds=durations,peak_vram_bytes=torch.cuda.max_memory_allocated(),finite_nonzero_lora_b_and_mask_gradients=True))
     # Leave headroom for full136-frame comparisons, setup and artifact return.
-    if seconds*1500+time.monotonic()-start+1500>min(.9*config['max_cost_usd']/config['hourly_ceiling_usd']*3600,float(os.environ.get('UNREALITY_WALL_BUDGET_SECONDS','inf'))):raise RuntimeError('Measured throughput cannot fit runtime/cost budget; no full training started')
+    if seconds*(1500-resume_step)+time.monotonic()-start+1500>min(.9*config['max_cost_usd']/config['hourly_ceiling_usd']*3600,float(os.environ.get('UNREALITY_WALL_BUDGET_SECONDS','inf'))):raise RuntimeError('Measured throughput cannot fit runtime/cost budget; no full training started')
     model.restore_adapter(zero);del opt;opt=optimizer();seed();ema={n:p.detach().clone() for n,p in params.items()}
     score=zero_scores[selected];best=score['vgg'];curve=[dict(step=0,val_vgg=score['vgg'],val_psnr=score['psnr'])];train_curve=[]
-    save_adapter(output,model,zero,0,score,selected);atomic_json(output/'validation_curve.json',curve)
-    from unrealityview.runtime.training_recovery import save_recovery
-    save_recovery(output,model,opt,ema,0,best,curve,train_curve,selected,config)
-    for step in range(1,1501):
+    from unrealityview.runtime.training_recovery import save_recovery,restore_recovery
+    if a.resume:
+        restored=restore_recovery(a.resume,model,opt,config,selected)
+        resume_step=restored['step'];ema=restored['ema'];best=restored['best'];curve=restored['validation_curve'];train_curve=restored['training_curve']
+        shutil.copy2(a.resume/'best_val_ema.safetensors',output/'best_val_ema.safetensors');shutil.copy2(a.resume/'best_checkpoint.json',output/'best_checkpoint.json')
+        atomic_json(output/'resume_receipt.json',dict(resumed_from_step=resume_step,next_optimizer_update=resume_step+1,remaining_updates=1500-resume_step,optimizer_ema_rng_restored=True,config_and_data_verified=True))
+        del restored
+    else:save_adapter(output,model,zero,0,score,selected)
+    atomic_json(output/'validation_curve.json',curve)
+    if train_curve:atomic_json(output/'training_curve.json',train_curve)
+    elapsed_offset=train_curve[-1]['seconds'] if train_curve else 0.;fit_start=time.monotonic()
+    save_recovery(output,model,opt,ema,resume_step,best,curve,train_curve,selected,config)
+    atomic_json(output/'progress.json',dict(stage='training',completed_updates=resume_step,total_updates=1500,resumed_from_step=resume_step))
+    for step in range(resume_step+1,1501):
         rate=config['learning_rate']*step/100 if step<=100 else 1e-5+(1e-4-1e-5)*.5*(1+math.cos(math.pi*(step-100)/1400))
         for group in opt.param_groups:group['lr']=rate
         model.train();terms,norm=update()
@@ -280,7 +298,7 @@ def main():
         atomic_json(output/'optimizer_progress.json',dict(completed_updates=step,total_updates=1500,loss=terms['total']))
         atomic_json(output/'progress.json',dict(stage='training',completed_updates=step,total_updates=1500))
         if step==1 or step%20==0:
-            train_curve.append(dict(step=step,lr=rate,gradient_norm=norm,seconds=time.monotonic()-start,**terms));atomic_json(output/'training_curve.json',train_curve)
+            train_curve.append(dict(step=step,lr=rate,gradient_norm=norm,seconds=elapsed_offset+time.monotonic()-fit_start,**terms));atomic_json(output/'training_curve.json',train_curve)
         if step%150==0:
             raw=model.adapter_state();model.restore_adapter(ema);score,_=subset(model,codec,val,vgg)
             if not all(math.isfinite(v) for v in score.values()):raise ValueError('Nonfinite validation')
@@ -291,7 +309,7 @@ def main():
     trained=load_file(str(output/'best_val_ema.safetensors'));del opt,ema,params;torch.cuda.empty_cache();model.eval()
     baseline={tag:json.loads(Path(path).read_text()) for tag,path in (('pixart_v1','docs/results/pandaset-hybrid-p25-flying-512/evaluation.json'),('pixart_v2','docs/results/pandaset-hybrid-p25-flying-512-v2/evaluation.json'))}
     evaluate(model,codecs,selected,val,vgg,output,zero,trained,baseline)
-    atomic_json(output/'summary.json',dict(status='completed',completed_updates=1500,selected_codec=selected,best_checkpoint=json.loads((output/'best_checkpoint.json').read_text()),preflight_updates_excluded=3,total_seconds=time.monotonic()-start,train_scenes=10,val_scenes=2,validation_frames=136,no_style_or_orbit_training=True))
+    atomic_json(output/'summary.json',dict(status='completed',completed_updates=1500,resumed_from_step=resume_step,new_optimizer_updates=1500-resume_step,selected_codec=selected,best_checkpoint=json.loads((output/'best_checkpoint.json').read_text()),preflight_updates_excluded=3,total_seconds=time.monotonic()-start,train_scenes=10,val_scenes=2,validation_frames=136,no_style_or_orbit_training=True))
 
 
 if __name__=='__main__':main()

@@ -47,7 +47,7 @@ def sync_checkpoint(cli,session,directory,previous=-1):
 
 def monitor(cli,session,directory,process,limit,state,save,sleep=__import__('time').sleep,clock=__import__('time').monotonic):
     """CLI exit is not worker exit. Use HTTP status, deadline and verified backups."""
-    directory=Path(directory);started=clock();last_contact=started;last_checkpoint=-1;last_print=None
+    directory=Path(directory);started=clock();last_contact=started;last_checkpoint=state.get('verified_checkpoint',{}).get('step',-1);last_print=None
     while clock()-started<limit+120:
         worker=download_json(cli,session,'/content/uv-worker-state.json',directory/'worker_state.remote.json')
         if worker:
