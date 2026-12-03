@@ -1,0 +1,26 @@
+{
+  "difix_prompt_probe": {
+    "reality": {
+      "rgb_l1_vs_remove_degradation": 0.0,
+      "interpretation": "Sensitivitymetriconly;visualthematicresponsemustbeinspected"
+    },
+    "comic": {
+      "rgb_l1_vs_remove_degradation": 0.009936563670635223,
+      "interpretation": "Sensitivitymetriconly;visualthematicresponsemustbeinspected"
+    },
+    "cyberpunk": {
+      "rgb_l1_vs_remove_degradation": 0.012329718098044395,
+      "interpretation": "Sensitivitymetriconly;visualthematicresponsemustbeinspected"
+    },
+    "alien": {
+      "rgb_l1_vs_remove_degradation": 0.00979774072766304,
+      "interpretation": "Sensitivitymetriconly;visualthematicresponsemustbeinspected"
+    }
+  },
+  "fusion": {
+    "max_abs_latent_difference": 0.076904296875,
+    "mean_abs_latent_difference": 0.004436742048710585,
+    "note": "BF16weightfusionrounds;allshowcaseframesusefusedmodel"
+  },
+  "extra_training_updates": 0
+}
