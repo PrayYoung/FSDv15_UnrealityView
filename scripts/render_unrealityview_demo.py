@@ -10,7 +10,7 @@ from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file
 # Capture original attention before the custom Difix loader patches it globally.
 from unrealityview.demo.stylizer import turbo_step,single_view_attention
-from unrealityview.demo.ego_car import render_ego_car
+from unrealityview.demo.ego_car import render_ego_car,benchmark_overlay
 from unrealityview.demo.orbit import OrbitFrontend,ego_pose,orbit_yaws
 from unrealityview.pipeline2.difix_refiner import DifixRefiner,Codec
 from unrealityview.pipeline2.flying_data import FlyingScenes
@@ -49,6 +49,8 @@ def grid(images,labels=None):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--adapter',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();output=a.output;output.mkdir(parents=True,exist_ok=True);torch.manual_seed(42);torch.set_num_threads(4);started=time.monotonic()
     if not torch.cuda.is_available():raise RuntimeError('CUDA required')
+    import cv2
+    cv2.setNumThreads(1)
     config=json.loads(Path('configs/unrealityview_demo.json').read_text());contract=json.loads(Path('configs/difix_taesd_contract.json').read_text());turbo_pin=json.loads(Path('configs/sd_turbo_demo_pins.json').read_text());atomic_json(output/'run_config.json',dict(**config,difix=contract,sd_turbo=turbo_pin,checkpoint=json.loads(Path('inputs/checkpoint_selection.json').read_text())))
     atomic_json(output/'progress.json',dict(stage='verify_validation_caches'));selection=json.loads(Path('configs/flying_export_selection.json').read_text());val=FlyingScenes(a.cache,selection,'val')
     if val.ids!=['047','074']:raise ValueError('Unexpected validation scene order')
@@ -134,7 +136,7 @@ def main():
     for yaw in (-25,-12,0,12,25):contacts.append(orbit_render(43,yaw)[0]['reality'])
     canvas=Image.new('RGB',(2560,344),'#101820');draw=ImageDraw.Draw(canvas)
     for i,(yaw,image) in enumerate(zip((-25,-12,0,12,25),contacts)):canvas.paste(image,(512*i,24));draw.text((512*i+5,5),f'frame55,yaw{yaw:+d}',fill='white')
-    canvas.save(output/'orbit_047_angles.png');atomic_json(output/'orbit_calibration.json',dict(frames=orbit_rows,source=config['orbit_source'],ego_reference=config['ego_reference'],depth=depth_pins,history_policy=config['initial_history_policy'],per_live_depth_wall_ms=frontend.timings,prior72ms_frontend='Earlier scene040 measurement;differentinputs/settings/hardware;notaddedascurrentendtoendmeasurement'))
+    canvas.save(output/'orbit_047_angles.png');atomic_json(output/'orbit_calibration.json',dict(frames=orbit_rows,source=config['orbit_source'],ego_reference=config['ego_reference'],depth=depth_pins,history_filter=config['history_filter'],history_policy=config['initial_history_policy'],per_live_depth_wall_ms=frontend.timings,prior72ms_frontend='Earlier scene040 measurement;differentinputs/settings/hardware;notaddedascurrentendtoendmeasurement'))
     # CPU-only interactive viewer uses the five measured, discrete camera poses.
     orbit_dir=output/'orbit_frames';orbit_dir.mkdir(exist_ok=True)
     for yaw,image in zip((-25,-12,0,12,25),contacts):image.save(orbit_dir/f'yaw_{yaw:+03d}.png')
@@ -147,12 +149,22 @@ def main():
     with torch.autocast('cuda',dtype=torch.bfloat16):eager_style_z=style(reality_z,'cyberpunk',0,selected).float()
     eager=dict(difix_taesd=timing(reality_fn),style_pass=timing(lambda:codec.decode(style(reality_z,'cyberpunk',0,selected))),difix_plus_style=timing(complete_style))
     for value in eager.values():value['fps']=1000/value['median_ms']
+    demo_data=val.data[0];ego=ego_pose(demo_data['camera_to_world'][43,0].numpy());car_cam=np.linalg.inv(np.linalg.inv(ego)@demo_data['target_to_world'][43].numpy())
+    overlay_benchmark=benchmark_overlay(rgb_image(b['rough_rgb'][0]),demo_data['target_intrinsics'][43].numpy(),car_cam)
+    dynamic_ms=overlay_benchmark['ego_overlay_dynamic_ms']['median_ms'];cached_ms=overlay_benchmark['ego_overlay_cached_ms']['median_ms']
+    try:
+        assert dynamic_ms<5.,f'Host uncached overlay {dynamic_ms:.3f}ms exceeds5ms target'
+        overlay_host_assertion=dict(passed=True,target_dynamic_ms=5.)
+    except AssertionError as error:overlay_host_assertion=dict(passed=False,target_dynamic_ms=5.,reason=str(error),classification='performance_target_not_met;notinfrastructurefailure')
+    benchmark_payload=dict(gpu=torch.cuda.get_device_name(0),precision='BF16',eager=eager,compiled_channels_last=dict(passed=False,status="not_completed"),**overlay_benchmark,ego_overlay_host_target=overlay_host_assertion,ego_overlay_cpu=dict(median_ms=float(np.median(overlay_times)),p95_ms=float(np.percentile(overlay_times,95)),device='CPU',includes='Mixedoperationalcachehitsandmisses;OpenCVpainterandspriteblend;preloadedCPUbackground'),explicit_frontend=dict(history_filter=config['history_filter'],depth_decode_alignment_wall_ms=frontend_timings,orbit_frame_wall_ms=[row['explicit_frontend_wall_ms'] for row in orbit_rows],scope='DecodedcameraRGB+metricdepth+9timestampreprojection+pinholeclose;first8frameswarmuphistory'),excludes=['prompt_encoding','reference_encoding','camera_native_decode','diskIO','depth/reprojection unless explicitly reported'],prior72ms='Separate historical front-end measurement,notcurrentpipelineFPS',compile_warmup_excluded=True)
+    atomic_json(output/'latency_benchmark.json',benchmark_payload)
     compiled={};original_unet=model.unet;original_encoder=tiny.encoder;original_decoder=tiny.decoder;original_turbo=turbo
     try:
         original_unet.to(memory_format=torch.channels_last);tiny.to(memory_format=torch.channels_last);turbo.to(memory_format=torch.channels_last)
         model.unet=torch.compile(original_unet,mode='reduce-overhead');tiny.encoder=torch.compile(original_encoder,mode='reduce-overhead');tiny.decoder=torch.compile(original_decoder,mode='reduce-overhead')
         with single_view_attention():turbo=torch.compile(turbo,mode='reduce-overhead')
-        with torch.autocast('cuda',dtype=torch.bfloat16):compiled_z=latent(b).float()
+        with torch.autocast('cuda',dtype=torch.bfloat16):
+            compiled_rough_z,_=codec.encode(b['rough_rgb']);compiled_z=model(compiled_rough_z,b['reference_z'],b['mask'],b['observed']).float()
         delta=float((compiled_z-reality_z).abs().max())
         with torch.autocast('cuda',dtype=torch.bfloat16):compiled_style_z=style(reality_z,'cyberpunk',0,selected).float()
         style_delta=float((compiled_style_z-eager_style_z).abs().max());passed=max(delta,style_delta)<config['compile_latent_max_abs_tolerance'];compiled.update(max_abs_latent_difference=delta,style_max_abs_latent_difference=style_delta,passed=passed)
@@ -163,7 +175,7 @@ def main():
         else:compiled['reason']='Unchanged0.01latentparitygatefailed;optimizedpathnotapproved'
     except Exception as error:compiled.update(passed=False,error=str(error)[-1500:])
     finally:model.unet=original_unet;tiny.encoder=original_encoder;tiny.decoder=original_decoder;turbo=original_turbo
-    atomic_json(output/'latency_benchmark.json',dict(gpu=torch.cuda.get_device_name(0),precision='BF16',eager=eager,compiled_channels_last=compiled,ego_overlay_cpu=dict(median_ms=float(np.median(overlay_times)),p95_ms=float(np.percentile(overlay_times,95)),device='CPU',includes='NumPyPillowprojection,zbuffer,shadow,glow;preloadedCPUbackground'),explicit_frontend=dict(depth_decode_alignment_wall_ms=frontend_timings,orbit_frame_wall_ms=[row['explicit_frontend_wall_ms'] for row in orbit_rows],scope='DecodedcameraRGB+metricdepth+9timestampreprojection+pinholeclose;first8frameswarmuphistory'),excludes=['prompt_encoding','reference_encoding','camera_native_decode','diskIO','depth/reprojection unless explicitly reported'],prior72ms='Separate historical front-end measurement,notcurrentpipelineFPS',compile_warmup_excluded=True))
+    benchmark_payload['compiled_channels_last']=compiled;atomic_json(output/'latency_benchmark.json',benchmark_payload)
     atomic_json(output/'summary.json',dict(status='completed',model_training_updates=0,validation_frames=136,orbit_frames=68,selected_style_timestep=selected,total_seconds=time.monotonic()-started,checkpoint=json.loads(Path('inputs/checkpoint_selection.json').read_text()),disclosures=['047/074wereusedforvalidationselection,notunseenscenes','TAESDdecodedcamera proxy for orbit','front-camera-centerFLUproxyego','fixednoisedoesnotguaranteenoflicker','five-angleHTMLviewerisdiscrete']))
 
 
