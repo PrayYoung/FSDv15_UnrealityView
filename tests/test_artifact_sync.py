@@ -74,8 +74,8 @@ def test_empty_return_and_path_traversal_are_rejected(tmp_path):
         artifact_sync.extract_checked(io.BytesIO(raw.getvalue()),tmp_path)
 
 
-def test_installer_classifies_artifact_failure_and_is_idempotent():
-    source=(Path.home()/'vast-run/vast_run.py').read_text()
+def test_installer_classifies_artifact_failure_and_is_idempotent(installed_vast_runner_source):
+    source=installed_vast_runner_source
     after=patch(source)
     assert patch(after)==after
     assert 'final_classification="ARTIFACT_FAILED"' in after
