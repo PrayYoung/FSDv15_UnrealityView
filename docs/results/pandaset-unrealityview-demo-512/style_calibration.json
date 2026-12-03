@@ -1,0 +1,174 @@
+{
+  "rows": [
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 350,
+      "style": "comic",
+      "rgb_l1": 0.050021834671497345,
+      "sobel_l1": 0.010509742423892021,
+      "score": 0.10523303654044866
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 350,
+      "style": "cyberpunk",
+      "rgb_l1": 0.04732351750135422,
+      "sobel_l1": 0.010260254144668579,
+      "score": 0.10780660957098007
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 350,
+      "style": "alien",
+      "rgb_l1": 0.05019047111272812,
+      "sobel_l1": 0.010157894343137741,
+      "score": 0.10488847605884075
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 400,
+      "style": "comic",
+      "rgb_l1": 0.06122584640979767,
+      "sobel_l1": 0.012533995322883129,
+      "score": 0.09504115125164389
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 400,
+      "style": "cyberpunk",
+      "rgb_l1": 0.05874461308121681,
+      "sobel_l1": 0.01204005815088749,
+      "score": 0.09727541599422693
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 400,
+      "style": "alien",
+      "rgb_l1": 0.05912787839770317,
+      "sobel_l1": 0.011682823300361633,
+      "score": 0.09671353325247764
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 450,
+      "style": "comic",
+      "rgb_l1": 0.07325240969657898,
+      "sobel_l1": 0.014832119457423687,
+      "score": 0.08416365003213286
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 450,
+      "style": "cyberpunk",
+      "rgb_l1": 0.07313355058431625,
+      "sobel_l1": 0.014363947324454784,
+      "score": 0.08404842307791113
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "timestep": 450,
+      "style": "alien",
+      "rgb_l1": 0.07145994156599045,
+      "sobel_l1": 0.013687549158930779,
+      "score": 0.08538383301347494
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 350,
+      "style": "comic",
+      "rgb_l1": 0.04225321486592293,
+      "sobel_l1": 0.005234943702816963,
+      "score": 0.11036425698548555
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 350,
+      "style": "cyberpunk",
+      "rgb_l1": 0.04488793760538101,
+      "sobel_l1": 0.0054767560213804245,
+      "score": 0.1078504404053092
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 350,
+      "style": "alien",
+      "rgb_l1": 0.04173388332128525,
+      "sobel_l1": 0.005248274188488722,
+      "score": 0.11089025377295911
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 400,
+      "style": "comic",
+      "rgb_l1": 0.049064647406339645,
+      "sobel_l1": 0.006233020219951868,
+      "score": 0.10405186270363628
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 400,
+      "style": "cyberpunk",
+      "rgb_l1": 0.05004102364182472,
+      "sobel_l1": 0.006295650266110897,
+      "score": 0.10310680149123072
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 400,
+      "style": "alien",
+      "rgb_l1": 0.04714478552341461,
+      "sobel_l1": 0.005926675163209438,
+      "score": 0.1058185520581901
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 450,
+      "style": "comic",
+      "rgb_l1": 0.05456854775547981,
+      "sobel_l1": 0.007523706182837486,
+      "score": 0.09919330533593892
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 450,
+      "style": "cyberpunk",
+      "rgb_l1": 0.05924362689256668,
+      "sobel_l1": 0.007590741850435734,
+      "score": 0.09455174403265118
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "timestep": 450,
+      "style": "alien",
+      "rgb_l1": 0.05671875551342964,
+      "sobel_l1": 0.0071344319730997086,
+      "score": 0.09684846047312021
+    }
+  ],
+  "selected_timestep": 450,
+  "score": {
+    "350": 0.10783884555567057,
+    "400": 0.10033455279190094,
+    "450": 0.09069823599420489
+  },
+  "rule": "Choose single global t minimizing mean(abs(RGB_L1_vs_reality-0.15)+0.5*SobelL1_vs_reality) on frame55 of both validation scenes across3styles; finite outputs required",
+  "claim": "No guarantee of zeroflicker or optimalstyling"
+}
