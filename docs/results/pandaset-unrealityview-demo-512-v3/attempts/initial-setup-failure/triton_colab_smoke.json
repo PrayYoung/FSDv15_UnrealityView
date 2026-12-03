@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "before_fix_exit_code": 1,
+  "before_fix_missing_setuptools": true,
+  "preflight_sha256": "0011b1cbd85fe92333558a107d07a58e735ad49bead9ac87d39a559ab92af824",
+  "cuda_compile_passed": true,
+  "elapsed_seconds": 86.03401468700001,
+  "no_dataset_download": true,
+  "no_model_weight_download": true,
+  "scope": "Exact tiny CUDA preflight only;full Difix/style compile and latent parity remain unverified",
+  "versions": {
+    "python": "3.11.17",
+    "torch": "2.5.1+cu118",
+    "triton": "3.1.0",
+    "setuptools": "75.8.0",
+    "cuda": "11.8",
+    "gpu": "Tesla T4"
+  },
+  "released_verified": true,
+  "test_precision": "FP32 pointwise CUDA kernel;not full BF16 inference",
+  "assert_close": {
+    "rtol": 1e-05,
+    "atol": 1e-06
+  },
+  "l4_allocation": "ServiceUnavailable;no test runtime assigned",
+  "source_matches_repo_preflight": true
+}
