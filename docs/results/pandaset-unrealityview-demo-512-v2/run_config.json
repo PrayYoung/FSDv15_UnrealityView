@@ -1,0 +1,296 @@
+{
+  "experiment": "pandaset-unrealityview-demo-512-v2",
+  "validation_scenes": [
+    "047",
+    "074"
+  ],
+  "frames": [
+    12,
+    79
+  ],
+  "resolution": [
+    512,
+    320
+  ],
+  "active_rows": [
+    6,
+    313
+  ],
+  "checkpoint_selection": "Explicit user visual override: sharp experiment result77b3a6a, best EMA step700; numerical fallback superseded by user review",
+  "styles": {
+    "reality": "remove degradation",
+    "comic": "graphic novel comic book illustration of cars driving on a San Francisco city street, bold black ink outlines, cel shaded, vibrant colors, crisp lines",
+    "cyberpunk": "cyberpunk futuristic neon city street with cars driving in traffic, glowing cyan and magenta neon signs, wet reflective asphalt, blade runner aesthetic, sharp detail",
+    "alien": "futuristic sci-fi alien planet metropolis street with futuristic vehicles driving in traffic, glowing bioluminescent alien trees, turquoise sky, retro-futuristic architecture, crisp detail"
+  },
+  "style_calibration_timesteps": [
+    180,
+    240,
+    300
+  ],
+  "style_calibration_rule": "Choose single global t minimizing mean(abs(RGB_L1_vs_reality-0.10)+0.5*SobelL1_vs_reality) on frame55 of both validation scenes across3styles; finite outputs required; geometry preservation remains to be evaluated",
+  "style_guidance_scale": 0.0,
+  "fixed_noise_seed_per_scene": [
+    917,
+    918
+  ],
+  "orbit_yaw_knots": [
+    0,
+    -25,
+    25,
+    0
+  ],
+  "orbit_indices": [
+    0,
+    17,
+    50,
+    67
+  ],
+  "pose_b_back_m": 5.5,
+  "pose_b_height_m": 3.0,
+  "pose_b_pitch_deg": 17,
+  "orbit_source": "TAESDdecoded256x160six-camera latent proxy;native archives forbidden",
+  "ego_reference": "front-camera-centerFLU proxy,notmeasuredvehicle/IMUcenter",
+  "causal_history": 9,
+  "initial_history_policy": "Use available past compact frames;first8frameshavefewerthan9timestamps",
+  "compile_mode": "reduce-overhead",
+  "compile_latent_max_abs_tolerance": 0.01,
+  "maximum_paid_attempts": 1,
+  "max_cost_usd": 1.0,
+  "hourly_ceiling_usd": 0.3,
+  "training_updates": 0,
+  "reserved_test_access": false,
+  "native_archive_download": false,
+  "temporal_claim": "Fixed noise makes inference deterministic;zero flicker is not guaranteed",
+  "style_calibration_rgb_l1_target": 0.1,
+  "ego_ground_z_m": -1.6,
+  "ego_x_offset_m": 1.0,
+  "ego_supersampling": 2,
+  "ego_placement_note": "Assumed roadplane1.60mbelowfrontcamera;notmeasuredvehicle/IMU calibration",
+  "difix": {
+    "model_repo": "nvidia/difix_ref",
+    "model_revision": "d4830559772a5795c9d136302c5b197d6418d3fb",
+    "pipeline_revision": "c76edc595586e16732c91ddee82f3a6d83a8a9cc",
+    "files": {
+      "unet/config.json": {
+        "sha256": "7d12877cd698d80a4f028c75f5b6e81dd73c984054610a4e5e501ffaecfe1fe9",
+        "bytes": 1856
+      },
+      "unet/unet_2d_condition.py": {
+        "sha256": "d2acb23ac4d0bd164311b6622006c7184cf5e3469086cb255cfa8b32e6a184b5",
+        "bytes": 69247
+      },
+      "vae/config.json": {
+        "sha256": "a4c243c684069c913f79da23d23c9cd8ac98f4cb957b899b2603e2adbfbebc19",
+        "bytes": 702
+      },
+      "vae/autoencoder_kl.py": {
+        "sha256": "a0c16e2fe489d0386b04274b25e6cec212f37264283f8ce1c042270d27250edf",
+        "bytes": 24456
+      },
+      "scheduler/scheduler_config.json": {
+        "sha256": "78e1c4d74df2c94c7d886f0d3f9ccff9c88851dda9c6ae4ccab3356a18efa855",
+        "bytes": 700
+      }
+    },
+    "vae_config": {
+      "_class_name": "AutoencoderKL",
+      "_diffusers_version": "0.25.1",
+      "_name_or_path": "nvidia/difix_ref/vae",
+      "act_fn": "silu",
+      "block_out_channels": [
+        128,
+        256,
+        512,
+        512
+      ],
+      "down_block_types": [
+        "DownEncoderBlock2D",
+        "DownEncoderBlock2D",
+        "DownEncoderBlock2D",
+        "DownEncoderBlock2D"
+      ],
+      "force_upcast": true,
+      "gamma": 1.0,
+      "ignore_skip": false,
+      "in_channels": 3,
+      "latent_channels": 4,
+      "layers_per_block": 2,
+      "lora_rank": 4,
+      "norm_num_groups": 32,
+      "out_channels": 3,
+      "sample_size": 768,
+      "scaling_factor": 0.18215,
+      "up_block_types": [
+        "UpDecoderBlock2D",
+        "UpDecoderBlock2D",
+        "UpDecoderBlock2D",
+        "UpDecoderBlock2D"
+      ]
+    },
+    "unet_config": {
+      "_class_name": "UNet2DConditionModel",
+      "_diffusers_version": "0.25.1",
+      "_name_or_path": "nvidia/difix_ref/unet",
+      "act_fn": "silu",
+      "addition_embed_type": null,
+      "addition_embed_type_num_heads": 64,
+      "addition_time_embed_dim": null,
+      "attention_head_dim": [
+        5,
+        10,
+        20,
+        20
+      ],
+      "attention_type": "default",
+      "block_out_channels": [
+        320,
+        640,
+        1280,
+        1280
+      ],
+      "center_input_sample": false,
+      "class_embed_type": null,
+      "class_embeddings_concat": false,
+      "conv_in_kernel": 3,
+      "conv_out_kernel": 3,
+      "cross_attention_dim": 1024,
+      "cross_attention_norm": null,
+      "down_block_types": [
+        "CrossAttnDownBlock2D",
+        "CrossAttnDownBlock2D",
+        "CrossAttnDownBlock2D",
+        "DownBlock2D"
+      ],
+      "downsample_padding": 1,
+      "dropout": 0.0,
+      "dual_cross_attention": false,
+      "encoder_hid_dim": null,
+      "encoder_hid_dim_type": null,
+      "flip_sin_to_cos": true,
+      "freq_shift": 0,
+      "in_channels": 4,
+      "layers_per_block": 2,
+      "mid_block_only_cross_attention": null,
+      "mid_block_scale_factor": 1,
+      "mid_block_type": "UNetMidBlock2DCrossAttn",
+      "norm_eps": 1e-05,
+      "norm_num_groups": 32,
+      "num_attention_heads": null,
+      "num_class_embeds": null,
+      "only_cross_attention": false,
+      "out_channels": 4,
+      "projection_class_embeddings_input_dim": null,
+      "resnet_out_scale_factor": 1.0,
+      "resnet_skip_time_act": false,
+      "resnet_time_scale_shift": "default",
+      "reverse_transformer_layers_per_block": null,
+      "sample_size": 64,
+      "time_cond_proj_dim": null,
+      "time_embedding_act_fn": null,
+      "time_embedding_dim": null,
+      "time_embedding_type": "positional",
+      "timestep_post_act": null,
+      "transformer_layers_per_block": 1,
+      "up_block_types": [
+        "UpBlock2D",
+        "CrossAttnUpBlock2D",
+        "CrossAttnUpBlock2D",
+        "CrossAttnUpBlock2D"
+      ],
+      "upcast_attention": null,
+      "use_linear_projection": true
+    },
+    "scheduler_config": {
+      "_class_name": "DDPMScheduler",
+      "_diffusers_version": "0.25.1",
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "beta_start": 0.00085,
+      "clip_sample": false,
+      "clip_sample_range": 1.0,
+      "dynamic_thresholding_ratio": 0.995,
+      "interpolation_type": "linear",
+      "num_train_timesteps": 1000,
+      "prediction_type": "epsilon",
+      "rescale_betas_zero_snr": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "sigma_max": null,
+      "sigma_min": null,
+      "skip_prk_steps": true,
+      "steps_offset": 1,
+      "thresholding": false,
+      "timestep_spacing": "trailing",
+      "timestep_type": "discrete",
+      "trained_betas": null,
+      "use_karras_sigmas": false,
+      "variance_type": "fixed_small"
+    },
+    "view_order": "interleavedtarget,reference;customBasicTransformerBlockgroupsadjacent2views",
+    "native_vae_has_trained_skip_convs": true,
+    "native_skip_count": 4,
+    "native_scaling_factor": 0.18215,
+    "pipeline_vae_posterior": "sample",
+    "deployment_posterior": "mode;deterministic reference latents cached once",
+    "parity_gate": "Native sampled latents with identical generator vsDifixPipeline output_type=latent;maxabs<1e-3"
+  },
+  "sd_turbo": {
+    "repo": "stabilityai/sd-turbo",
+    "revision": "b261bac6fd2cf515557d5d0707481eafa0485ec2",
+    "files": {
+      "model_index.json": {
+        "sha256": "679fe7c2a03a419a046f4330bb2e32570d96e7a6da51b7df147d4a87bc7f775c",
+        "bytes": 616
+      },
+      "scheduler/scheduler_config.json": {
+        "sha256": "5599066c725fc2747a201fa3165ad7c8c3de3be629ce325451752e8f94c0d1ae",
+        "bytes": 553
+      },
+      "unet/config.json": {
+        "sha256": "ca09d494527ebe13343006e22b4468d45bf12aa34e76cf03639b6dbba1fb5c6d",
+        "bytes": 1867
+      },
+      "vae/config.json": {
+        "sha256": "699a58ef7ecf3bffa201a507a3eaa3eed7efabab457ac547bf82df798b52a9be",
+        "bytes": 655
+      },
+      "README.md": {
+        "sha256": "2482ac53e71baf0624ede7aca74122ef60e442360535105cd57bcc9d7138c22e",
+        "bytes": 5900
+      },
+      "LICENSE.md": {
+        "sha256": "d6f6b1a4dce5c852bd6d7d9482d002baf0ccdb71e662250b73be9eec8764ee8d",
+        "bytes": 11852
+      }
+    },
+    "mode": "frozenone-stepEuler-equivalentcleanestimate",
+    "prediction_type": "epsilon",
+    "timesteps_to_calibrate": [
+      350,
+      400,
+      450
+    ],
+    "guidance_scale": 0.0,
+    "reference": "https://huggingface.co/stabilityai/sd-turbo",
+    "latent_compatibility": "sameSD2.1family;TAESDisapproximatecodec,notbitexactnativeVAE",
+    "license_files": [
+      "LICENSE.md"
+    ]
+  },
+  "checkpoint": {
+    "source_experiment": "pandaset-difix-taesd-sharp-512",
+    "source_result_commit": "77b3a6a",
+    "source_run_id": "vast-20261202T071954Z-90602-23d992",
+    "best_step": 700,
+    "explicit_user_visual_override": true,
+    "prompt_a_fallback": false,
+    "visual_review_basis": "User IMG_0347 explicitly selects sharp step700 after their visual review of day/night comparisons and progression strips. This overrides the prior numerical fallback decision; the reported PSNR/VGG regression remains documented.",
+    "authorization_sources": [
+      "IMG_0347.HEIC",
+      "IMG_0348.HEIC"
+    ],
+    "adapter_sha256": "8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8",
+    "adapter_bytes": 24530672
+  }
+}
