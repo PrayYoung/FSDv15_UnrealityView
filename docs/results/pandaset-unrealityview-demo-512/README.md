@@ -2,6 +2,8 @@
 
 Execution: **WORKLOAD_FAILED**. Complete media verification: **False**. Model training updates: **0**.
 
+**Partial result:** both four-theme videos completed. Orbit renders and latency/compile measurements did not run because of a missing native-teacher import dependency. [Results, limitations and local fix](ANALYSIS.md). Rental destruction was verified; reported cost was $0.0724.
+
 Reality, Comic, Cyberpunk and Rocket-Alien share the calibrated flying-view background and an explicitly rendered3D ego vehicle. The fantasy modes add a frozen one-step SD-Turbo latent pass; these are generated visualizations, not physical observations. The same per-scene noise is reused, which makes sampling deterministic but does not guarantee zero flicker.
 
 ![047 day: Reality | Comic | Cyberpunk | Rocket-Alien](hero_047_day_4styles.png)

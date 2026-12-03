@@ -4,8 +4,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from unrealityview.data.cache import atomic_json
-from tools.chase_3dgs.diagnostic_common import FRAMES,SAMPLES,SIZE,chase_pose,seal_views
-from tools.chase_3dgs.native_scene import NativeScene
 
 
 def timed_cuda(action):
@@ -28,6 +26,8 @@ def load_depth():
 
 
 def run(native,work,output):
+    from tools.chase_3dgs.diagnostic_common import FRAMES,SAMPLES,SIZE,chase_pose,seal_views
+    from tools.chase_3dgs.native_scene import NativeScene
     import torch
     import torch.nn.functional as F
     from unrealityview.explicit3d.project import project,rasterize,lidar_anchor,align_camera_scales
