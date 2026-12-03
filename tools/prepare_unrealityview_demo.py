@@ -6,7 +6,8 @@ from tools.colab_difix_pilot import prepare,sha
 from unrealityview.data.cache import atomic_json
 
 
-def stage(repo,adapter,selection,state_path):
+def stage(repo,adapter,selection,state_path,result_relative_path="docs/results/pandaset-unrealityview-demo-512-v2"):
+    if result_relative_path!="docs/results/pandaset-unrealityview-demo-512-v2":raise ValueError("This revision publishes only to the new v2 result directory")
     repo=Path(repo).resolve();adapter=Path(adapter).resolve();state_path=Path(state_path).resolve()
     if state_path.exists():raise ValueError('Existing demo state must not be replaced')
     if not adapter.is_file():raise ValueError('Missing selected adapter')
@@ -22,8 +23,8 @@ def stage(repo,adapter,selection,state_path):
     for name in ('inputs/model_adapter.safetensors','inputs/checkpoint_selection.json'):
         p=root/name;manifest['files'][name]=dict(bytes=p.stat().st_size,sha256=sha(p))
     atomic_json(root/'SOURCE_MANIFEST.json',manifest)
-    protected={str(p.relative_to(repo)):sha(p) for directory in ('pandaset-hybrid-p25-flying-512','pandaset-hybrid-p25-flying-512-v2','pandaset-difix-taesd-flying-512','pandaset-difix-taesd-sharp-512') for p in (repo/'docs/results'/directory).rglob('*') if p.is_file()};protected[str(adapter)]=sha(adapter)
-    state=dict(repo_root=str(repo),staging_root=str(root),source_commit=package['source_commit'],state='ready',backend='vast',created_at=datetime.now(timezone.utc).isoformat(),max_cost_usd=1.,hourly_ceiling_usd=.30,maximum_paid_attempts=1,cache_upload_bytes=package['cache_upload_bytes'],adapter_upload_bytes=adapter.stat().st_size,checkpoint_selection=selection,baseline_files=protected)
+    protected={str(p.relative_to(repo)):sha(p) for directory in ('pandaset-hybrid-p25-flying-512','pandaset-hybrid-p25-flying-512-v2','pandaset-difix-taesd-flying-512','pandaset-difix-taesd-sharp-512','pandaset-unrealityview-demo-512') for p in (repo/'docs/results'/directory).rglob('*') if p.is_file()};protected[str(adapter)]=sha(adapter)
+    state=dict(result_relative_path=result_relative_path,repo_root=str(repo),staging_root=str(root),source_commit=package['source_commit'],state='ready',backend='vast',created_at=datetime.now(timezone.utc).isoformat(),max_cost_usd=1.,hourly_ceiling_usd=.30,maximum_paid_attempts=1,cache_upload_bytes=package['cache_upload_bytes'],adapter_upload_bytes=adapter.stat().st_size,checkpoint_selection=selection,baseline_files=protected)
     atomic_json(state_path,state);return state
 
 
