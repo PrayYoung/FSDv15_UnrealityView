@@ -1,4 +1,4 @@
-# Difix refiner with a TAESD compatibility gate
+# Prompt A: Difix sharpness experiment
 
 Execution: **SUCCESS**. Full training completed: **True**. Prior PixArt result folders remain unchanged. Weights and prompt embeddings stay private.
 
@@ -19,7 +19,7 @@ Selected codec: `taesd`. Pipeline parity gate passed: **True**.
 | 074 | pixart_v2 | 24.287 | 1.13009 | 0.03045760467648506 |
 | 074 | difix_taesd_lora | 24.132 | 1.09395 | 0.028296533972024918 |
 
-Best selected variant: `difix_taesd_sharp`. The step0 baseline was eligible to win checkpoint selection. Temporal and region metrics, BF16 fusion differences and component timings are in evaluation.json.
+Within this new run, the selected variant is `difix_taesd_sharp`; it did not outperform the previous trained Difix baseline. [Outcome and checkpoint decision](ANALYSIS.md). The step0 baseline was eligible to win checkpoint selection. Temporal and region metrics, BF16 fusion differences and component timings are in evaluation.json.
 
 ![val_047_comparison.png](val_047_comparison.png)
 
@@ -35,4 +35,4 @@ Best selected variant: `difix_taesd_sharp`. The step0 baseline was eligible to w
 
 All scores compare against generated dynamic3DGS+Difix teachers, not real novel-view ground truth. These validation scenes also select checkpoints; no independent-test claim. M1 includes pinhole-filled pixels. Reference/prompt encoding and the explicit reconstruction front end are excluded from measured refiner latency. No reserved scenes, native archives, style training or orbit training.
 
-[Frozen protocol](https://github.com/PrayYoung/FSDv15_UnrealityView/blob/main/docs/DIFIX_TAESD_TRAINING.md)
+[Frozen protocol](https://github.com/PrayYoung/FSDv15_UnrealityView/blob/main/docs/DIFIX_SHARP_PROTOCOL.md)
