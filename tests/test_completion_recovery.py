@@ -18,8 +18,8 @@ def test_only_existing_terminal_receipt_is_accepted():
         with pytest.raises(RuntimeError):recorded_exit(text)
 
 
-def test_installer_is_idempotent_and_never_submits_a_job():
-    source=(Path.home()/'vast-run/vast_run.py').read_text();after=patch(source)
+def test_installer_is_idempotent_and_never_submits_a_job(installed_vast_runner_source):
+    source=installed_vast_runner_source;after=patch(source)
     assert patch(after)==after and 'from vast_completion_recovery import recover' in after
     import inspect
     from tools.remote_runner.completion_recovery import recover

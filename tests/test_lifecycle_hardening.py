@@ -19,8 +19,8 @@ def test_deadline_rechecks_wall_time_after_suspend():
     assert sleeps==[5.]
 
 
-def test_installer_matches_current_owner_and_is_idempotent():
-    source=(Path.home()/'vast-run/vast_run.py').read_text();after=patch(source)
+def test_installer_matches_current_owner_and_is_idempotent(installed_vast_runner_source):
+    source=installed_vast_runner_source;after=patch(source)
     assert patch(after)==after
     assert 'transfer_timeout_seconds=120' in after and 'cleanup_verified_absent=true' in after
     assert ('wait_wall_deadline(deadline)' in after or 'wait_for_completion(deadline' in after) and 'shell_command = f"sleep' not in after
@@ -37,7 +37,7 @@ def test_hook_import_survives_upstream_tools_package(tmp_path):
     assert '"completed_updates": 10' in (tmp_path/'progress.json').read_text()
 
 
-def test_progress_snapshot_is_bounded_read_only(monkeypatch):
+def test_progress_snapshot_is_bounded_read_only(installed_vast_runner_source, monkeypatch):
     from types import SimpleNamespace
     from tools.remote_runner import lifecycle_runtime
     from tools.remote_runner.lifecycle_install import patch_snapshot
@@ -48,4 +48,4 @@ def test_progress_snapshot_is_bounded_read_only(monkeypatch):
     assert lifecycle_runtime.compact_progress({'remote_workdir':'/owned/job'},None,['ssh','host'])=='build completed'
     assert calls[0][1]['timeout']==20 and 'tail -c 3000' in calls[0][1]['input']
     assert 'nohup' not in calls[0][1]['input'] and 'rm ' not in calls[0][1]['input']
-    source=(Path.home()/'vast-run/vast_run.py').read_text();assert patch_snapshot(source)==source
+    source=installed_vast_runner_source;assert patch_snapshot(source)==source

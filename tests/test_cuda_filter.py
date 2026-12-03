@@ -2,8 +2,8 @@ from pathlib import Path
 from tools.remote_runner.cuda_install import patch
 
 
-def test_host_cuda_filter_precedes_rental_and_excludes_incompatible_offers():
-    source=patch((Path.home()/'vast-run/vast_run.py').read_text())
+def test_host_cuda_filter_precedes_rental_and_excludes_incompatible_offers(installed_vast_runner_source):
+    source=patch(installed_vast_runner_source)
     assert patch(source)==source
     start=source.index('def search_offers(');end=source.index('\ndef choose_offer(',start)
     queries=[]
