@@ -35,3 +35,19 @@ The NumPy/Pillow car now uses a compact tapered fastback shell with shared verte
 A local sanity sheet uses the scene-047 sharp frame and actual cached intrinsics at -25/0/+25 degrees. Its background is fixed for car-placement inspection, so it is not an orbit reconstruction output.
 
 One fresh paid attempt is authorized for V2, cap $1.00 and hourly ceiling $0.30, canonical runner with verified artifact return and destruction. Publish exclusively to `docs/results/pandaset-unrealityview-demo-512-v2/`. Preserve all files in the previous partial showcase and all prior training result folders. No training, reserved-scene access or native archive downloads. Stop after this attempt; no automatic paid retries.
+
+## V3 revision authorized by the user (IMG_0349 / IMG_0350)
+
+Use the same sharp step-700 adapter and only validation caches047/074. No training, native archive downloads or reserved scenes. Publish only to `docs/results/pandaset-unrealityview-demo-512-v3/`; protect both prior showcase directories with hashes.
+
+For past timestamps only, unproject depth into world coordinates and transform to the current front-camera-center FLU proxy. Keep points only when ego z<-1.15m OR horizontal range>18m. Current-timestamp projection remains unchanged and retains compositing priority. This is the requested spatial heuristic, not moving-object segmentation: nearby low surfaces, distant moving objects, wrong depth and single-timestamp distortions can survive. Inspect the adjacent silver car against v2 rather than declaring ghosting eliminated from the unit test alone.
+
+Replace Python per-pixel triangle grids with OpenCV convex-face painter sorting, at2x supersampling followed by INTER_AREA. Shade the compact fastback using per-face averages of smooth mesh normals; use projected filled ground ellipses and final-resolution Gaussian shadow/glow. This approximation is not a per-pixel zbuffer and does not establish physical scene occlusion. The assumed ground/center and lower viewport are unchanged. Cache premultiplied RGBA regions in a bounded128-entry LRU keyed by skin, pose rounded to4decimals, exact intrinsics and output dimensions. Only the final alpha blend is cached; the dynamic benchmark explicitly bypasses rendered-sprite caching and freshly projects, sorts and rasterizes every sample. Static object mesh arrays may be reused in both modes.
+
+Measure warmed dynamic and cached CPU median/p95 independently, with one OpenCV thread. The local unit test asserts uncached median<25ms. Execute the host<5ms assertion as a reported scientific performance gate: a miss is retained as a target failure without discarding media or triggering another paid attempt. Cached<0.5ms and dynamic<2ms are desired goals, not assumed results. Record actual host hardware-dependent timings and startup exclusions.
+
+Style candidates are200/240 with the unchanged RGB-distance0.10 plus0.5Sobel selection rule and traffic-preserving prompts. Lower noise does not guarantee zero hallucinated cars; inspect nighttime lanes in particular.
+
+Pin Triton3.1.0 alongside Torch2.5.1, check the imported versions, and execute a tiny compiled CUDA kernel during setup. For the full model benchmark, keep the strict max-abs latent difference<0.01 for both the Difix path (including compiled TAESD input encoding) and the style pass. Approve compiled timings only if both pass. Persist eager/overlay benchmark receipts before attempting the full compile. Never loosen parity, silently suppress compiler errors or call component FPS end-to-end throughput.
+
+One fresh canonical Vast attempt, max$1.00 and hourly<=0.30, with verified artifact return and destruction. Preserve all previous results and checkpoint weights. Stop after this attempt; no automatic paid retries.

@@ -1,5 +1,5 @@
 {
-  "experiment": "pandaset-unrealityview-demo-512-v2",
+  "experiment": "pandaset-unrealityview-demo-512-v3",
   "validation_scenes": [
     "047",
     "074"
@@ -24,9 +24,8 @@
     "alien": "futuristic sci-fi alien planet metropolis street with futuristic vehicles driving in traffic, glowing bioluminescent alien trees, turquoise sky, retro-futuristic architecture, crisp detail"
   },
   "style_calibration_timesteps": [
-    180,
-    240,
-    300
+    200,
+    240
   ],
   "style_calibration_rule": "Choose single global t minimizing mean(abs(RGB_L1_vs_reality-0.10)+0.5*SobelL1_vs_reality) on frame55 of both validation scenes across3styles; finite outputs required; geometry preservation remains to be evaluated",
   "style_guidance_scale": 0.0,
@@ -66,5 +65,13 @@
   "ego_ground_z_m": -1.6,
   "ego_x_offset_m": 1.0,
   "ego_supersampling": 2,
-  "ego_placement_note": "Assumed roadplane1.60mbelowfrontcamera;notmeasuredvehicle/IMU calibration"
+  "ego_placement_note": "Assumed roadplane1.60mbelowfrontcamera;notmeasuredvehicle/IMU calibration",
+  "history_filter": {
+    "applies_to": "past timestamps only; live unchanged",
+    "keep_if_ego_z_below_m": -1.15,
+    "or_horizontal_distance_above_m": 18.0,
+    "limitations": "Spatial heuristic;notmotionsegmentation;distantmovingobjectsanddeptherrorsmaypersist"
+  },
+  "ego_renderer": "OpenCV painter-sorted convex faces;2x SSAA;bounded premultiplied RGBA sprite cache",
+  "triton_version": "3.1.0"
 }

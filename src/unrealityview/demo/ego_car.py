@@ -1,4 +1,4 @@
-"""Deterministic supersampled triangle car in the front-camera-center FLU proxy.
+"""Deterministic supersampled painter-sorted car in the front-camera-center FLU proxy.
 
 Ground -1.60 m and center x +1.0 m are presentation assumptions, not measured
 PandaSet vehicle extrinsics. All parts and the contact shadow share this frame.
@@ -6,7 +6,7 @@ PandaSet vehicle extrinsics. All parts and the contact shadow share this frame.
 import math,time
 from functools import lru_cache
 import numpy as np
-from PIL import Image,ImageFilter
+from PIL import Image
 
 GROUND_Z=-1.60
 X_OFFSET=1.0
@@ -46,7 +46,7 @@ def vehicle_mesh(skin):
             ids=list(ids);triangles.append((vertices[ids]*MESH_SCALE+shift,(normals[ids]/MESH_SCALE),np.asarray(color),material))
     # A continuous tapered fastback shell; longitudinal and cross-section normals
     # are shared before rasterization, so highlights do not break at triangle edges.
-    xs=np.linspace(-2.22,2.22,41);knots=[-2.22,-1.8,-1.25,-.65,.35,1.05,1.65,2.22]
+    xs=np.linspace(-2.22,2.22,25);knots=[-2.22,-1.8,-1.25,-.65,.35,1.05,1.65,2.22]
     widths=np.interp(xs,knots,[.72,.93,.99,1.,.99,.94,.86,.65]);roofs=np.interp(xs,knots,[.66,.82,1.08,1.30,1.30,1.02,.75,.60])
     vertices=[];rings=14
     for x,w,roof in zip(xs,widths,roofs):
@@ -78,7 +78,7 @@ def vehicle_mesh(skin):
     # Recessed arch liners, fine tire tread rings and a metallic radial alloy rim.
     for x in (-1.15,1.38):
         for side in (-1,1):
-            y=side*.965;count=40
+            y=side*.965;count=24
             for kind,radius,width,color in (('trim',.374,.17,(.025,.027,.032)),('rubber',.345,.19,(.025,.027,.029)),('metal',.245,.195,(.42,.46,.49))):
                 verts=[]
                 for yy in (y-width/2,y+width/2):
@@ -125,42 +125,111 @@ def _shade(normals,positions,color,material,cam_from_ego,skin):
     return np.clip(color*amount+spec*(.32 if material in ('body','metal') else .05)+fresnel*.055,0,1)
 
 
-def render_ego_car(background,k,cam_from_ego,skin='reality',scene_depth=None):
-    start=time.perf_counter();original=np.asarray(background.convert('RGB') if isinstance(background,Image.Image) else background)
-    if original.dtype!=np.uint8:original=np.uint8(np.clip(original,0,1)*255)
-    h,w=original.shape[:2];scale=2;hh,ww=h*scale,w*scale;k=np.asarray(k,dtype=float).copy();k[:2]*=scale
-    source=np.asarray(Image.fromarray(original).resize((ww,hh),Image.Resampling.BICUBIC),dtype=np.float32)/255
-    zbuf=np.full((hh,ww),np.inf) if scene_depth is None else np.asarray(Image.fromarray(np.asarray(scene_depth,dtype=np.float32)).resize((ww,hh),Image.Resampling.NEAREST),dtype=np.float64)
-    mask=np.zeros((hh,ww),bool);emission=np.zeros_like(source)
-    # Inverse-project screen rays onto the assumed road plane: a smooth, filled
-    # AO ellipse under the body plus four compact tire-contact darkenings.
-    ys,xs=np.mgrid[:hh,:ww];rays=np.stack((xs+.5,ys+.5,np.ones_like(xs)),axis=-1)@np.linalg.inv(k).T;rotation=np.asarray(cam_from_ego)[:3,:3];translation=np.asarray(cam_from_ego)[:3,3];origin=-rotation.T@translation;directions=rays@rotation
-    denominator=directions[...,2];distance=np.divide(GROUND_Z-origin[2],denominator,out=np.zeros_like(denominator),where=abs(denominator)>1e-9);plane=origin+distance[...,None]*directions
-    px=(plane[...,0]-X_OFFSET)/MESH_SCALE[0];py=plane[...,1]/MESH_SCALE[1];shadow=.19*np.exp(-((px/2.0)**4+(py/.90)**4))
-    for axle in (-1.15,1.38):
-        for side in (-.965,.965):shadow+=.21*np.exp(-((px-axle)/.42)**2-((py-side)/.22)**2)
-    shadow*=((distance>0)&(distance<zbuf));shadow=np.asarray(Image.fromarray(np.uint8(np.clip(shadow,0,.55)*255)).filter(ImageFilter.GaussianBlur(1.5*scale)),dtype=np.float32)/255
-    source*=1-shadow[...,None]
-    for vertices,normals,color,material in vehicle_mesh(skin):
-        uv,z=project_vertices(vertices,k,cam_from_ego)
-        if min(z)<=.05 or not np.isfinite(uv).all():continue
-        lo=np.maximum(np.floor(uv.min(0)).astype(int),0);hi=np.minimum(np.ceil(uv.max(0)).astype(int),[ww-1,hh-1])
-        if (hi<lo).any():continue
-        a,b,c=uv;den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
-        if abs(den)<1e-9:continue
-        yy,xx=np.mgrid[lo[1]:hi[1]+1,lo[0]:hi[0]+1];x=xx+.5;y=yy+.5
-        u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den;v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den;t=1-u-v
-        weights=np.stack((u,v,t),axis=-1)/z;inverse=weights.sum(-1);depth=np.divide(1.,inverse,out=np.full_like(inverse,np.inf),where=abs(inverse)>1e-12);current=zbuf[lo[1]:hi[1]+1,lo[0]:hi[0]+1];visible=(u>=0)&(v>=0)&(t>=0)&(depth>0)&(depth<current)
-        if not visible.any():continue
-        perspective=weights[visible]*depth[visible,None];n=perspective@normals;position=perspective@vertices;rgb=_shade(n,position,color,material,cam_from_ego,skin)
-        current[visible]=depth[visible];source[yy[visible],xx[visible]]=rgb;mask[yy[visible],xx[visible]]=True
-        emission[yy[visible],xx[visible]]=color if material=='emissive' else 0
+@lru_cache(maxsize=4)
+def _painter_mesh(skin):
+    triangles=vehicle_mesh(skin);polygons=[];normals=[];colors=[];materials=[];i=0
+    while i<len(triangles):
+        v,n,c,m=triangles[i];vertices=np.vstack((v,v[-1]));normal=n.mean(0)
+        if i+1<len(triangles):
+            vv,nn,cc,mm=triangles[i+1]
+            if mm==m and np.array_equal(c,cc) and np.array_equal(v[0],vv[0]) and np.array_equal(v[2],vv[1]):
+                vertices=np.vstack((v,vv[2]));normal=(n.sum(0)+nn[2])/4;i+=1
+        polygons.append(vertices);normals.append(normal);colors.append(c);materials.append(m);i+=1
+    return np.asarray(polygons),np.asarray(normals),np.asarray(colors),np.asarray(materials)
+
+
+
+def _sprite_key(skin,k,cam,width,height):
+    # Sub-millimetre/milliradian pose precision and exact intrinsics/image size.
+    return (skin,tuple(np.round(np.asarray(cam).reshape(-1),4)),tuple(np.asarray(k).reshape(-1)),width,height)
+
+
+def _raster_sprite(skin,k,cam,width,height):
+    import cv2
+    scale=2;hh,ww=height*scale,width*scale;k=np.asarray(k,dtype=float);cam=np.asarray(cam,dtype=float)
+    polygons,normals,colors,materials=_painter_mesh(skin);vertices=polygons.reshape(-1,3)
+    projected,z=project_vertices(vertices,k,cam);projected=projected.reshape(-1,4,2)*scale;depth=z.reshape(-1,4)
+    valid=(depth.min(1)>.05)&np.isfinite(projected).all((1,2))
+    valid&=(projected[:,:,0].max(1)>=0)&(projected[:,:,0].min(1)<ww)&(projected[:,:,1].max(1)>=210*scale)&(projected[:,:,1].min(1)<min(313,height)*scale)
+    ids=np.flatnonzero(valid);order=ids[np.argsort(-depth[ids].mean(1),kind='stable')]
+    # Uniform materials are shaded together; only scan conversion is per polygon,
+    # and cv2 fills each complete convex face in C++ (no Python pixel grids).
+    shaded=np.zeros_like(colors);centers=polygons.mean(1)
+    for material in np.unique(materials):
+        take=materials==material;shaded[take]=_shade(normals[take],centers[take],colors[take],str(material),cam,skin)
+    if not len(order):return (0,0,np.zeros((0,0,4),np.uint8)),dict(vehicle_pixels=0,vehicle_bounds_xyxy=None,cropped_vehicle_fraction=0.)
+    visible_projection=projected[order]
+    ox=max(0,int(np.floor(visible_projection[:,:,0].min()/2))*2-24);oy=max(0,int(np.floor(visible_projection[:,:,1].min()/2))*2-16)
+    ex=min(ww,int(np.ceil(visible_projection[:,:,0].max()/2))*2+24);ey=min(hh,int(np.ceil(visible_projection[:,:,1].max()/2))*2+16)
+    rw=ex-ox;rh=ey-oy
+    rgba=np.zeros((rh,rw,4),np.uint8)
+    projected=projected-np.array([ox,oy])
+    points=np.rint(np.clip(projected,-32700,32700)).astype(np.int32);rgb=np.uint8(np.clip(shaded,0,1)*255)
+    face_colors=[(*color,255 if material=='emissive' else 254) for color,material in zip(rgb.tolist(),materials)]
+    for index in order:cv2.fillConvexPoly(rgba,points[index],face_colors[index],lineType=cv2.LINE_8)
+    emission=np.where((rgba[:,:,3]==255)[:,:,None],rgba[:,:,:3],0)
+    rgba[:,:,3]=np.where(rgba[:,:,3]>0,255,0);car_mask=rgba[:,:,3].copy()
     if skin=='comic':
-        outer=np.asarray(Image.fromarray(mask.astype('uint8')*255).filter(ImageFilter.MaxFilter(3)))>0;source[outer&~mask]=.02
-    glow=np.asarray(Image.fromarray(np.uint8(np.clip(emission,0,1)*255)).filter(ImageFilter.GaussianBlur(2.2*scale)),np.float32)/255
-    result=Image.fromarray(np.uint8(np.clip(source+.22*glow,0,1)*255)).resize((w,h),Image.Resampling.LANCZOS)
-    # The presentation viewport keeps the illustrative ego overlay below traffic.
-    projected_pixels=int(mask.sum());mask[:210*scale]=False;mask[313*scale:]=False
-    result_array=np.array(result);result_array[:210]=original[:210];result_array[313:]=original[313:];result=Image.fromarray(result_array)
-    rows,cols=np.where(mask);bounds=[int(cols.min()/scale),int(rows.min()/scale),int(cols.max()/scale),int(rows.max()/scale)] if len(rows) else None
-    return result,dict(cpu_wall_ms=(time.perf_counter()-start)*1000,vehicle_pixels=int(mask.sum()/scale**2),vehicle_bounds_xyxy=bounds,skin=skin,supersampling=scale,overlay_rows=[210,313],cropped_vehicle_fraction=1-float(mask.sum())/max(projected_pixels,1),ground_z_m=GROUND_Z,x_offset_m=X_OFFSET,reference='front-camera-centerFLUproxy;groundheightandvehiclepositionassumed')
+        outline=cv2.dilate(car_mask,np.ones((3,3),np.uint8));take=(outline>0)&(car_mask==0);rgba[take]=(5,5,5,255)
+    # Project filled concentric ground ellipses; no per-pixel inverse rays/powers.
+    top=max(0,210*scale-oy);bottom=min(rh,313*scale-oy)
+    shadow=np.zeros((rh,rw),np.uint8);angles=np.linspace(0,2*np.pi,48,endpoint=False)
+    def ellipse(x,y,rx,ry,alpha):
+        world=np.column_stack(((x+rx*np.cos(angles))*MESH_SCALE[0]+X_OFFSET,(y+ry*np.sin(angles))*MESH_SCALE[1],np.full(len(angles),GROUND_Z)))
+        uv,zz=project_vertices(world,k,cam)
+        if (zz>.05).all():cv2.fillConvexPoly(shadow,np.rint(uv*scale-[ox,oy]).astype(np.int32),alpha)
+    for radius,alpha in ((1.13,15),(1.,28),(.83,43),(.65,49)):ellipse(0,0,2.*radius,.90*radius,alpha)
+    for axle in (-1.15,1.38):
+        for side in (-.965,.965):ellipse(axle,side,.37,.18,77)
+    # Downsample coverage/color first; blur only the final-resolution ROI.
+    full_car_coverage=float(car_mask.sum());rgba[:top]=0;rgba[bottom:]=0;car_mask[:top]=0;car_mask[bottom:]=0
+    cropped_fraction=max(0.,1-float(car_mask.sum())/max(full_car_coverage,1))
+    target_size=(rw//2,rh//2);rgba=cv2.resize(rgba,target_size,interpolation=cv2.INTER_AREA);mask=cv2.resize(car_mask,target_size,interpolation=cv2.INTER_AREA)
+    shadow=cv2.GaussianBlur(cv2.resize(shadow,target_size,interpolation=cv2.INTER_AREA),(0,0),1.5).astype(np.float32)/255
+    alpha=rgba[:,:,3].astype(np.float32)/255;combined_alpha=alpha+shadow*(1-alpha)
+    glow=cv2.GaussianBlur(cv2.resize(emission,target_size,interpolation=cv2.INTER_AREA),(0,0),2.2)
+    rgba[:,:,:3]=cv2.addWeighted(rgba[:,:,:3],1.,glow,.22,0)
+    rgba[:,:,3]=np.uint8(np.maximum(combined_alpha,glow.max(2).astype(np.float32)/255*.22)*255)
+    low_top=max(0,210-oy//2);low_bottom=min(rh//2,313-oy//2)
+    rgba[:low_top]=0;rgba[low_bottom:]=0;mask[:low_top]=0;mask[low_bottom:]=0
+    yy,xx=np.where(rgba[:,:,3]>0)
+    if not len(yy):return (0,0,np.zeros((0,0,4),np.uint8)),dict(vehicle_pixels=0,vehicle_bounds_xyxy=None,cropped_vehicle_fraction=0.)
+    x0,x1=int(xx.min()),int(xx.max())+1;y0,y1=int(yy.min()),int(yy.max())+1
+    my,mx=np.where(mask>127);bounds=[int(mx.min())+ox//2,int(my.min())+oy//2,int(mx.max())+ox//2,int(my.max())+oy//2] if len(my) else None
+    return (x0+ox//2,y0+oy//2,rgba[y0:y1,x0:x1].copy()),dict(vehicle_pixels=int((mask>127).sum()),vehicle_bounds_xyxy=bounds,cropped_vehicle_fraction=cropped_fraction,painter_polygons=len(order),minimum_camera_depth_m=float(depth[valid].min()) if valid.any() else float('inf'))
+
+
+@lru_cache(maxsize=128)
+def _cached_sprite(key):
+    skin,pose,intrinsics,width,height=key
+    return _raster_sprite(skin,np.asarray(intrinsics).reshape(3,3),np.asarray(pose).reshape(4,4),width,height)
+
+
+def clear_sprite_cache():_cached_sprite.cache_clear()
+
+
+def render_ego_car(background,k,cam_from_ego,skin='reality',scene_depth=None,use_cache=True):
+    start=time.perf_counter();original=np.array(background.convert('RGB') if isinstance(background,Image.Image) else background,copy=True)
+    if original.dtype!=np.uint8:original=np.uint8(np.clip(original,0,1)*255)
+    h,w=original.shape[:2];key=_sprite_key(skin,k,cam_from_ego,w,h);hits=_cached_sprite.cache_info().hits
+    (x,y,sprite),geometry=_cached_sprite(key) if use_cache else _raster_sprite(skin,k,cam_from_ego,w,h)
+    cache_hit=use_cache and _cached_sprite.cache_info().hits>hits
+    if sprite.size:
+        sh,sw=sprite.shape[:2];roi=original[y:y+sh,x:x+sw];alpha=sprite[:,:,3:4].astype(np.uint16);color=sprite[:,:,:3].astype(np.uint16)
+        if scene_depth is not None:
+            visible=np.asarray(scene_depth)[y:y+sh,x:x+sw]>geometry['minimum_camera_depth_m'];alpha=alpha*visible[:,:,None];color=color*visible[:,:,None]
+            if not visible.any():geometry={**geometry,'vehicle_pixels':0,'vehicle_bounds_xyxy':None}
+        # Sprite color is already premultiplied; exact integer alpha blend in ROI.
+        roi[:]=np.minimum(255,color+(roi.astype(np.uint16)*(255-alpha)+127)//255).astype(np.uint8)
+    return Image.fromarray(original),dict(cpu_wall_ms=(time.perf_counter()-start)*1000,**geometry,skin=skin,supersampling=2,overlay_rows=[210,313],ground_z_m=GROUND_Z,x_offset_m=X_OFFSET,cache_hit=cache_hit,renderer='OpenCVpainter_sorted_convex_faces;cachedpremultipliedRGBA',reference='front-camera-centerFLUproxy;groundheightandvehiclepositionassumed',scene_occlusion='Approximatewhole-sprite minimum depth;not a per-pixel zbuffer')
+
+
+def benchmark_overlay(background,k,cam,skin='reality',repeats=15):
+    import cv2
+    cv2.setNumThreads(1)
+    render_ego_car(background,k,cam,skin,use_cache=False);render_ego_car(background,k,cam,skin,use_cache=True)
+    result={}
+    for name,cached in (('ego_overlay_dynamic_ms',False),('ego_overlay_cached_ms',True)):
+        values=[render_ego_car(background,k,cam,skin,use_cache=cached)[1]['cpu_wall_ms'] for _ in range(repeats)]
+        result[name]=dict(median_ms=float(np.median(values)),p95_ms=float(np.percentile(values,95)),fps=float(1000/np.median(values)),repeats=repeats,device='CPU',includes='Freshpainterraster+blend' if not cached else 'WarmRGBAcachelookup+blend',opencv_threads=1)
+    return result

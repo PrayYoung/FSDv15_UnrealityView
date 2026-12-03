@@ -5,7 +5,7 @@ import torch
 import torch.nn.functional as F
 from unrealityview.data.real_world import CV_TO_FLU
 from unrealityview.explicit3d.preprocess import preprocess_rgb
-from unrealityview.explicit3d.project import project,align_camera_scales,composite_live_first,pinhole_close_once
+from unrealityview.explicit3d.project import project,unproject,rasterize,align_camera_scales,composite_live_first,pinhole_close_once
 from unrealityview.pipeline2.losses import decoded_rgb_for_loss
 from unrealityview.demo.ego_car import orbit_camera
 
@@ -15,6 +15,22 @@ def ego_pose(front):
 
 
 def orbit_yaws(count=68):return np.interp(np.arange(count),[0,17,50,count-1],[0,-25,25,0])
+
+
+def past_point_mask(world,ego):
+    """Heuristic history eligibility in current ego FLU; live points bypass it.
+
+    Distant moving objects and depth errors are not detected by this spatial rule.
+    """
+    ego=torch.as_tensor(ego,device=world.device,dtype=world.dtype)
+    local=(world-ego[:3,3])@ego[:3,:3]
+    return torch.isfinite(local).all(-1)&((local[...,2]<-1.15)|(torch.linalg.vector_norm(local[...,:2],dim=-1)>18.0))
+
+
+def project_past(rgb,depth,intrinsics,camera_to_world,target_pose,target_k,size,current_ego):
+    valid=torch.isfinite(depth)&(depth>.05)&(depth<120)
+    world=unproject(torch.where(valid,depth,torch.zeros_like(depth)),intrinsics,camera_to_world)
+    return rasterize(world,rgb,target_pose,target_k,size,valid&past_point_mask(world,current_ego))
 
 
 class OrbitFrontend:
@@ -36,7 +52,7 @@ class OrbitFrontend:
         front=self.data['camera_to_world'][index,0].numpy();ego=ego_pose(front);base=np.linalg.inv(ego)@self.data['target_to_world'][index].numpy();local=orbit_camera(base,float(yaw));target=torch.as_tensor(ego@local,device='cuda',dtype=torch.float32);k=self.data['target_intrinsics'][index].cuda().float()
         rough,observed,depth=project(*self.history[index],target,k,(512,320))
         for j in range(index-1,max(-1,index-9),-1):
-            past,m,_=project(*self.history[j],target,k,(512,320));rough,observed=composite_live_first(rough,observed,past,m)
+            past,m,_=project_past(*self.history[j],target,k,(512,320),ego);rough,observed=composite_live_first(rough,observed,past,m)
         rough,mask,_=pinhole_close_once(rough,observed)
         rough[:6]=0;rough[313:]=0;mask[:6]=False;mask[313:]=False;observed[:6]=False;observed[313:]=False
         for old in list(self.history):

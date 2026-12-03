@@ -8,7 +8,7 @@ from tools.chase_3dgs.flying_campaign import terminal_receipt
 from tools.remote_runner.artifact_sync import validate_return
 from tools.hybrid_p25_v2_report import verify_v1
 
-RESULT=Path('docs/results/pandaset-unrealityview-demo-512-v2')
+RESULT=Path('docs/results/pandaset-unrealityview-demo-512-v3')
 RETURN='outputs/unrealityview_demo_return'
 
 
@@ -29,8 +29,8 @@ def verify(root,classification):
             if im.size!=size:raise ValueError('Demo hero/contact shape mismatch')
             im.verify()
     benchmark=json.loads((root/'latency_benchmark.json').read_text())
-    if 'compiled_channels_last' not in benchmark or 'eager' not in benchmark:raise ValueError('Missing benchmark variants')
-    if benchmark['compiled_channels_last'].get('passed') and benchmark['compiled_channels_last']['max_abs_latent_difference']>=.01:raise ValueError('Invalid compile parity claim')
+    if any(key not in benchmark for key in ('compiled_channels_last','eager','ego_overlay_dynamic_ms','ego_overlay_cached_ms')):raise ValueError('Missing benchmark variants')
+    if benchmark['compiled_channels_last'].get('passed') and max(benchmark['compiled_channels_last']['max_abs_latent_difference'],benchmark['compiled_channels_last']['style_max_abs_latent_difference'])>=.01:raise ValueError('Invalid compile parity claim')
     return dict(complete=True,classification=classification,media_verified=True,validation_frames=136,orbit_frames=68,compile_parity_passed=benchmark['compiled_channels_last'].get('passed',False),training_updates=0)
 
 
@@ -44,13 +44,13 @@ def publish(repo,root,state,verification):
             target=out/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,target)
     atomic_json(out/'execution.json',{**{k:state.get(k) for k in ('run_id','source_commit','classification','approx_cost_usd','destroyed_verified','checkpoint_selection')},'verification':verification})
     lines=['# UnrealityView: four-theme flying-camera research showcase','',f"Execution: **{state['classification']}**. Complete media verification: **{verification.get('complete',False)}**. Model training updates: **0**.",'', 'Reality, Comic, Cyberpunk and Rocket-Alien share the calibrated flying-view background and an explicitly rendered3D ego vehicle. The fantasy modes add a frozen one-step SD-Turbo latent pass; these are generated visualizations, not physical observations. The same per-scene noise is reused, which makes sampling deterministic but does not guarantee zero flicker.','']
-    lines += ['V2 uses the sharp step-700 EMA by explicit user visual override, despite the previously reported PSNR/VGG regression. Style calibration uses timesteps180/240/300 and RGB-distance target0.10. Geometry preservation remains an evaluation question. The supersampled ego mesh uses assumed groundz=-1.60m and centerx=+1.0m in the front-camera proxy; its lower-image viewport and small extremity clipping are presentation choices, not measured vehicle extrinsics.','']
+    lines += ['V3 uses the sharp step-700 EMA by explicit user visual override, despite the previously reported PSNR/VGG regression. Style calibration uses timesteps200/240 and RGB-distance target0.10. Geometry preservation remains an evaluation question. The supersampled ego mesh uses assumed groundz=-1.60m and centerx=+1.0m in the front-camera proxy; its lower-image viewport and small extremity clipping are presentation choices, not measured vehicle extrinsics.','']
     if (root/'summary.json').exists():
         s=json.loads((root/'summary.json').read_text());lines += [f"Checkpoint selection: `{s['checkpoint']}`. Calibrated SD-Turbo timestep: `{s['selected_style_timestep']}`.",'']
     for identity,tag in (('047','day'),('074','night')):
         for name in (f'hero_{identity}_{tag}_4styles.png',f'unreality_{identity}_{tag}_4styles.gif'):
             if (out/name).exists():lines += [f'![{identity} {tag}: Reality | Comic | Cyberpunk | Rocket-Alien]({name})','']
-    lines += ['## Camera orbit','', 'The camera-only orbit uses pinned metric depth and causal nine-timestamp hole filling from TAESD-decoded256x160 camera-latent proxies. Native PandaSet archives were not downloaded. The first eight frames have shorter history. Camera matrices and intrinsics are recorded. The front-camera-center FLU reference is a proxy, not a measured vehicle/IMU origin; the ego mesh and its lights are illustrative. Cache-only compositing does not establish scene-aware ego-car occlusion.','']
+    lines += ['## Camera orbit','', 'The camera-only orbit uses pinned metric depth and causal nine-timestamp hole filling with a past-only near/elevated-point filter (ego z<-1.15m or horizontal range>18m) from TAESD-decoded256x160 camera-latent proxies. Native PandaSet archives were not downloaded. The first eight frames have shorter history. Camera matrices and intrinsics are recorded. The front-camera-center FLU reference is a proxy, not a measured vehicle/IMU origin; the ego mesh and its lights are illustrative. Cache-only compositing does not establish scene-aware ego-car occlusion. This is a spatial history heuristic, not moving-object segmentation; residual ghosts and distant moving objects can remain.','']
     for name in ('unreality_047_orbit_reality.gif','unreality_047_orbit_cyberpunk.gif','orbit_047_angles.png'):
         if (out/name).exists():lines += [f'![{name}]({name})','']
     if (out/'orbit.html').exists():lines += ['[Offline drag-to-orbit viewer](orbit.html): five discrete rendered camera-angle views, not a continuous interactive3D reconstruction.','']
@@ -60,11 +60,16 @@ def publish(repo,root,state,verification):
             for name,row in b[family].items():
                 if isinstance(row,dict) and 'median_ms' in row:lines.append(f"| {family}/{name} | {row['median_ms']:.2f} | {row['p95_ms']:.2f} | {1000/row['median_ms']:.2f} |")
         lines+=['',f"Ego overlay CPU median: **{b['ego_overlay_cpu']['median_ms']:.2f}ms**. Prompt/reference encoding, diskIO, native camera decoding and explicit depth/projection are excluded from refiner component FPS. Current proxy front-end measurements are separate in the benchmark/orbit receipts; the earlier scene04072ms measurement is not added to claim present end-to-end FPS.",'']
+    if (root/'latency_benchmark.json').exists():
+        b=json.loads((root/'latency_benchmark.json').read_text());lines += ['','| Ego overlay CPU mode | Median ms | P95 ms |','| --- | ---: | ---: |']
+        for mode in ('ego_overlay_dynamic_ms','ego_overlay_cached_ms'):
+            row=b[mode];lines.append(f"| {mode} | {row['median_ms']:.3f} | {row['p95_ms']:.3f} |")
+        lines += ['',f"Host dynamic5ms target passed: **{b['ego_overlay_host_target']['passed']}**. The cached case measures a warm RGBA lookup/blend; the dynamic case freshly rasterizes the car every time. Historical 629ms and current measurements involve different renderer paths and potentially different host CPUs.",'']
     lines+=['## Scope and licenses','', 'Scenes047/074 were held out from gradient training but have been used for checkpoint selection, so they are not unseen evaluation scenes. All eight reserved test scenes remain untouched. Orbit angles are inference-only; no style/orbit model training occurred.','', '[NVIDIA Difix model card and research/non-commercial terms](https://huggingface.co/nvidia/difix_ref) · [Pinned SD-Turbo license](https://huggingface.co/stabilityai/sd-turbo/blob/b261bac6fd2cf515557d5d0707481eafa0485ec2/LICENSE.md). This is a research visualization, not a vehicle perception/control system.','', '[Showcase protocol](../../UNREALITYVIEW_DEMO_PROTOCOL.md)','']
     (out/'README.md').write_text('\n'.join(lines));verify_v1(repo,state['baseline_files']);subprocess.run(['git','-C',str(repo),'add',str(RESULT)],check=True)
     if subprocess.run(['git','-C',str(repo),'diff','--cached','--quiet','--',str(RESULT)]).returncode:
         subprocess.run(['git','-C',str(repo),'-c','user.name=UnrealityView contributors','-c','user.email=contributors@unrealityview.invalid','commit','--only','-m','Publish UnrealityView four-theme and camera-orbit showcase','--',str(RESULT)],check=True)
-    subprocess.run(['git','-C',str(repo),'-c','http.postBuffer=52428800','push','origin','main'],check=True,timeout=120)
+    subprocess.run(['git','-C',str(repo),'-c','http.postBuffer=268435456','push','origin','main'],check=True,timeout=120)
 
 
 def run(path):
