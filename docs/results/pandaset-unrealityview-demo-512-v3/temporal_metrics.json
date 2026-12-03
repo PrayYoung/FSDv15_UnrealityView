@@ -1,0 +1,59 @@
+{
+  "scenes": [
+    {
+      "sequence": "047",
+      "frames": 68,
+      "temporal": {
+        "reality": {
+          "frame_delta_l1": 0.040187809616327286,
+          "motion_residual_l1": 0.0,
+          "consecutive_frames": 68
+        },
+        "comic": {
+          "frame_delta_l1": 0.03998282179236412,
+          "motion_residual_l1": 0.045100849121809006,
+          "consecutive_frames": 68
+        },
+        "cyberpunk": {
+          "frame_delta_l1": 0.04052288085222244,
+          "motion_residual_l1": 0.045659687370061874,
+          "consecutive_frames": 68
+        },
+        "alien": {
+          "frame_delta_l1": 0.04041757062077522,
+          "motion_residual_l1": 0.045650970190763474,
+          "consecutive_frames": 68
+        }
+      },
+      "fixed_noise_seed": 917
+    },
+    {
+      "sequence": "074",
+      "frames": 68,
+      "temporal": {
+        "reality": {
+          "frame_delta_l1": 0.016946809366345406,
+          "motion_residual_l1": 0.0,
+          "consecutive_frames": 68
+        },
+        "comic": {
+          "frame_delta_l1": 0.019200416281819344,
+          "motion_residual_l1": 0.022256145253777504,
+          "consecutive_frames": 68
+        },
+        "cyberpunk": {
+          "frame_delta_l1": 0.01968003250658512,
+          "motion_residual_l1": 0.0225555207580328,
+          "consecutive_frames": 68
+        },
+        "alien": {
+          "frame_delta_l1": 0.019675016403198242,
+          "motion_residual_l1": 0.022626139223575592,
+          "consecutive_frames": 68
+        }
+      },
+      "fixed_noise_seed": 918
+    }
+  ],
+  "note": "StyletemporalresidualrelativeReality;notgroundtruth;fixednoiseisnotzeroflickerguarantee"
+}
