@@ -1,4 +1,5 @@
 """Fail before model downloads if the pinned CUDA compiler cannot run a kernel."""
+import setuptools
 import torch,triton
 if torch.__version__.split('+')[0]!='2.5.1' or triton.__version__!='3.1.0':raise RuntimeError('Unexpected compiler runtime')
 if not torch.cuda.is_available():raise RuntimeError('CUDA required for compiler preflight')
