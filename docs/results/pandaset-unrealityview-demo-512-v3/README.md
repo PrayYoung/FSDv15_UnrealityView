@@ -2,7 +2,7 @@
 
 Execution: **ARTIFACT_FAILED**. Complete media verification: **False**. Model training updates: **0**.
 
-**Setup failed before inference:** Triton required an absent `setuptools` package. No v3 images, videos or benchmark results were generated. Reported rental cost was $0.0475; destruction was verified. The downstream artifact error reflects the absence of a workload return. [Diagnosis and prepared dependency fix](ANALYSIS.md).
+**Setup failed before inference:** Triton required an absent `setuptools` package. No v3 images, videos or benchmark results were generated. Reported rental cost was $0.0475; destruction was verified. The downstream artifact error reflects the absence of a workload return. [Diagnosis and dependency fix](ANALYSIS.md). The fix was subsequently reproduced and verified with a small compiled CUDA test on Colab T4; [smoke receipt](triton_colab_smoke.json). The full v3 showcase has not been rerun.
 
 Reality, Comic, Cyberpunk and Rocket-Alien share the calibrated flying-view background and an explicitly rendered3D ego vehicle. The fantasy modes add a frozen one-step SD-Turbo latent pass; these are generated visualizations, not physical observations. The same per-scene noise is reused, which makes sampling deterministic but does not guarantee zero flicker.
 
