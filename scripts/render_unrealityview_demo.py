@@ -94,12 +94,12 @@ def main():
             values=[]
             for name in ('comic','cyberpunk','alien'):
                 with torch.autocast('cuda',dtype=torch.bfloat16):rgb=safe_pixels(decoded_rgb_for_loss(codec.decode(style(z,name,scene,t))))
-                diff=float((rgb[:,:,6:313]-reality[:,:,6:313]).abs().mean());edge=float(sobel_l1(rgb[:,:,6:313],reality[:,:,6:313]));values.append(abs(diff-.15)+.5*edge);cal_images[scene][f'{name}_{t}']=rgb[0].cpu()
+                diff=float((rgb[:,:,6:313]-reality[:,:,6:313]).abs().mean());edge=float(sobel_l1(rgb[:,:,6:313],reality[:,:,6:313]));values.append(abs(diff-config['style_calibration_rgb_l1_target'])+.5*edge);cal_images[scene][f'{name}_{t}']=rgb[0].cpu()
                 calibration.append(dict(scene=val.ids[scene],frame=55,timestep=t,style=name,rgb_l1=diff,sobel_l1=edge,score=values[-1]))
     scores={t:sum(r['score'] for r in calibration if r['timestep']==t)/6 for t in config['style_calibration_timesteps']};selected=min(scores,key=scores.get)
     atomic_json(output/'style_calibration.json',dict(rows=calibration,selected_timestep=selected,score=scores,rule=config['style_calibration_rule'],claim='No guarantee of zeroflicker or optimalstyling'))
     for scene in range(2):
-        strip(output/f'style_calibration_{val.ids[scene]}.png',[[cal_images[scene]['reality'] for _ in range(3)]]+[[cal_images[scene][f'{name}_{t}'] for name in ('comic','cyberpunk','alien')] for t in config['style_calibration_timesteps']],['Reality','t350','t400','t450'])
+        strip(output/f'style_calibration_{val.ids[scene]}.png',[[cal_images[scene]['reality'] for _ in range(3)]]+[[cal_images[scene][f'{name}_{t}'] for name in ('comic','cyberpunk','alien')] for t in config['style_calibration_timesteps']],['Reality']+[f't{t}' for t in config['style_calibration_timesteps']])
     overlay_times=[];style_reports=[];hero_images={}
     for scene,identity in enumerate(val.ids):
         atomic_json(output/'progress.json',dict(stage='four_theme_render',scene=identity));frames=[];pixels_by_style={name:[] for name in config['styles']};data=val.data[scene]
@@ -125,7 +125,7 @@ def main():
             for name in ('reality','cyberpunk'):
                 pixels=safe_pixels(decoded_rgb_for_loss(codec.decode(z if name=='reality' else style(z,name,0,selected))))[0]
                 image,meta=car(pixels,val.data[0],index,name,cam);overlay_times.append(meta['cpu_wall_ms']);result[name]=image
-        return result,dict(frame=index+12,yaw=float(yaw),camera_from_ego=cam.tolist(),intrinsics=val.data[0]['target_intrinsics'][index].tolist(),explicit_frontend_wall_ms=front_ms,history_timestamps=min(index+1,9),observed_fraction=float(observed.mean()))
+        return result,dict(frame=index+12,yaw=float(yaw),camera_from_ego=cam.tolist(),intrinsics=val.data[0]['target_intrinsics'][index].tolist(),explicit_frontend_wall_ms=front_ms,history_timestamps=min(index+1,9),observed_fraction=float(observed.mean()),ego_overlay_geometry={key:meta[key] for key in ('ground_z_m','x_offset_m','overlay_rows','vehicle_bounds_xyxy','cropped_vehicle_fraction')})
     for index,yaw in enumerate(orbit_yaws()):
         result,row=orbit_render(index,yaw);orbit_rows.append(row)
         for name in orbit_frames:orbit_frames[name].append(result[name])

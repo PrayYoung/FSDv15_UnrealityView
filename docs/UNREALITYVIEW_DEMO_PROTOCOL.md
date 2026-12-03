@@ -23,3 +23,15 @@ One canonical `vast-run` paid attempt, hourly ceiling $0.30 and total cap $1.00.
 ## Model terms
 
 Difix uses NVIDIA's research/non-commercial model terms: [model card](https://huggingface.co/nvidia/difix_ref). SD-Turbo is pinned to `b261bac6fd2cf515557d5d0707481eafa0485ec2`: [license](https://huggingface.co/stabilityai/sd-turbo/blob/b261bac6fd2cf515557d5d0707481eafa0485ec2/LICENSE.md). This research showcase does not assert commercial clearance or suitability for driving.
+
+## V2 revision authorized by the user (IMG_0347 / IMG_0348)
+
+The user explicitly overrides the prior numerical checkpoint fallback: use the sharp experiment's step-700 EMA, result commit `77b3a6a`. Record this as a user visual-review override; it does not reverse the previously reported PSNR/VGG regression. The same validation scenes remain selection-biased.
+
+Use style timesteps 180/240/300, RGB-distance target 0.10 and the same 0.5 Sobel penalty. Prompts explicitly include traffic. Lower noise is a geometry-preservation hypothesis, not a guarantee; inspect cars, lanes and crosswalks in the new videos. The pinned SD-Turbo revision, single Euler step, CFG 0 and fixed per-scene noise remain unchanged.
+
+The NumPy/Pillow car now uses a compact tapered fastback shell with shared vertex normals, sky/specular shading, dark glass, recessed wheel arches, finer tires/rims, thin LEDs and tire contact shadow. Render at 1024×640 and downsample to 512×320. The assumed ground is z=-1.60 m and mesh center x=+1.0 m in the front-camera-center FLU proxy. The presentation mesh is scaled to approximately 3.55×1.76×1.17 m to fit the calibrated view; this is illustrative geometry, not the measured PandaSet ego vehicle. The overlay viewport is rows 210:313; very small extremity clipping at oblique angles is measured and recorded. Unit tests check true projected roof/tire contacts and separately enforce the lower overlay viewport. This viewport cannot establish real-world vehicle occlusion or guarantee that traffic never overlaps the illustrative mesh.
+
+A local sanity sheet uses the scene-047 sharp frame and actual cached intrinsics at -25/0/+25 degrees. Its background is fixed for car-placement inspection, so it is not an orbit reconstruction output.
+
+One fresh paid attempt is authorized for V2, cap $1.00 and hourly ceiling $0.30, canonical runner with verified artifact return and destruction. Publish exclusively to `docs/results/pandaset-unrealityview-demo-512-v2/`. Preserve all files in the previous partial showcase and all prior training result folders. No training, reserved-scene access or native archive downloads. Stop after this attempt; no automatic paid retries.

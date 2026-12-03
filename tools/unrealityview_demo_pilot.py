@@ -8,7 +8,7 @@ from tools.chase_3dgs.flying_campaign import terminal_receipt
 from tools.remote_runner.artifact_sync import validate_return
 from tools.hybrid_p25_v2_report import verify_v1
 
-RESULT=Path('docs/results/pandaset-unrealityview-demo-512')
+RESULT=Path('docs/results/pandaset-unrealityview-demo-512-v2')
 RETURN='outputs/unrealityview_demo_return'
 
 
@@ -35,13 +35,16 @@ def verify(root,classification):
 
 
 def publish(repo,root,state,verification):
-    repo=Path(repo);verify_v1(repo,state['baseline_files']);out=repo/RESULT;out.mkdir(parents=True,exist_ok=True)
+    repo=Path(repo);verify_v1(repo,state['baseline_files']);result=Path(state.get('result_relative_path',str(RESULT)))
+    if result!=RESULT:raise ValueError('Refuse to overwrite the partial first showcase')
+    out=repo/result;out.mkdir(parents=True,exist_ok=True)
     for file in root.rglob('*'):
         relative=file.relative_to(root)
         if file.is_file() and (file.suffix.lower() in ('.gif','.png','.html') or file.name in ('summary.json','run_config.json','style_probe.json','style_calibration.json','temporal_metrics.json','orbit_calibration.json','latency_benchmark.json','data_receipt.json')):
             target=out/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,target)
     atomic_json(out/'execution.json',{**{k:state.get(k) for k in ('run_id','source_commit','classification','approx_cost_usd','destroyed_verified','checkpoint_selection')},'verification':verification})
     lines=['# UnrealityView: four-theme flying-camera research showcase','',f"Execution: **{state['classification']}**. Complete media verification: **{verification.get('complete',False)}**. Model training updates: **0**.",'', 'Reality, Comic, Cyberpunk and Rocket-Alien share the calibrated flying-view background and an explicitly rendered3D ego vehicle. The fantasy modes add a frozen one-step SD-Turbo latent pass; these are generated visualizations, not physical observations. The same per-scene noise is reused, which makes sampling deterministic but does not guarantee zero flicker.','']
+    lines += ['V2 uses the sharp step-700 EMA by explicit user visual override, despite the previously reported PSNR/VGG regression. Style calibration uses timesteps180/240/300 and RGB-distance target0.10. Geometry preservation remains an evaluation question. The supersampled ego mesh uses assumed groundz=-1.60m and centerx=+1.0m in the front-camera proxy; its lower-image viewport and small extremity clipping are presentation choices, not measured vehicle extrinsics.','']
     if (root/'summary.json').exists():
         s=json.loads((root/'summary.json').read_text());lines += [f"Checkpoint selection: `{s['checkpoint']}`. Calibrated SD-Turbo timestep: `{s['selected_style_timestep']}`.",'']
     for identity,tag in (('047','day'),('074','night')):
@@ -50,7 +53,7 @@ def publish(repo,root,state,verification):
     lines += ['## Camera orbit','', 'The camera-only orbit uses pinned metric depth and causal nine-timestamp hole filling from TAESD-decoded256x160 camera-latent proxies. Native PandaSet archives were not downloaded. The first eight frames have shorter history. Camera matrices and intrinsics are recorded. The front-camera-center FLU reference is a proxy, not a measured vehicle/IMU origin; the ego mesh and its lights are illustrative. Cache-only compositing does not establish scene-aware ego-car occlusion.','']
     for name in ('unreality_047_orbit_reality.gif','unreality_047_orbit_cyberpunk.gif','orbit_047_angles.png'):
         if (out/name).exists():lines += [f'![{name}]({name})','']
-    if (out/'orbit.html').exists():lines += ['[Offline drag-to-orbit viewer](orbit.html): five discrete measured camera-angle renders, not a continuous interactive3D reconstruction.','']
+    if (out/'orbit.html').exists():lines += ['[Offline drag-to-orbit viewer](orbit.html): five discrete rendered camera-angle views, not a continuous interactive3D reconstruction.','']
     if (root/'latency_benchmark.json').exists():
         b=json.loads((root/'latency_benchmark.json').read_text());lines += ['## Measured speed','',f"GPU: `{b['gpu']}`. Batch1BF16, warmed CUDA-event timing; compilation warmup excluded. Compile/channel-layout parity passed: **{b['compiled_channels_last'].get('passed',False)}**. Failed parity is reported rather than hidden or relaxed.",'','| Variant | Median ms | P95 ms | Component FPS |','| --- | ---: | ---: | ---: |']
         for family in ('eager','compiled_channels_last'):
