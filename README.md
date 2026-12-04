@@ -10,48 +10,39 @@ UnrealityView explores elevated flying chase-camera rendering (**Reality View**)
 
 ## Showcase
 
-### Downtown by day · Scene 047
+### Six real input cameras → one rendered Reality View
 
-![Four-theme daytime chase-camera views on PandaSet scene 047](docs/results/pandaset-unrealityview-demo-512-v3/hero_047_day_4styles.png)
+![Synchronized six-camera input beside the rendered elevated Reality View](docs/showcase/input-vs-reality-047/input-vs-reality-047.gif)
 
-*Reality · Comic · Cyberpunk · Rocket-Alien — verified v3, 512 × 320 per view, 68 frames per sequence.*
+**Left:** six native PandaSet camera images, resized for display. **Right:** the matching v3 Reality render, with one neutral white ego-car overlay. Both sides follow the same **68 source frames at 10 FPS**—a 6.8-second daytime clip from scene 047. The elevated view is generated, not an observed ground-truth camera.
 
-Reality uses our trained **Difix + TAESD LoRA**; fantasy modes add frozen **one-step SD-Turbo**; the ego car is a **procedural 3D overlay**. No model updates occurred during showcase generation.
+[Watch / download the higher-quality MP4](docs/showcase/input-vs-reality-047/input-vs-reality-047.mp4) · [Full-size still](docs/showcase/input-vs-reality-047/poster.png) · [Source and synchronization details](docs/showcase/input-vs-reality-047/README.md)
+
+The output uses our trained **Difix + TAESD Reality LoRA** and a **procedural white 3D ego car**. This comparison reuses verified v3 outputs; it adds no training or model-inference run.
 
 <details>
-<summary><strong>Play the daytime four-theme sequence</strong></summary>
+<summary><strong>Camera-only ±25° orbit · Reality View</strong></summary>
 
-![Daytime four-theme video, 68 frames](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_day_4styles.gif)
+The camera changes its viewpoint through calibrated depth reprojection, with no orbit-specific training. The nearby silver car still stretches: an operating orbit pipeline does not establish accurate unseen geometry.
+
+![Same-frame Reality orbit at minus 25, minus 12, zero, plus 12 and plus 25 degrees](docs/results/pandaset-unrealityview-demo-512-v3/orbit_047_angles.png)
+
+![Reality orbit on scene 047](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_orbit_reality.gif)
+
+[Five-angle HTML viewer](docs/results/pandaset-unrealityview-demo-512-v3/orbit.html): download it with its sibling `orbit_frames/` directory to open locally. GitHub displays the HTML source. It selects five discrete renders, not a continuous interactive reconstruction.
 
 </details>
 
-### Traffic after dark · Scene 074
-
-![Four-theme nighttime chase-camera views on PandaSet scene 074](docs/results/pandaset-unrealityview-demo-512-v3/hero_074_night_4styles.png)
-
 <details>
-<summary><strong>Play the nighttime four-theme sequence</strong></summary>
+<summary><strong>Optional stylized-world research examples</strong></summary>
 
-![Nighttime four-theme video, 68 frames](docs/results/pandaset-unrealityview-demo-512-v3/unreality_074_night_4styles.gif)
+Comic, Cyberpunk and Rocket-Alien currently add a frozen one-step SD-Turbo pass. These retained experiments include the earlier colored-car skins; they are separate from the neutral Reality comparison above.
+
+- Daytime: [four-theme still](docs/results/pandaset-unrealityview-demo-512-v3/hero_047_day_4styles.png) · [GIF](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_day_4styles.gif).
+- Nighttime: [four-theme still](docs/results/pandaset-unrealityview-demo-512-v3/hero_074_night_4styles.png) · [GIF](docs/results/pandaset-unrealityview-demo-512-v3/unreality_074_night_4styles.gif).
+- [Cyberpunk orbit GIF](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_orbit_cyberpunk.gif).
 
 </details>
-
-### Move the camera · Zero-shot ±25° orbit
-
-The view changes in 3D through calibrated depth reprojection, not a 2D crop. These angles receive **no orbit-specific training**. The inspected nearby silver car still stretches: a working orbit pipeline does not establish accurate unseen geometry.
-
-![Same-frame camera orbit at minus 25, minus 12, zero, plus 12 and plus 25 degrees](docs/results/pandaset-unrealityview-demo-512-v3/orbit_047_angles.png)
-
-<details>
-<summary><strong>Play Reality and Cyberpunk camera orbits</strong></summary>
-
-| Reality orbit | Cyberpunk orbit |
-| --- | --- |
-| ![Reality orbit on scene 047](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_orbit_reality.gif) | ![Cyberpunk orbit on scene 047](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_orbit_cyberpunk.gif) |
-
-</details>
-
-[Open the five-angle HTML viewer](docs/results/pandaset-unrealityview-demo-512-v3/orbit.html) by downloading it with its sibling `orbit_frames/` directory and opening it locally. GitHub displays HTML source; the viewer selects five discrete renders, not a continuous interactive reconstruction.
 
 [Full v3 report](docs/results/pandaset-unrealityview-demo-512-v3/README.md) · [Visual findings and benchmark interpretation](docs/results/pandaset-unrealityview-demo-512-v3/ANALYSIS.md)
 
