@@ -1,248 +1,254 @@
 # UnrealityView
 
-Camera-conditioned video generation with an independent waypoint planner and
-switchable visual styles. **PandaSet cameras are the active training and testing
-source.** This is an independent research prototype with no vehicle control.
+**A camera-only chase view of the real world—and imagined ones.**
 
-The [stateless PixArt v2 pilot](docs/results/pandaset-p2-pixart-stateless-v2-2000/README.md)
-completed 2,000 updates and scored **26.21 dB** across eight validation scenes,
-versus the preserved v1 adapter's reproduced **25.12 dB**. Perceptual distance
-fell 23.25%; static inspections show less blur, but fine detail remains weak and
-temporal consistency did not improve under the measured proxies. V2 also uses
-observed target-frame planar motion, so this is a bundled recipe/conditioning
-comparison. The report includes one real-data diagnostic GIF and all comparison
-panels. It is a native-front result; flying-camera and style quality remain unapproved.
+UnrealityView explores elevated flying chase-camera rendering (**Reality View**), zero-shot **±25° camera orbit**, and switchable **Comic, Cyberpunk, and Rocket-Alien** worlds on real San Francisco driving logs from **PandaSet**. LiDAR-assisted offline reconstruction supplies generated training targets; online inference uses cameras only, with **zero LiDAR**. Real-time end-to-end operation remains a goal, rather than a demonstrated system capability.
 
-The corrected PandaSet 5,000-step pilot passed its numerical gate: **21.81 dB
-one-step validation PSNR**, beating frame copy at 18.75 dB, with an 83.5% pixel-error
-reduction from initialization. Images still show blur and ghosting; this is not a
-finished demo. See the [results, diagnostic visuals and analysis](docs/results/pandaset-v2-pilot-5000/README.md).
-The [earlier failed pilot](docs/results/pandaset-pilot-5000/README.md) remains documented.
-The [10x16 ablation attempt](docs/results/pandaset-v2-ablation-uve10x16/README.md)
-stopped at JPEG/token parity before training. A [free local parity diagnosis](docs/results/pandaset-uve-parity-local/README.md)
-found batching/precision differences too small to explain the discrepancy; its cause remains unresolved. The [one-scene 3DGS build check](docs/results/chase-3dgs-040-build-check/README.md)
-passed native CUDA checks but stopped at archive-record writing before reconstruction.
-Comic/cyberpunk adapters, real-data stop/resume and Style Studio are implemented
-and tested, but satisfactory base visuals and style training remain pending.
-No successful styled model result is claimed.
+> **Research prototype, not a driving perception or control system.** Validation scenes **047 / 074** have been used for checkpoint selection. The **eight reserved PandaSet test scenes remain untouched**.
 
-The [completed Arm E pilot](docs/results/pandaset-v3-arme-5000/README.md) increased
-camera-conditioning sensitivity but scored 21.59 dB at its best checkpoint, below
-v2's 21.88 dB, with worse later-frame decay. The [scene-040 3DGS run](docs/results/chase-3dgs-040-smoke/README.md)
-completed 15,000 configured iterations, passed numerical coverage/held-out native
-view checks and exported 80 elevated frames. Visual review found warped cars and
-floaters, so those frames are **not approved as training targets or for batching**.
-The [scene040 Difix3D replacement](docs/results/chase-3dgs-040-difix/README.md)
-completed cleanup of all80renders and returned verified artifacts, but warped cars
-and floaters remain; it is not approved as a training teacher. The associated
-completed rentals are verified destroyed; costs and lifecycle failures remain
-documented in the linked reports.
+[Showcase](#showcase) · [Architecture](#architecture) · [Results](#results) · [Limitations](#limitations-and-next-steps) · [Setup](#setup-and-tests) · [Experiment index](#experiment-index)
 
-The [new scene040 paired-pose diagnostic](docs/results/chase-3dgs-040-v2-diagnostic/README.md)
-passed its26dB native-view gate at **26.43dB**. Lower poseB plus640x384Difix looks
-cleaner in the inspected panels;full temporal/human review is still required.
-The [zero-training explicit3D proof](docs/results/pandaset-explicit3d-040-proof/README.md)
-completed both depth variants and orbit samples,but camera-only poseB has **30.46%**
-whole-frame projection holes,including near-ego gaps. Six-camera depth took about
-157ms and Difix577ms/image in this configuration,so20–30fps is not established.
-Both rentals are verified destroyed;Prompt3 remains on hold.
+## Showcase
 
-The [two-timestamp FP16 diagnostic](docs/results/pandaset-explicit3d-040-2ts-fast/README.md)
-completed both sizes:whole-frame holes fell to **14.67–15.28%**,with exact live-
-covered pixel preservation. The faster392variant measured **13.84fps** on GPU-
-resident inputs (4.40fps including JPEG I/O),below the proposed20–30fps target.
-Residual holes/seams and stale-content risk remain documented. The user approved
-[updated Step2](docs/FLYING_EXPORT_STEP2.md):392depth,causal t>t−5>t−10fill and one-pass
-pinhole closing for a10train/2val paired export in three budgeted chunks.
-[All12 scene exports and strips](docs/results/pandaset-flying-teacher-12scenes/README.md)
-are verified locally. The user subsequently declared visual approval, including
-flagged084and099, and authorized the [512×320 Hybrid P2.5 pilot](docs/HYBRID_P25_TRAINING.md).
-Its [training report](docs/results/pandaset-hybrid-p25-flying-512/README.md) will
-record the best EMA selected during2000updates and full validation results.
+### Downtown by day · Scene 047
 
-The completed v1 pilot is preserved. The user authorized a separate
-[v2 timestep200 polishing experiment](docs/HYBRID_P25_V2.md), with rank32LoRA,
-3000updates and no separate output skip/residual head. Its
-[v2 report](docs/results/pandaset-hybrid-p25-flying-512-v2/README.md) will compare
-against the frozen v1 results on the same validation frames.
+![Four-theme daytime chase-camera views on PandaSet scene 047](docs/results/pandaset-unrealityview-demo-512-v3/hero_047_day_4styles.png)
 
-The independent [stateless PixArt-LCM pilot](docs/PROMPT_D_PROTOCOL.md) uses six
-raw cameras from frame t-1 to predict the observed **native front camera** at t,
-with1200tokens, LoRA, calibrated rays and no previous latent input. Its completed v2 GPU result is reported above; the
-[v1 baseline](docs/results/pandaset-p2-pixart-stateless-2000/README.md) is preserved. Historical pilot measurements above
-use their original chunk/history protocol and are not matched stateless results.
-An external calibrated teacher is still required for elevated novel views.
+*Reality · Comic · Cyberpunk · Rocket-Alien — verified v3, 512 × 320 per view, 68 frames per sequence.*
 
-## Setup and cockpit
+Reality uses our trained **Difix + TAESD LoRA**; fantasy modes add frozen **one-step SD-Turbo**; the ego car is a **procedural 3D overlay**. No model updates occurred during showcase generation.
 
-Python 3.11 and [uv](https://docs.astral.sh/uv/):
+<details>
+<summary><strong>Play the daytime four-theme sequence</strong></summary>
+
+![Daytime four-theme video, 68 frames](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_day_4styles.gif)
+
+</details>
+
+### Traffic after dark · Scene 074
+
+![Four-theme nighttime chase-camera views on PandaSet scene 074](docs/results/pandaset-unrealityview-demo-512-v3/hero_074_night_4styles.png)
+
+<details>
+<summary><strong>Play the nighttime four-theme sequence</strong></summary>
+
+![Nighttime four-theme video, 68 frames](docs/results/pandaset-unrealityview-demo-512-v3/unreality_074_night_4styles.gif)
+
+</details>
+
+### Move the camera · Zero-shot ±25° orbit
+
+The view changes in 3D through calibrated depth reprojection, not a 2D crop. These angles receive **no orbit-specific training**. The inspected nearby silver car still stretches: a working orbit pipeline does not establish accurate unseen geometry.
+
+![Same-frame camera orbit at minus 25, minus 12, zero, plus 12 and plus 25 degrees](docs/results/pandaset-unrealityview-demo-512-v3/orbit_047_angles.png)
+
+<details>
+<summary><strong>Play Reality and Cyberpunk camera orbits</strong></summary>
+
+| Reality orbit | Cyberpunk orbit |
+| --- | --- |
+| ![Reality orbit on scene 047](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_orbit_reality.gif) | ![Cyberpunk orbit on scene 047](docs/results/pandaset-unrealityview-demo-512-v3/unreality_047_orbit_cyberpunk.gif) |
+
+</details>
+
+[Open the five-angle HTML viewer](docs/results/pandaset-unrealityview-demo-512-v3/orbit.html) by downloading it with its sibling `orbit_frames/` directory and opening it locally. GitHub displays HTML source; the viewer selects five discrete renders, not a continuous interactive reconstruction.
+
+[Full v3 report](docs/results/pandaset-unrealityview-demo-512-v3/README.md) · [Visual findings and benchmark interpretation](docs/results/pandaset-unrealityview-demo-512-v3/ANALYSIS.md)
+
+## Architecture
+
+**Slow offline supervision → camera-only online rendering.** The offline teacher can see LiDAR and future frames. The online path cannot.
+
+```mermaid
+flowchart TB
+  subgraph OFFLINE["OFFLINE · teacher generation and adapter training"]
+    O1["Six recorded cameras + LiDAR<br/>Whole reconstruction clip, including future frames"]
+    O2["DriveStudio / OmniRe<br/>Dynamic 3D Gaussian Splatting"]
+    O3["Virtual Pose B<br/>5.5 m back · 3.0 m up · 17° down · 75° FOV"]
+    O4["Reference-guided Difix3D+ cleanup<br/>640 × 384 generated targets"]
+    O5["12 paired scene caches<br/>10 train / 2 validation"]
+    O1 --> O2 --> O3 --> O4 --> O5
+  end
+  subgraph ONLINE["ONLINE · camera-only inference · no future cameras or LiDAR"]
+    I1["Six current / past cameras"]
+    I2["Depth Anything V2 Metric Small · FP16<br/>Overlap scale alignment"]
+    I3["Calibrated projection<br/>Causal road / distant-background hole fill<br/>One-pass pinhole closing"]
+    I4["Fused Difix + TAESD LoRA<br/>512 × 320 · one step"]
+    I5["Optional SD-Turbo theme pass<br/>One step · frozen model"]
+    I6["Grounded OpenCV ego-car overlay<br/>Cached RGBA or fresh dynamic render"]
+    I1 --> I2 --> I3 --> I4
+    I1 -- "Front-camera reference" --> I4
+    I4 -- "Reality" --> I6
+    I4 --> I5 --> I6
+  end
+  O5 -. "Offline supervision trains Reality adapter" .-> I4
+```
+
+### Where the flying views come from
+
+PandaSet has no observed camera at our elevated Pose B. We generate supervision by fitting a **dynamic 3DGS scene** to each recorded clip using six cameras, LiDAR initialization, and whole-clip information. A virtual camera renders **frames 12–79** at Pose B; off-the-shelf reference-guided Difix cleans those renders at **640 × 384**, using the native front camera as its reference.
+
+The [verified export](docs/results/pandaset-flying-teacher-12scenes/README.md) contains **12 scenes: 680 training frames and 136 validation frames**. Targets and camera-only rough inputs are aligned and cached at 512 × 320. The export report records approximately **$4.8589** in rental estimates, not provider invoices. These are generated targets with residual distortion—not real drone photographs or independent novel-view ground truth.
+
+The online orbit instead estimates depth from the available cameras and reprojects points into each new camera pose. In v3, current-frame points are unchanged; historical points fill holes only when they lie below **ego z = −1.15 m** or beyond **18 m horizontal range**. This preserves causal road/distant-background filling while rejecting many nearby elevated historical points. It is a spatial heuristic, not moving-object segmentation.
+
+The published orbit uses **TAESD-decoded 256 × 160 camera-latent proxies**, with depth input size 392. It does not benchmark a full native-camera ingest path. Calibration and recorded camera/ego poses are inputs; online pose estimation is outside the measured scope. The car's assumed ground is −1.60 m in a front-camera-center FLU reference; this is not measured vehicle/IMU calibration.
+
+| Component | Role | Trained here or off-the-shelf? | Verified latency / scope |
+| --- | --- | --- | --- |
+| DriveStudio / OmniRe | Offline dynamic scene reconstruction | Scene-specific 3DGS fits | Offline; outside online timing |
+| NVIDIA Difix3D+ teacher | Polish generated elevated targets | Frozen pretrained model | Offline; outside online timing |
+| Depth Anything V2 Metric **VKITTI Small** | Camera depth for explicit projection | Frozen pretrained model | Not isolated in v3; complete orbit front end ≈102.8 ms wall time |
+| Geometry, alignment and causal fill | Build the requested camera view | Deterministic code | Included in the front-end measurement |
+| Difix UNet LoRA + mask adapter | Refine the rough flying view | **Trained here**; base frozen during training | With frozen TAESD: 68.0 ms on v3 host |
+| TAESD | Latent encoding / decoding | Frozen pretrained model | Included in refiner/style timings |
+| SD-Turbo | Comic / Cyberpunk / Rocket-Alien | Frozen pretrained model; zero-shot themes | Style pass + decode: 62.7 ms on v3 host |
+| OpenCV ego renderer | Procedural fastback, shadow and lights | Deterministic code; no learned car asset | 0.78 ms cached / 8.73 ms fresh on v3 CPU |
+
+Implementation: [orbit frontend](src/unrealityview/demo/orbit.py), [refiner](src/unrealityview/pipeline2/difix_refiner.py), [stylizer](src/unrealityview/demo/stylizer.py), [ego renderer](src/unrealityview/demo/ego_car.py). Frozen data/model pins and execution rules are in the [showcase protocol](docs/UNREALITYVIEW_DEMO_PROTOCOL.md).
+
+## Results
+
+### Flying-view refiner progression
+
+**Teacher-relative, 136 validation frames across 047 day / 074 night.** Entries are scene-macro averages of the recorded metrics, with 68 frames per scene; active content excludes letterbox rows outside 6:313. This is a chronological progression, not a claim that every new recipe improves every score.
+
+| Method | Result commit | PSNR ↑ dB | VGG ↓ | Hole L1 ↓, M=0 |
+| --- | --- | ---: | ---: | ---: |
+| Raw rough projection | — | 19.0439 | 1.269454 | 0.191288 |
+| [PixArt-LCM v1 / Hybrid P2.5](docs/results/pandaset-hybrid-p25-flying-512/README.md) | `0c2dfb5` | 22.2880 | 1.211859 | 0.046700 |
+| [PixArt-LCM v2 / Hybrid P2.5](docs/results/pandaset-hybrid-p25-flying-512-v2/README.md) | `ff9562c` | 22.5382 | 1.162834 | 0.041230 |
+| [Difix + TAESD LoRA](docs/results/pandaset-difix-taesd-flying-512/vast-resume300/README.md) | `9f09d2c` | **22.6059** | **1.121141** | **0.037953** |
+| [Difix + TAESD Sharp · selected for v3](docs/results/pandaset-difix-taesd-sharp-512/README.md) | `77b3a6a` | 22.0037 | 1.128054 | 0.040253 |
+| Teacher → TAESD → RGB · reference only | — | 26.9524 | 0.642306 | 0.025441 |
+
+The **TAESD codec reference encodes the teacher target itself**, so it is a reconstruction diagnostic, not an input-equivalent competing prediction. `M=0` refers to holes in the recorded input coverage mask; pinhole-filled `M=1` and truly observed coverage are distinguished in the detailed reports.
+
+The sharp checkpoint was selected by **explicit user visual review**, despite a **0.60 dB lower PSNR** and approximately **0.62% worse VGG** than the earlier Difix adapter. This records a visual-selection versus distortion-metric tradeoff, not a proven overall quality win. Inspect its [day comparison](docs/results/pandaset-difix-taesd-sharp-512/val_047_comparison.png), [night comparison](docs/results/pandaset-difix-taesd-sharp-512/val_074_comparison.png), and [analysis](docs/results/pandaset-difix-taesd-sharp-512/ANALYSIS.md).
+
+Sources: [matched earlier methods](docs/results/pandaset-difix-taesd-flying-512/vast-resume300/evaluation.json) and [sharp / codec evaluation](docs/results/pandaset-difix-taesd-sharp-512/evaluation.json). Historical **native-front** PixArt experiments in the index below use a different task and are not mixed into this flying-view table.
+
+### Measured component speed
+
+**RTX 3090 · BF16 · batch 1** for GPU measurements. v2 and v3 ran on different hosts. GPU values use warmed CUDA events; frontend and overlay values are separately measured wall times. None is an end-to-end FPS claim.
+
+| Measured path | v2 host median | v3 host median | Scope |
+| --- | ---: | ---: | --- |
+| Difix + TAESD, eager | 44.9 ms / 22.3 FPS | 68.0 ms / 14.7 FPS | Encode + refiner + decode |
+| SD-Turbo style pass | 30.9 ms | 62.7 ms | Style UNet + decode |
+| Combined refiner + style | 71.2 ms | 125.5 ms | GPU component path only |
+| Explicit orbit front end | 82.3 ms | 102.8 ms | Decoded camera proxies + depth/alignment/history/projection/fill |
+| Ego overlay, operational CPU median | 629.25 ms | 0.86 ms | v2 slow rasterizer; v3 mixed cache hits/misses |
+| Ego overlay, warm cached RGBA | Not isolated | 0.78 ms | Lookup + alpha blend; no fresh rasterization |
+| Ego overlay, fresh dynamic raster | Not isolated | 8.73 ms | OpenCV projection, painter sorting, draw + blend |
+
+The earlier scene-040 input-392 diagnostic measured **72.28 ms GPU-resident processing** (13.84 FPS), for its own two-timestamp depth/reprojection configuration, without Difix refinement. It is a [separate historical benchmark](docs/results/pandaset-explicit3d-040-2ts-fast/README.md), not a current v3 depth-only timing and not added to claim end-to-end speed. The v3 CPU targets of <5 ms dynamic and <0.5 ms cached were missed.
+
+**Compilation is not approved.** Triton 3.1.0 now runs, but `torch.compile(mode="reduce-overhead")` plus channels-last exceeded the unchanged **<0.01 maximum absolute BF16 latent-difference gate**: **0.3828125** for Difix including input encoding, and **0.078125** for styling. Compiled FPS is withheld. Layout, precision and compiler effects have not yet been isolated.
+
+[Exact v2 timings](docs/results/pandaset-unrealityview-demo-512-v2/latency_benchmark.json) · [Exact v3 timings and p95 values](docs/results/pandaset-unrealityview-demo-512-v3/latency_benchmark.json)
+
+## Limitations and next steps
+
+- **Geometry:** adjacent-car grazing-angle depth distortion remains in scene 047. The history filter cannot repair live-frame depth, unseen surfaces or refiner hallucinations. Next: separate live-only projection, filtered history and learned refinement in a controlled diagnosis.
+- **Style fidelity:** one-step SD-Turbo still changes cars, lane markings and lights. Fixed noise does not guarantee zero hallucinated vehicles or flicker. Single-pass style LoRAs are a planned replacement, not the models behind these demos.
+- **Ego presentation:** the procedural mesh uses an assumed pose and painter-sorted approximation, without verified physical scene occlusion. Faster rendering does not establish geometric accuracy.
+- **Evaluation:** 047 / 074 were used for model selection. The eight reserved test scenes remain untouched; these are not independent-test or unseen-scene results.
+- **Runtime:** real-time end-to-end performance and compiled equivalence are unproven. Next: isolate channels-last versus compilation while retaining the strict parity gate, and measure full native-camera ingest separately.
+- **Application integration:** the legacy `app/server.py` MeanFlow cockpit is **not yet wired to the Difix + TAESD showcase pipeline**. Its planner, controls and style-adapter UI belong to a separate Phase-1 implementation.
+
+## Setup and tests
+
+Use **Python 3.11** and [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync --locked --extra dev --extra realdata
-uv run --no-sync python -m app.server
-```
-
-Open `http://127.0.0.1:8088`. Import real recordings first; an empty installation
-shows a load-data state. The cockpit offers six camera panels, native-cadence
-playback, 1/2/4-NFE generation, closed-loop context and tiled decoding.
-Style Studio offers Reality, Comic, Cyberpunk and Hybrid when compatible adapters
-are installed, strength 0–1.5, and measured adapter size and merge time.
-
-Defaults are `outputs/real_dataset`, `outputs/real_train/checkpoint`,
-`outputs/adapters` and `outputs/styles`. Override with `UNREALITYVIEW_DATA`,
-`UNREALITYVIEW_CHECKPOINT`, `UNREALITYVIEW_LORA_DIR`, and
-`UNREALITYVIEW_STYLES_DATA`. The server accepts `--data`, `--checkpoint`, `--port`, `--lora-dir` and
-`--styles-data-dir`; origin checks follow the configured localhost port. It binds to localhost and uses safetensors for weights/caches.
-
-See the [gated pipeline roadmap](docs/PIPELINE_ROADMAP.md) for the isolated dynamic
-3DGS flying-camera adapter, SSH recovery, stage scripts and verification limits.
-
-## PandaSet training
-
-The first quality campaign completed the [5,000-step pilot plan](docs/TRAINING_PLAN.md).
-[Its negative result and next diagnostic steps](docs/results/pandaset-pilot-5000/README.md)
-are recorded without claiming a successful demo.
-
-Keep large camera files and encoded caches on the remote GPU's durable storage.
-No dataset, weights, credentials or personal cloud runtime profiles belong in Git.
-The selective downloader can fetch camera JPGs and calibration/pose/timestamp JSONs
-without downloading LiDAR or the full archive; see [data workflow](docs/REAL_DATA.md).
-
-```bash
-uv run --no-sync python prepare_real_data.py plan \
-  --pandaset-root /path/to/pandaset --output outputs/panda_splits.json
-uv run --no-sync python prepare_real_data.py cache \
-  --manifest outputs/panda_splits.json --output outputs/real_dataset --target front
-uv run --no-sync python train_cached_meanflow.py
-uv run --no-sync python evaluate.py --split val
-```
-
-The full configuration uses a width-512/depth-12 DiT with gated cross-attention
-in every block, batch 16 / accumulation 1, and 20,000 optimizer steps. Training windows use stride 2; validation
-and test use stride 8. The policy consumes tokens at the waypoint origin frame.
-Choose the checkpoint using validation scenes. Final testing is a separate
-`evaluate.py --split test --output outputs/final_test` invocation. Whole sequences
-are split before caching; provenance checks reject train/test overlap.
-[Recorded smoke results](docs/PANDASET_RESULTS.md) establish integration, not quality.
-
-See [v2 fixes and the gated verification protocol](docs/MEANFLOW_V2.md) for the
-implemented stability changes. The [Stage 1A one-window overfit check](docs/results/pandaset-v2-overfit/README.md)
-passed at 30.76 dB one-step PSNR. The subsequent [full pilot](docs/results/pandaset-v2-pilot-5000/README.md)
-passed numerical validation; visual quality remains insufficient for a public demo.
-
-## Scaling and resuming
-
-The selective fetcher accepts `--train-count`, `--val-count`, `--test-count`,
-`--frames` (default 80), or `--all` for every available scene. Hash assignments stay
-fixed. Set an explicit extraction budget up to `--max-gib 25` for a larger download.
-Run it on remote storage; archive/image sizes depend on the selected mirror.
-
-Both trainers ramp EMA decay with `min(target, (1+step)/(10+step))`. They preserve
-latest and best validation 1-NFE PSNR weights (`checkpoint/`, `checkpoint_best/`).
-Restart state uses safetensors plus an atomic, fingerprinted JSON manifest for raw
-weights, optimizer, scaler, EMA, RNG and sampler position; no pickle is loaded.
-Keep the same configuration, total-step schedule and cached data when resuming:
-
-```bash
-uv run --no-sync python train_cached_meanflow.py \
-  --resume outputs/real_train/checkpoint
-uv run --no-sync python train_style_lora.py --style comic \
-  --output outputs/adapters/comic --resume outputs/adapters/comic/checkpoint
-```
-
-`--stop-after N` safely checkpoints at step N without changing the planned schedule.
-CUDA training enables TF32 and pinned transfers. Decoder encode/decode batches all
-frames and uses CUDA FP16/cuDNN by default (or an explicit caller autocast dtype).
-DiT training remains BF16 where supported. `PretrainedTAESD(precise=True)`
-selects FP32 reference convolutions for strict tiled-equivalence checks. Tiled decode
-keeps its module-wise halos; an 8-latent full-decoder halo is not exact.
-
-## Style adapters
-
-Train a useful base before style adapters. Deterministic comic/cyberpunk teachers
-use real PandaSet target JPEGs and bidirectional optical-flow confidence to reduce
-flicker. They are a 2D temporal baseline, with no guarantee of 3D consistency or
-zero flicker. Style caches stay separate; original vision tokens and poses remain
-unchanged. Internal sanity grids compare reference, shader and TAESD round trip.
-
-```bash
-uv run --no-sync python prepare_style_cache.py \
-  --data outputs/real_dataset --output outputs/styles --style both
-uv run --no-sync python train_style_lora.py --style comic \
-  --output outputs/adapters/comic
-uv run --no-sync python train_style_lora.py --style cyberpunk \
-  --output outputs/adapters/cyberpunk
-uv run --no-sync python benchmark_styles.py
-```
-
-Style training defaults to rank 8 in blocks 0–3 and rank 16 in later self/cross
-attention and MLP projections, plus the output projection. Base weights, encoder
-and independent planner stay frozen. Use `--start-block 4` to omit early adapters. Training
-uses improved Mean-Flow with JVP, adapter EMA, 80% styled/20% real previous context,
-noise up to 0.25, effective batch 16 and 1,000 steps by default. Validation includes
-real-to-style switching and a 32-frame autoregressive rollout.
-
-Inference merges adapters into ordinary Linear weights and caches the selected
-configuration. Reality restores exact base weights; Hybrid combines 0.55 Comic +
-0.55 Cyberpunk at unit strength. The forward architecture stays unchanged; merging
-has a separately measured cost. Equal wall times and unchanged visual geometry
-are evaluation questions, not promises. The planner receives unchanged real tokens.
-
-After quality training and held-out review, render the **single real-data GIF**:
-
-```bash
-uv run --no-sync python render_style_demo.py
-```
-
-It writes an internal 32-frame comparison under `outputs/demo/`. Publish one GIF
-only after inspecting learned results. The README intentionally has no demo media
-until that evidence exists.
-
-## Optional elevated-view teacher
-
-`uv sync --extra realdata --extra teacher` installs the optional CUDA
-[gsplat renderer](https://docs.gsplat.studio/versions/1.5.3/apis/rasterization.html).
-Use a CUDA development image with `nvcc` and a C++ compiler for gsplat kernel
-building (the extra includes setuptools and Ninja). `prepare_chase_teacher.py` initializes a static 3DGS scene using calibrated SIFT
-triangulation from cameras, fits each sequence independently, and exports the
-existing elevated-camera manifest only after held-out reconstruction PSNR and
-chase-view alpha coverage pass configurable gates:
-
-```bash
-uv run --no-sync python prepare_chase_teacher.py --pandaset-root /path/to/pandaset \
-  --sequence 002 --output outputs/chase_targets
-```
-
-This is experimental: dynamic objects, occluded areas and unseen elevated surfaces
-may fail. Native timestamps are preserved; no 36 Hz observations are invented.
-Full real-scene teacher quality is not yet established. See [data details](docs/REAL_DATA.md).
-
-## Implementation and verification
-
-See the [implementation audit](docs/UPGRADE_REVIEW.md) and
-[architecture and style design](docs/IMPLEMENTATION.md). The shared frozen
-DINOv2-S/14 encoder produces 6×32 tokens with calibrated rays; the separate planner
-predicts 12 ego waypoints. Frozen TAESD provides full/halo-tiled decoding. Streaming
-uses immutable completed camera snapshots and timestamp-derived context ages.
-
-```bash
 uv run --no-sync pytest -q
-RUN_PRETRAINED=1 uv run --no-sync pytest -q -m pretrained
 node --check app/static/app.js
 ```
 
-Tests cover import geometry, native timing, scene separation, Mean-Flow gradients,
-LoRA JVP/freezing/merge/restore, planner isolation, temporal shaders, cache integrity,
-request validation and closed-loop switching. Fixtures are for software tests and
-are never presented as real-data model demonstrations.
+The normal suite uses software fixtures; downloaded-pretrained tests are opt-in. Tests that inspect a separately installed global Vast runner skip explicitly when that optional installation is absent. No dataset or model weights are bundled in Git.
 
-## Attribution
+The GPU showcase uses an **isolated pinned runtime**, not the root development environment: Torch 2.5.1, Triton 3.1.0, setuptools 75.8.0, the pinned Difix implementation and private verified validation caches/adapter. See [demo setup](scripts/demo_setup.sh), [CUDA compiler preflight](scripts/demo_compile_preflight.py), [showcase entry point](scripts/unrealityview_demo_job.sh), and the [protocol](docs/UNREALITYVIEW_DEMO_PROTOCOL.md). The shell entry point expects staged private inputs; it is not a ready-to-run public checkpoint download.
 
-PandaSet: Hesai Technology and Scale AI, [paper](https://arxiv.org/abs/2112.12610),
-[official devkit](https://github.com/scaleapi/pandaset-devkit).
-The selective downloader uses the unofficial
-[georghess/PandaSet mirror](https://huggingface.co/datasets/georghess/pandaset),
-which declares CC BY 4.0. Preserve original attribution when distributing derivatives.
-Pretrained models: [DINOv2-S](https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m)
-and [TAESD](https://huggingface.co/madebyollin/taesd). Their licenses and dataset terms
-apply separately from this repository's MIT code license.
+### Legacy Phase-1 code
+
+<details>
+<summary><strong>MeanFlow cockpit, cached training and style adapters</strong></summary>
+
+This independent path includes the six-camera encoder, temporal MeanFlow model, isolated waypoint planner and Style Studio. It does not run the v3 flying-view refiner.
+
+```bash
+uv run --no-sync python -m app.server
+```
+
+Open `http://127.0.0.1:8088`. An empty installation asks for imported real recordings. Server options include `--data`, `--checkpoint`, `--port`, `--lora-dir` and `--styles-data-dir`; it binds to localhost. Configure `UNREALITYVIEW_DATA`, `UNREALITYVIEW_CHECKPOINT`, `UNREALITYVIEW_LORA_DIR` and `UNREALITYVIEW_STYLES_DATA` for local assets.
+
+Legacy entry points: [data preparation](prepare_real_data.py), [cached MeanFlow training](train_cached_meanflow.py), [evaluation](evaluate.py), [style-cache preparation](prepare_style_cache.py), [style LoRA training](train_style_lora.py), [style benchmarking](benchmark_styles.py), and [legacy style demo](render_style_demo.py). Their experimental metrics and adapters are distinct from the current SD-Turbo showcase.
+
+Operational detail: [real data workflow](docs/REAL_DATA.md), [implementation](docs/IMPLEMENTATION.md), [upgrade audit](docs/UPGRADE_REVIEW.md), [MeanFlow v2](docs/MEANFLOW_V2.md), and [pipeline roadmap](docs/PIPELINE_ROADMAP.md). Keep large datasets, caches, weights and cloud profiles outside Git, preferably on remote durable storage.
+
+</details>
+
+## Experiment index
+
+Each row links preserved evidence, including negative results and setup failures. Numerical completion is not a visual-quality approval.
+
+| Track | Experiment / preserved report | Recorded outcome |
+| --- | --- | --- |
+| Current showcase | [v3 camera-only orbit + styles](docs/results/pandaset-unrealityview-demo-512-v3/README.md) | All media complete; CPU targets missed; compiled parity rejected |
+| Current showcase | [v3 initial setup failure](docs/results/pandaset-unrealityview-demo-512-v3/attempts/initial-setup-failure/README.md) | Missing setuptools; later [Colab CUDA smoke test](docs/results/pandaset-unrealityview-demo-512-v3/triton_colab_smoke.json) passed |
+| Current showcase | [v2](docs/results/pandaset-unrealityview-demo-512-v2/README.md) | All media complete; Triton unavailable for compilation |
+| Current showcase | [Initial showcase](docs/results/pandaset-unrealityview-demo-512/README.md) | Theme media returned; orbit stopped at a missing import |
+| Flying-view training | [Difix sharp recipe](docs/results/pandaset-difix-taesd-sharp-512/README.md) | 1,000 updates; visual override selected step 700; metrics regressed |
+| Flying-view training | [Difix resumed on Vast](docs/results/pandaset-difix-taesd-flying-512/vast-resume300/README.md) | 1,500 total updates; full 136-frame evaluation; best step 600 |
+| Flying-view training | [Difix Colab recovery](docs/results/pandaset-difix-taesd-flying-512/colab-partial-step300/README.md) | Verified step-300 recovery; incomplete remote run |
+| Flying-view training | [Difix pipeline parity diagnosis](docs/results/pandaset-difix-taesd-flying-512/parity-debug/README.md) | Exact target-latent parity in the diagnostic |
+| Flying-view training | [Initial Difix attempt](docs/results/pandaset-difix-taesd-flying-512/README.md) | Failed initial runtime/compatibility attempt; preserved |
+| Flying-view training | [PixArt-LCM / Hybrid P2.5 v2](docs/results/pandaset-hybrid-p25-flying-512-v2/README.md) | 3,000-update polishing pilot, compared with frozen v1 |
+| Flying-view training | [PixArt-LCM / Hybrid P2.5 v1](docs/results/pandaset-hybrid-p25-flying-512/README.md) | Completed 2,000-update residual-refiner pilot |
+| Offline teachers | [12-scene paired export](docs/results/pandaset-flying-teacher-12scenes/README.md) | All 12 caches verified; user visual approval recorded |
+| Geometry diagnostics | [Scene 040 two-timestamp FP16](docs/results/pandaset-explicit3d-040-2ts-fast/README.md) | Lower hole fraction; speed target not met |
+| Geometry diagnostics | [Scene 040 explicit 3D proof](docs/results/pandaset-explicit3d-040-proof/README.md) | Camera-only / LiDAR-anchored comparisons; holes remain |
+| Geometry diagnostics | [Scene 040 paired-pose refit](docs/results/chase-3dgs-040-v2-diagnostic/README.md) | Improved native-view score; pose-B cleanup candidate |
+| Geometry diagnostics | [Scene 040 Difix replacement](docs/results/chase-3dgs-040-difix/README.md) | All 80 frames returned; distorted cars / floaters remain |
+| Geometry diagnostics | [Scene 040 3DGS smoke](docs/results/chase-3dgs-040-smoke/README.md) | Reconstruction completed; novel-view visual review failed |
+| Geometry diagnostics | [Scene 040 native build](docs/results/chase-3dgs-040-build-check/README.md) | CUDA build passed; output-path failure before reconstruction |
+
+<details>
+<summary><strong>Earlier native-front and Phase-1 experiments</strong></summary>
+
+These tasks and validation protocols differ from the flying-view table above.
+
+| Track | Experiment / preserved report | Recorded outcome |
+| --- | --- | --- |
+| Native-front PixArt | [Stateless v2](docs/results/pandaset-p2-pixart-stateless-v2-2000/README.md) | Improved matched reconstruction; weak detail / temporal consistency remain |
+| Native-front PixArt | [Stateless v1](docs/results/pandaset-p2-pixart-stateless-2000/README.md) | Completed baseline; visible smoothing |
+| Phase-1 MeanFlow | [Arm E](docs/results/pandaset-v3-arme-5000/README.md) | More conditioning sensitivity; no quality improvement |
+| Phase-1 MeanFlow | [Blur diagnosis](docs/results/pandaset-v2-pilot-5000/diagnosis/README.md) | Saved checkpoint reproduced the frozen validation baseline |
+| Phase-1 MeanFlow | [Corrected 5,000-step pilot](docs/results/pandaset-v2-pilot-5000/README.md) | Numerical gate passed; visual quality insufficient |
+| Phase-1 MeanFlow | [Single-window overfit](docs/results/pandaset-v2-overfit/README.md) | Implementation/memorization check passed |
+| Phase-1 MeanFlow | [10×16 UVE ablation](docs/results/pandaset-v2-ablation-uve10x16/README.md) | Stopped at input parity; no trained ablation result |
+| Phase-1 MeanFlow | [Local UVE parity diagnosis](docs/results/pandaset-uve-parity-local/README.md) | Batching/precision did not explain the discrepancy |
+| Phase-1 MeanFlow | [Initial 5,000-step pilot](docs/results/pandaset-pilot-5000/README.md) | Completed with a negative quality result |
+
+</details>
+
+Verified per-scene export strips: [040](docs/results/pandaset-flying-teacher-12scenes/scenes/040/inspection.png), [006](docs/results/pandaset-flying-teacher-12scenes/scenes/006/inspection.png), [067](docs/results/pandaset-flying-teacher-12scenes/scenes/067/inspection.png), [047](docs/results/pandaset-flying-teacher-12scenes/scenes/047/inspection.png), [034](docs/results/pandaset-flying-teacher-12scenes/scenes/034/inspection.png), [011](docs/results/pandaset-flying-teacher-12scenes/scenes/011/inspection.png), [084](docs/results/pandaset-flying-teacher-12scenes/scenes/084/inspection.png), [073](docs/results/pandaset-flying-teacher-12scenes/scenes/073/inspection.png), [027](docs/results/pandaset-flying-teacher-12scenes/scenes/027/inspection.png), [024](docs/results/pandaset-flying-teacher-12scenes/scenes/024/inspection.png), [099](docs/results/pandaset-flying-teacher-12scenes/scenes/099/inspection.png), [074](docs/results/pandaset-flying-teacher-12scenes/scenes/074/inspection.png).
+
+## Attribution and licenses
+
+This repository's code is [MIT-licensed](LICENSE). Dataset, model and upstream reconstruction terms apply separately; the code license does not grant rights to all pretrained components or generated derivatives.
+
+| Source | Use and terms |
+| --- | --- |
+| [PandaSet · Hesai Technology / Scale AI](https://github.com/scaleapi/pandaset-devkit) | Real driving logs. The [download mirror](https://huggingface.co/datasets/georghess/pandaset) declares [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); preserve attribution and check the original dataset terms. [Dataset paper](https://arxiv.org/abs/2112.12610). |
+| [DriveStudio / OmniRe](https://github.com/ziyc/drivestudio) | Offline dynamic 3DGS implementation; its upstream license and dependencies apply. |
+| [NVIDIA Difix / Difix3D+](https://huggingface.co/nvidia/difix_ref) | Teacher cleanup and pretrained Reality base. The model card restricts use to research/development and non-commercial purposes; NVIDIA and linked upstream terms apply. |
+| [SD-Turbo · Stability AI](https://huggingface.co/stabilityai/sd-turbo) | Frozen theme model. See the [license pinned by this experiment](https://huggingface.co/stabilityai/sd-turbo/blob/b261bac6fd2cf515557d5d0707481eafa0485ec2/LICENSE.md), including use, distribution and attribution conditions. **Powered by Stability AI.** |
+| [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) | The pinned [Metric VKITTI Small model](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-VKITTI-Small) declares Apache-2.0; other model sizes have different terms. |
+| [TAESD · madebyollin](https://huggingface.co/madebyollin/taesd) | Frozen compact latent codec; MIT model card. |
+| [PixArt-LCM](https://huggingface.co/PixArt-alpha/PixArt-LCM-XL-2-1024-MS) | Pretrained backbone for earlier refiners; CreativeML Open RAIL++-M terms. |
+| [DINOv2-S/14](https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m) | Frozen encoder in the legacy Phase-1 path; consult its model card and upstream terms. |
+
+Model revisions and source hashes are pinned in [Difix contract](configs/difix_taesd_contract.json), [depth pins](configs/depth_metric_pins.json), [TAESD / PixArt pins](configs/pixart_stateless_pins.json), and [SD-Turbo pins](configs/sd_turbo_demo_pins.json).
