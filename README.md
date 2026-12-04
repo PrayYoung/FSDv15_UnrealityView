@@ -1,12 +1,12 @@
 # UnrealityView
 
-**A camera-only chase view of the real world—and imagined ones.**
+**Latency-first chase views, inspired by FSD. 3DGS teaches offline; cameras drive inference.**
 
-UnrealityView explores elevated flying chase-camera rendering (**Reality View**), zero-shot **±25° camera orbit**, and switchable **Comic, Cyberpunk, and Rocket-Alien** worlds on real San Francisco driving logs from **PandaSet**. LiDAR-assisted offline reconstruction supplies generated training targets; online inference uses cameras only, with **zero LiDAR**. Real-time end-to-end operation remains a goal, rather than a demonstrated system capability.
+UnrealityView is an **FSD-inspired, latency-first research prototype** for camera-only elevated chase-camera rendering (**Reality View**), zero-shot **±25° orbit**, and optional stylized worlds on real San Francisco driving logs from **PandaSet**. We put expensive scene reconstruction in offline teacher generation; online inference uses camera-depth reprojection and a shared one-step refiner, with **zero LiDAR and no scene-specific Gaussian model**. Real-time end-to-end operation remains a goal, rather than a demonstrated system capability.
 
 > **Research prototype, not a driving perception or control system.** Validation scenes **047 / 074** have been used for checkpoint selection. The **eight reserved PandaSet test scenes remain untouched**.
 
-[Showcase](#showcase) · [Architecture](#architecture) · [Results](#results) · [Limitations](#limitations-and-next-steps) · [Setup](#setup-and-tests) · [Experiment index](#experiment-index)
+[Showcase](#showcase) · [Latency-first design](#latency-first-design) · [Architecture](#architecture) · [Results](#results) · [Limitations](#limitations-and-next-steps) · [Setup](#setup-and-tests) · [Experiment index](#experiment-index)
 
 ## Showcase
 
@@ -45,6 +45,35 @@ Comic, Cyberpunk and Rocket-Alien currently add a frozen one-step SD-Turbo pass.
 </details>
 
 [Full v3 report](docs/results/pandaset-unrealityview-demo-512-v3/README.md) · [Visual findings and benchmark interpretation](docs/results/pandaset-unrealityview-demo-512-v3/ANALYSIS.md)
+
+## Latency-first design
+
+The inspiration is FSD's camera-centric, vehicle-centered experience: update the view as driving observations arrive, with latency treated as a design constraint. [Tesla's public AI overview](https://www.tesla.com/AI) provides context for that inspiration. UnrealityView is independently designed, has no Tesla affiliation, and makes no claim to reproduce FSD's proprietary architecture or driving capabilities.
+
+Our research question is whether **slow offline 3D reconstruction can teach a shared camera-conditioned renderer that is practical to run on incoming observations**. We train the Reality adapter across scenes; the online path needs camera images, calibration/poses and shared pretrained/adapted weights. It does not fit, load or update a scene-specific Gaussian reconstruction before producing a view. Quality on independently held-out new scenes remains unverified.
+
+| Design choice | How it controls online work | Current evidence / boundary |
+| --- | --- | --- |
+| **Keep 3DGS in the teacher pipeline** | Scene fitting and LiDAR-assisted supervision happen offline | The v3 camera-only runtime loads no Gaussian scene checkpoint; it still requires recorded calibration/poses |
+| **One-step refinement with TAESD** | One denoising step and a compact codec, with LoRA weights fused before rendering | Refiner + codec: 68.0 ms on the v3 host; this excludes the explicit frontend and reference preparation |
+| **Bounded causal history** | Reuse past depth in a nine-timestamp buffer; infer one new six-camera depth batch per tick | Complete proxy-based orbit frontend: 102.8 ms median wall time on v3 |
+| **Cache the ego overlay** | A fixed chase pose reuses a rendered RGBA sprite; moving viewpoints use fresh rasterization | 0.78 ms cached / 8.73 ms fresh CPU median on v3 |
+| **Make fantasy styling optional** | Reality avoids the additional SD-Turbo pass | Styling adds work; combined GPU path measured 125.5 ms on v3, versus 68.0 ms for Reality alone |
+
+Latency is a priority, with numerical and visual quality gates retained. We rejected a compilation/layout candidate when those changes exceeded the latent parity threshold; optimized FPS is not reported for a numerically rejected path. The GIF's **10 FPS is playback cadence**, not measured sensor-to-display throughput. Native image ingest, pose estimation, reference preparation and full streaming latency still need an end-to-end benchmark.
+
+### How this differs from related reconstruction projects
+
+The distinction is **what must exist at runtime** and **where scene-specific optimization happens**, rather than the mere presence of 3DGS somewhere in the project.
+
+| Project / approach | Representation and workflow | Relationship to UnrealityView |
+| --- | --- | --- |
+| [OmniRe / DriveStudio](https://ziyc.github.io/omnire/) | Reconstructs driving logs into dynamic Gaussian scene graphs, then renders/simulates the reconstructed scene | Our offline scene-reconstruction teacher; its scene-specific Gaussians are absent from our online path |
+| [Street Gaussians](https://arxiv.org/abs/2401.01339) | Optimizes foreground-vehicle and background Gaussian representations for scene rendering/editing | A reconstruction-oriented comparison; we instead test camera-depth reprojection with a shared image refiner at runtime |
+| [Difix3D+](https://research.nvidia.com/labs/toronto-ai/difix3d/) | Enhances renders from a 3D representation with single-step diffusion, both during reconstruction and online | A direct building block: we adapt Difix for camera-only projected inputs and a compact TAESD runtime, rather than claiming a new diffusion backbone |
+| **UnrealityView online path** | Predict depth → project current/past camera observations → shared one-step refinement → optional style / ego overlay | Targets responsive incoming-camera visualization without a fitted Gaussian scene at inference; geometric accuracy and generalization remain open |
+
+**3DGS itself is not inherently slow.** [OmniRe](https://ziyc.github.io/omnire/) reports real-time simulation after reconstruction, and [Street Gaussians](https://arxiv.org/abs/2401.01339) reports high rendering throughput after fitting. Gaussian representations also support feed-forward prediction, as demonstrated by [pixelSplat](https://arxiv.org/abs/2312.12337), so not every Gaussian method requires fitting each new scene. These are workflow comparisons, not matched hardware/quality speed rankings; we have not established that UnrealityView is faster or more accurate than those projects.
 
 ## Architecture
 
