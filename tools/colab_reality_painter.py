@@ -135,6 +135,11 @@ def run(path):
             match=re.search(r'Usage rate:\s*([0-9.]+)/hr',usage.stdout)
             if not match or float(match[1])<=0:raise RuntimeError('Cannot establish compute-unit lease')
             rate=float(match[1]);s['unit_rate_per_hour']=rate;lease=min(10800,.9*6./rate*3600)
+            probe=cli(['exec','-s',session,'-f',str(repo/'scripts/colab_reality_painter_resource.py'),'--timeout','120','--env',f'UV_EARLY_LEASE_SECONDS={lease+120}'],timeout=180)
+            if probe.returncode:raise RuntimeError('L4 resource/early-lease preflight failed:'+probe.stdout[-1000:])
+            resource=next((json.loads(line.split(' ',1)[1]) for line in probe.stdout.splitlines() if line.startswith('COLAB_RESOURCE_JSON ')),None)
+            if not resource:raise RuntimeError('Missing actual GPU resource receipt')
+            s['resource_preflight']=resource
             s['state']='uploading';save();print('COLAB_ALLOCATED',session,'L4',rate,'CU/hour;6CU ceiling',flush=True)
             for index,name in enumerate(bundle['parts']):
                 result=cli(['upload','-s',session,name,f'/content/uv-input-{index:03d}'],timeout=240)
