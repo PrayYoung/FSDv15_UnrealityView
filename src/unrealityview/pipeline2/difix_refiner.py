@@ -38,7 +38,7 @@ class CompatibleLoRA(nn.Module):
 class DifixRefiner(nn.Module):
     def __init__(self,unet,scheduler,prompt,rank=16,alpha=32):
         super().__init__();self.unet=unet.requires_grad_(False);self.scheduler=scheduler
-        self.register_buffer('prompt',prompt.detach()); self.current_masks=None
+        self.register_buffer('prompt',prompt.detach()); self.current_masks=None;self._view_count=2
         names=[n for n,m in unet.named_modules() if isinstance(m,nn.Linear) and any(n.endswith(s) for s in ('to_q','to_k','to_v','to_out.0','ff.net.0.proj','ff.net.2'))]
         if not names: raise ValueError('No UNet adapter targets')
         self.targets=names
@@ -51,7 +51,7 @@ class DifixRefiner(nn.Module):
     def _add_mask(self,module,args,out):
         if self.current_masks is None: return out
         delta=self.mask_embed(self.current_masks.float()).to(out.dtype)
-        return out+interleave(delta,torch.zeros_like(delta))
+        return out+(delta if self._view_count==1 else interleave(delta,torch.zeros_like(delta)))
     def joint_step(self,z, generator=None):
         # Match the oracle's materialized two-view prompt and scheduled tensor.
         # A broadcast (stride-zero) prompt can choose different BF16 CUDA kernels.
@@ -63,6 +63,13 @@ class DifixRefiner(nn.Module):
         self.current_masks=torch.cat((mask,observed),1)
         try: return self.joint_step(interleave(rough,reference))[::2]
         finally: self.current_masks=None
+    def forward_single_view(self,rough,mask,observed):
+        # The entry point imports stylizer before the custom loader patches attention.
+        from unrealityview.demo.stylizer import single_view_attention
+        self.current_masks=torch.cat((mask,observed),1);self._view_count=1
+        try:
+            with single_view_attention():return self.joint_step(rough)
+        finally:self.current_masks=None;self._view_count=2
     def adapter_state(self):
         return {n:p.detach().cpu().clone() for n,p in self.named_parameters() if p.requires_grad}
     @torch.no_grad()

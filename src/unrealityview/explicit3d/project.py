@@ -40,9 +40,28 @@ def rasterize(points, colors, target_pose, target_k, size, valid=None):
     return rgb.reshape(h,w,3),mask.reshape(h,w),nearest.reshape(h,w)
 
 
-def project(rgb, depth, intrinsics, camera_to_world, target_pose, target_k, size):
+def filter_flying_pixels(depth,max_log_diff=.12):
+    """Eligible pixels whose valid3x3log-depth neighborhood stays within threshold.
+
+    Returns a boolean mask, not repaired depth. Flat image edges are preserved;
+    invalid depths and neighborhoods touching them are rejected. Smooth ramps
+    below the local threshold can survive: this is not semantic segmentation.
+    """
+    if max_log_diff<=0:raise ValueError('Positive depth discontinuity threshold required')
+    shape=depth.shape
+    if len(shape)<2:raise ValueError('Depth needs spatial dimensions')
+    value=depth.float().reshape(-1,1,*shape[-2:]);valid=torch.isfinite(value)&(value>0)
+    logs=torch.where(valid,value.clamp_min(1e-6).log(),torch.inf)
+    maximum=F.max_pool2d(logs,3,1,1)
+    minimum=-F.max_pool2d(-torch.where(valid,logs,-torch.inf),3,1,1)
+    jump=torch.maximum(maximum-logs,logs-minimum)
+    return (valid&torch.isfinite(jump)&(jump<=max_log_diff)).reshape(shape)
+
+
+def project(rgb, depth, intrinsics, camera_to_world, target_pose, target_k, size, flying_pixel_max_log_diff=None):
     if rgb.shape!=(*depth.shape,3):raise ValueError('Expected C,H,W RGB/depth')
     valid=torch.isfinite(depth)&(depth>.05)&(depth<120)
+    if flying_pixel_max_log_diff is not None:valid&=filter_flying_pixels(depth,flying_pixel_max_log_diff)
     points=unproject(torch.where(valid,depth,torch.zeros_like(depth)),intrinsics,camera_to_world)
     return rasterize(points,rgb,target_pose,target_k,size,valid)
 
