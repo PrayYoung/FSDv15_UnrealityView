@@ -1,0 +1,40 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "precision": "BF16 diffusion/TAESD; FP16 DAv2",
+  "difix_taesd": {
+    "median_ms": 42.11000061035156,
+    "p95_ms": 42.15213165283203,
+    "batch_size": 1,
+    "warmup": 5,
+    "repeats": 20
+  },
+  "reality_depth_extract_and_map": {
+    "median_ms": 12.983871936798096,
+    "p95_ms": 12.999033641815185,
+    "batch_size": 1,
+    "warmup": 5,
+    "repeats": 20
+  },
+  "depth_lcm_taesd_4step": {
+    "median_ms": 202.54940795898438,
+    "p95_ms": 202.69940032958985,
+    "batch_size": 1,
+    "warmup": 5,
+    "repeats": 20
+  },
+  "depth_canny_lcm_taesd_4step": {
+    "median_ms": 258.7638702392578,
+    "p95_ms": 259.55970153808596,
+    "batch_size": 1,
+    "warmup": 5,
+    "repeats": 20
+  },
+  "depth_lcm_taesd_2step": {
+    "median_ms": 105.6358413696289,
+    "p95_ms": 106.52610130310059,
+    "batch_size": 1,
+    "warmup": 5,
+    "repeats": 20
+  },
+  "scope": "Warmed CUDA events; CN includes Tiny input encode + exact 4/2 updates + Tiny decode; excludes conditioning extraction, prompt/reference preparation, Canny CPU extraction, ego overlay, disk IO; no end-to-end FPS claim"
+}

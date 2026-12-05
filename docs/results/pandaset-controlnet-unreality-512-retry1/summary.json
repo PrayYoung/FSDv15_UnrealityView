@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "training_updates": 0,
+  "validation_frames": 136,
+  "styles_per_frame": 4,
+  "world_only_and_ego": true,
+  "total_seconds": 283.80556707899086,
+  "visual_review_required": true,
+  "geometry_lock_established": false,
+  "object_swaps_established": false
+}

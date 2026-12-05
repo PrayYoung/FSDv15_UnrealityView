@@ -1,0 +1,92 @@
+{
+  "files": {
+    "calibration.json": {
+      "bytes": 11420,
+      "sha256": "c4ea572a564c8157aa40869eb3c77362f194ef71feafec84b87f66fb009c090a"
+    },
+    "calibration_047.png": {
+      "bytes": 5261751,
+      "sha256": "34bf30d9ee4c8558a07ced6c74e1f5cded968eb293c049faa02bee1e9a3956ba"
+    },
+    "calibration_074.png": {
+      "bytes": 3891917,
+      "sha256": "66dc6c2895cc94933b27d064bd4b0d0ec3894e9dbefacccfd4169a2ea4468aeb"
+    },
+    "canny_condition_047.png": {
+      "bytes": 9568,
+      "sha256": "ad532ea1f2d6f5d77e20172b97d24675d5653740008949d9ad04784ec718c1ec"
+    },
+    "canny_condition_074.png": {
+      "bytes": 2579,
+      "sha256": "473b8ef1859eb6505d8fed3b582422cdf95e186bd1e70ac6a977132d77590f93"
+    },
+    "depth_condition_047.png": {
+      "bytes": 34111,
+      "sha256": "6f5f1d3c4ad9f7aab84f3f2d0d117b3cf621d6d3ce8de3a55cb77cb2e2ab78b7"
+    },
+    "depth_condition_074.png": {
+      "bytes": 40293,
+      "sha256": "232dc0b7b20db8a0f6828ee742247fd13cd44b60ae4fa6b3d4502132c685847d"
+    },
+    "hero_047_wild_4styles.png": {
+      "bytes": 932049,
+      "sha256": "3fd7cc860f2bed31800bbbfef2dac746573aa6431fb052cf71947d2476c238fe"
+    },
+    "hero_047_wild_4styles_ego.png": {
+      "bytes": 905107,
+      "sha256": "1b70b4f6a92b3d31c161d43188da55b7b7b76b00c1e5d7e7dbe22f0845c719f2"
+    },
+    "hero_074_wild_4styles.png": {
+      "bytes": 723410,
+      "sha256": "881aac47e8aa0b3337db6f95f8634f3068bed60569e1574797a494e63128058e"
+    },
+    "hero_074_wild_4styles_ego.png": {
+      "bytes": 710569,
+      "sha256": "b30d4ff67807b025a07afb205907809c639ab51fc0292330137e3a764c728421"
+    },
+    "latency_benchmark.json": {
+      "bytes": 1125,
+      "sha256": "8bf98b69356fd2f98b1b88d15faa14538817a189a3d352011d91cd031cf329bc"
+    },
+    "progress.json": {
+      "bytes": 62,
+      "sha256": "0c1c1f3b08a5e4ce8678ac60709a49e128bc9914b015bd4321409407de37c45a"
+    },
+    "run_config.json": {
+      "bytes": 6544,
+      "sha256": "2e843ba780e16bb2566f06cfa0c6681f5346ada00ecb57cabf9903e1fd712e43"
+    },
+    "summary.json": {
+      "bytes": 284,
+      "sha256": "5307f9234e0ae73ddfe59cac1f2832335ee0bd73fd56666c6b5a8a59e74ad16d"
+    },
+    "temporal_metrics.json": {
+      "bytes": 1627,
+      "sha256": "0fc1e95ba3ea646d8bc1110b6883e6c613495461601ff0c8ab491c3d91c6608f"
+    },
+    "timestep_receipt.json": {
+      "bytes": 11619,
+      "sha256": "a7f3260b7d78a0848ba807b645e83780234382f5ef62214bcb402767a95ea880"
+    },
+    "two_vs_four_steps.png": {
+      "bytes": 706258,
+      "sha256": "6aaabb7a802f8a518131e85ef3de0211e541b80f3153cf592eb61b29eccaf4a8"
+    },
+    "unreality_047_wild_4styles.gif": {
+      "bytes": 23450403,
+      "sha256": "d46c351fa7305002ef32185dbdf976630c98ea326d292f333be52d4b3882ffa0"
+    },
+    "unreality_047_wild_4styles_ego.gif": {
+      "bytes": 22827967,
+      "sha256": "435b358c03dde414435f96f230df925401ee10bc1247dc4b698b8930178a5913"
+    },
+    "unreality_074_wild_4styles.gif": {
+      "bytes": 19244215,
+      "sha256": "4646112fe588bf395c0cbb50c1c87c345acea37b03ce1d87509c7f727e214f17"
+    },
+    "unreality_074_wild_4styles_ego.gif": {
+      "bytes": 19113938,
+      "sha256": "2b68192e0d2a1f12ef51e12a34b397ae36c6c7db2f243547aea749b0b1dfdae6"
+    }
+  }
+}
