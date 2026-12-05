@@ -22,6 +22,8 @@ SPECS = {
         output='outputs/orbit_geometry_return', job='scripts/orbit_geometry_job.sh', cap=.60),
     'controlnet': dict(result='docs/results/pandaset-controlnet-unreality-512',
         output='outputs/controlnet_unreality_return', job='scripts/controlnet_unreality_job.sh', cap=.80),
+    'controlnet_retry1': dict(result='docs/results/pandaset-controlnet-unreality-512-retry1',
+        output='outputs/controlnet_unreality_return', job='scripts/controlnet_unreality_job.sh', cap=.80),
 }
 
 
@@ -119,7 +121,7 @@ def publish(state, verification):
             'Inspect jets/saucers, traffic placement, night lane lines and temporal flicker before deciding whether to train or scale. Metrics relative to Reality do not establish correct object swaps.']
     lines += ['','## Models and terms','',
         '[Difix research/non-commercial model terms](https://huggingface.co/nvidia/difix_ref) · [TAESD model card](https://huggingface.co/madebyollin/taesd) · [Metric Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-VKITTI-Small).','']
-    if state['kind']=='controlnet':
+    if state['kind'].startswith('controlnet'):
         lines += ['[SD1.5 model card and CreativeML OpenRAIL-M terms](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) · [LCM-LoRA model card](https://huggingface.co/latent-consistency/lcm-lora-sdv1-5) · [Depth ControlNet](https://huggingface.co/lllyasviel/control_v11f1p_sd15_depth) · [Canny ControlNet](https://huggingface.co/lllyasviel/control_v11p_sd15_canny). Base/LoRA/ControlNet lineage and file hashes are frozen in configs/controlnet_unreality_pins.json. This is a research visualization, not a driving-control system.','']
     lines += ['[Frozen protocol](../../ORBIT_CONTROLNET_PROTOCOL.md)','']
     (out/'README.md').write_text('\n'.join(lines))

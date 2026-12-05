@@ -55,3 +55,7 @@ Canonical `vast-run` owns provisioning, SSH readiness, cost watchdog, sealed art
 Upload only tracked runtime code/configs, **90,985,832 bytes** of validation caches and **24,530,672 bytes** of the selected adapter per rental (about110.2MiB plus source). No train/test cache upload. Retrieve only media, small JSON receipts and runner logs; no checkpoints, model caches, archive re-download or native data. Hash-protect all prior `docs/results/*` and publish each trial into its new directory only.
 
 Before accepting findings, review confounding factors separately: proxy resolution, monocular-depth error, changed V1 attention, per-frame conditioning normalization, CPU/GPU timing scope and overlays. A person must inspect the rendered evidence before choosing a scientific winner. Automated reports remain marked visual-review-required.
+
+### Authorized ControlNet infrastructure retry
+
+The first ControlNet submission failed before rental creation because its selected offer disappeared (`no_such_ask`). It incurred $0 and produced no workload results. The user authorized a fresh submission on December 5, 2026. Preserve that receipt and all geometry results. The retry retains the identical inference design, $0.80 attempt cap and $0.30/hour ceiling, and publishes separately to `docs/results/pandaset-controlnet-unreality-512-retry1/`. No geometry rerun is included.
