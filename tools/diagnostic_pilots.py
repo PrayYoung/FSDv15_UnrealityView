@@ -6,7 +6,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -181,8 +180,6 @@ def main():
         if len(a.states)!=2:raise ValueError('Provide geometry then ControlNet state paths')
         for kind,path in zip(SPECS,a.states):stage(Path.cwd(),kind,path)
         return
-    if sys.platform=='darwin' and shutil.which('caffeinate'):
-        subprocess.Popen(['caffeinate','-i','-w',str(os.getpid())],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     for path in a.states:
         if not run(path):
             print('STOP: incomplete engineering trial; next rental withheld to avoid repeating a shared setup failure',flush=True)
