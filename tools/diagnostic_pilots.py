@@ -136,7 +136,18 @@ def run(path):
         if s['state']!='ready' or s.get('run_id'):raise ValueError('Paid attempt already consumed or not ready')
         if any(s.get(key)!=value for key,value in SPECS[s['kind']].items()):
             raise ValueError('Trial destination, command or authorized cap changed')
-        def save():s['last_updated_at']=datetime.now(timezone.utc).isoformat();atomic_json(path,s)
+        def save():
+            s['last_updated_at']=datetime.now(timezone.utc).isoformat();atomic_json(path,s)
+            research_path=Path(s['repo_root'])/'.private/RESEARCH_STATE.json'
+            if research_path.exists():
+                research=json.loads(research_path.read_text())
+                research['project']['updated_at']=s['last_updated_at']
+                research['active_experiment']=dict(id=s['kind']+'-pilot',
+                    purpose='Frozen inference-only orbit/ControlNet protocol',
+                    design='docs/ORBIT_CONTROLNET_PROTOCOL.md',backend='vast',
+                    state=('completed' if s['state']=='complete' else 'failed' if s['state'] in ('needs_review','stopped') else 'submitted'),
+                    job_ref=s.get('run_id'),output_ref=s['result'],last_checked_at=s['last_updated_at'])
+                atomic_json(research_path,research)
         s.update(state='launching',controller_pid=os.getpid());save()
         try:
             argv=['vast-run','run','--project-root',s['staging_root'],'--gpu-model','RTX 3090','--min-reliability','.99','--min-cuda-version','12.4','--preferred-price','.20','--max-price','.30','--disk-gb','50','--max-infra-retries','0','--max-cost-usd',str(s['cap']),'--remote-setup-command-file','scripts/demo_setup.sh','--sync-path',s['output'],'--command-file',s['job'],'--discard-snapshot-after-upload']
