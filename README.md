@@ -172,6 +172,8 @@ The earlier scene-040 input-392 diagnostic measured **72.28 ms GPU-resident proc
 
 The [frozen orbit/ControlNet protocol](docs/ORBIT_CONTROLNET_PROTOCOL.md) defines the next two inference-only validation pilots: geometry/reference decomposition and depth-controlled Comic/Jets/Alien styling. Their implementation is prepared; this protocol is not a new results claim. Existing demonstrations still use SD-Turbo until the new evidence is reviewed.
 
+The subsequent [Reality v4 and painter-LoRA protocol](docs/REALITY_V4_PAINTER_PROTOCOL.md) specifies a Colab L4 benchmark and two single-pass painting adapters. It records the newly requested RGB compile gate separately from earlier latent failures, and treats structure preservation and matched latency as hypotheses awaiting results.
+
 - **Geometry:** adjacent-car grazing-angle depth distortion remains in scene 047. The history filter cannot repair live-frame depth, unseen surfaces or refiner hallucinations. Next: separate live-only projection, filtered history and learned refinement in a controlled diagnosis.
 - **Style fidelity:** one-step SD-Turbo still changes cars, lane markings and lights. Fixed noise does not guarantee zero hallucinated vehicles or flicker. Single-pass style LoRAs are a planned replacement, not the models behind these demos.
 - **Ego presentation:** the procedural mesh uses an assumed pose and painter-sorted approximation, without verified physical scene occlusion. Faster rendering does not establish geometric accuracy.

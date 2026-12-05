@@ -106,7 +106,7 @@ def main():
         rows = [[] for _ in range(5)]; ablation = [[] for _ in range(3)]
         for yaw in (-25, -12, 0, 12, 25):
             atomic_json(out / 'progress.json', dict(stage='decomposition', scene=identity, yaw=yaw))
-            variants = [front.render(43, yaw, history=False), front.render(43, yaw),
+            variants = [front.render(43, yaw, history=False, flying_pixel_max_log_diff=None), front.render(43, yaw, flying_pixel_max_log_diff=None),
                         front.render(43, yaw, flying_pixel_max_log_diff=.12)]
             cam = variants[-1][3]
             ego = ego_pose(data['camera_to_world'][43, 0].numpy())

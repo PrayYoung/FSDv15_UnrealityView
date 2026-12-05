@@ -62,7 +62,7 @@ class OrbitFrontend:
         k=self.data['camera_intrinsics'][index].cuda().float();poses=self.data['camera_to_world'][index].cuda().float();aligned,_,_=align_camera_scales(depth,k,poses)
         self.history[index]=(rgb,aligned,k,poses);torch.cuda.synchronize();self.timings.append((time.perf_counter()-started)*1000)
     @torch.no_grad()
-    def render(self,index,yaw,history=True,flying_pixel_max_log_diff=None):
+    def render(self,index,yaw,history=True,flying_pixel_max_log_diff=.12):
         for j in range(max(0,index-8) if history else index,index+1):self.prepare(j)
         front=self.data['camera_to_world'][index,0].numpy();ego=ego_pose(front);base=np.linalg.inv(ego)@self.data['target_to_world'][index].numpy();local=orbit_camera(base,float(yaw));target=torch.as_tensor(ego@local,device='cuda',dtype=torch.float32);k=self.data['target_intrinsics'][index].cuda().float()
         rough,observed,depth=project(*self.history[index],target,k,(512,320),flying_pixel_max_log_diff)
