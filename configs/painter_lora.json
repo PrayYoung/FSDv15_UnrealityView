@@ -1,0 +1,23 @@
+{
+  "steps_per_style": 600,
+  "styles": ["vangogh", "ukiyoe"],
+  "rank": 16,
+  "alpha": 32,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "learning_rate": 0.00015,
+  "minimum_learning_rate": 0.000015,
+  "warmup_steps": 60,
+  "ema_decay": 0.992,
+  "validation_steps": [200, 400, 600],
+  "hole_augmentation_probability": 0.30,
+  "reference_dropout_probability": 0.15,
+  "gradient_clip": 1.0,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "preflight_updates_excluded": 3,
+  "unit_ceiling": 6.0,
+  "maximum_session_seconds": 10800,
+  "active_rows": [6, 313],
+  "target_disclosure": "Cached Branch-A targets are generated 3DGS/Difix teachers, not real novel-view photographs; content/light constraints do not guarantee semantic truthfulness."
+}

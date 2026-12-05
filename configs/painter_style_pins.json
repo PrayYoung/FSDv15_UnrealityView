@@ -1,0 +1,30 @@
+{
+  "vangogh": {
+    "artist": "Vincent van Gogh",
+    "title": "The Starry Night",
+    "date": "1889",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/VanGogh-starry_night_ballance1.jpg",
+    "source_sha256": "67440cdd27bdd147414c979014f38e8e0429c2e4748d696e0e8c04160b29945a",
+    "source_bytes": 1933764,
+    "resized_file": "configs/painter_references/vangogh.png",
+    "resized_sha256": "6d0e196bc2f467743480510918602be040223ef66fb71aafcc085b30975abfe9",
+    "resized_bytes": 376647,
+    "resize": "RGB LANCZOS stretch to512x320, no crop",
+    "rights": "Public domain artwork; faithful2D reproduction, Commons PD-Art designation; see file page"
+  },
+  "ukiyoe": {
+    "artist": "Katsushika Hokusai",
+    "title": "The Great Wave off Kanagawa",
+    "date": "1830\u20131832",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa.jpg/1280px-Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa.jpg",
+    "source_sha256": "4a04c80a7da5187853f78f3ead0e19f8a5fb079c6bf1b15659f0773e75a16a28",
+    "source_bytes": 466395,
+    "resized_file": "configs/painter_references/ukiyoe.png",
+    "resized_sha256": "27ecfe1965d82c8e7fd69ec22a836de7f87015307bb289f785ce57f6d0a03142",
+    "resized_bytes": 354019,
+    "resize": "RGB LANCZOS stretch to512x320, no crop",
+    "rights": "Public domain artwork; faithful2D reproduction, Commons PD-Art designation; see file page"
+  }
+}
