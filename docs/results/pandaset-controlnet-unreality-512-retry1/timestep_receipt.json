@@ -1,0 +1,600 @@
+{
+  "probes": [
+    {
+      "steps": 2,
+      "strength": 0.85,
+      "timesteps": [
+        839,
+        419
+      ]
+    },
+    {
+      "steps": 4,
+      "strength": 0.85,
+      "timesteps": [
+        839,
+        639,
+        419,
+        219
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.65,
+      "depth_scale": 0.7,
+      "canny_scale": 0.3,
+      "seed": 917,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.1297885924577713
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.65,
+      "depth_scale": 0.9,
+      "canny_scale": 0.3,
+      "seed": 917,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.13223090767860413
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.8,
+      "depth_scale": 0.7,
+      "canny_scale": 0.3,
+      "seed": 917,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.18219175934791565
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.8,
+      "depth_scale": 0.9,
+      "canny_scale": 0.3,
+      "seed": 917,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.17860978841781616
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.92,
+      "depth_scale": 0.7,
+      "canny_scale": 0.3,
+      "seed": 917,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.18324781954288483
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.92,
+      "depth_scale": 0.9,
+      "canny_scale": 0.3,
+      "seed": 917,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.20497266948223114
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.65,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.14026856422424316
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.65,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.13650593161582947
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.8,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.1772189885377884
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.8,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.16020837426185608
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.92,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.22060886025428772
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.92,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.21221497654914856
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.65,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.1391524225473404
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.65,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.1393599808216095
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.8,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.1730707287788391
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.8,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.16887249052524567
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.92,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.21756617724895477
+    },
+    {
+      "scene": "047",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.92,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 917,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.20624852180480957
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.65,
+      "depth_scale": 0.7,
+      "canny_scale": 0.3,
+      "seed": 918,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.1080305427312851
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.65,
+      "depth_scale": 0.9,
+      "canny_scale": 0.3,
+      "seed": 918,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.10682890564203262
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.8,
+      "depth_scale": 0.7,
+      "canny_scale": 0.3,
+      "seed": 918,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.17752616107463837
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.8,
+      "depth_scale": 0.9,
+      "canny_scale": 0.3,
+      "seed": 918,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.18823149800300598
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.92,
+      "depth_scale": 0.7,
+      "canny_scale": 0.3,
+      "seed": 918,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.15766151249408722
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "comic",
+      "strength": 0.92,
+      "depth_scale": 0.9,
+      "canny_scale": 0.3,
+      "seed": 918,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.16057249903678894
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.65,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.09397850185632706
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.65,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.09224370867013931
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.8,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.14364098012447357
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.8,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.1278344839811325
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.92,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.15691325068473816
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "jets",
+      "strength": 0.92,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.145393505692482
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.65,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.08468353003263474
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.65,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        639,
+        479,
+        319,
+        159
+      ],
+      "active_rgb_l1_vs_reality": 0.08918951451778412
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.8,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.11876540631055832
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.8,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        799,
+        599,
+        399,
+        199
+      ],
+      "active_rgb_l1_vs_reality": 0.12837354838848114
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.92,
+      "depth_scale": 0.7,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.14191199839115143
+    },
+    {
+      "scene": "074",
+      "frame": 55,
+      "theme": "alien",
+      "strength": 0.92,
+      "depth_scale": 0.9,
+      "canny_scale": null,
+      "seed": 918,
+      "actual_timesteps": [
+        919,
+        699,
+        459,
+        239
+      ],
+      "active_rgb_l1_vs_reality": 0.14758768677711487
+    }
+  ]
+}

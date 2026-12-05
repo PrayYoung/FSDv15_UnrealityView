@@ -1,0 +1,59 @@
+{
+  "scenes": [
+    {
+      "scene": "047",
+      "frames": 68,
+      "seed": 917,
+      "temporal": {
+        "reality": {
+          "frame_delta_l1": 0.040186114609241486,
+          "motion_residual_l1": 0.0,
+          "consecutive_frames": 68
+        },
+        "comic": {
+          "frame_delta_l1": 0.1467357873916626,
+          "motion_residual_l1": 0.14998596906661987,
+          "consecutive_frames": 68
+        },
+        "jets": {
+          "frame_delta_l1": 0.1278267651796341,
+          "motion_residual_l1": 0.13701623678207397,
+          "consecutive_frames": 68
+        },
+        "alien": {
+          "frame_delta_l1": 0.11339622735977173,
+          "motion_residual_l1": 0.12364709377288818,
+          "consecutive_frames": 68
+        }
+      }
+    },
+    {
+      "scene": "074",
+      "frames": 68,
+      "seed": 918,
+      "temporal": {
+        "reality": {
+          "frame_delta_l1": 0.016939198598265648,
+          "motion_residual_l1": 0.0,
+          "consecutive_frames": 68
+        },
+        "comic": {
+          "frame_delta_l1": 0.08867092430591583,
+          "motion_residual_l1": 0.09116491675376892,
+          "consecutive_frames": 68
+        },
+        "jets": {
+          "frame_delta_l1": 0.11912918090820312,
+          "motion_residual_l1": 0.12163759022951126,
+          "consecutive_frames": 68
+        },
+        "alien": {
+          "frame_delta_l1": 0.11266489326953888,
+          "motion_residual_l1": 0.11529957503080368,
+          "consecutive_frames": 68
+        }
+      }
+    }
+  ],
+  "reference": "Generated Reality active crop; not GT, fixed seed is not a no-flicker guarantee"
+}
