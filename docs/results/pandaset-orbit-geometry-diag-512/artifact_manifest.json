@@ -1,0 +1,48 @@
+{
+  "files": {
+    "compile_isolation.json": {
+      "bytes": 746,
+      "sha256": "651ff6c35e72d1cebc0dc4a03c58dddedf005f0cef073af18a493f7da6a4b8e8"
+    },
+    "diagnostic_metrics.json": {
+      "bytes": 25691,
+      "sha256": "f90b6708dedbca0e683cccd25b016ead82f107cf47bff0d4f08e39e65477f2d8"
+    },
+    "orbit_047_improved.gif": {
+      "bytes": 8413108,
+      "sha256": "9127586266909be61ef7922709f6df8eb101d10a45039d2602eccf5bfb1be291"
+    },
+    "orbit_074_night_orbit.gif": {
+      "bytes": 7249138,
+      "sha256": "5716aeee201b808ccbc242fd0aa8bcd4e9537256af49ff7040e1b9fdaa26bc6f"
+    },
+    "orbit_decomp_047.png": {
+      "bytes": 6807166,
+      "sha256": "ed737b22efb31e12e9d1fbf9391ab50227d0ef260e8f0235587f719d7405feb7"
+    },
+    "orbit_decomp_074.png": {
+      "bytes": 5484115,
+      "sha256": "1eb1968f0e0a6d48c9c13c441d68920e29d89de529db00c4ae762e5f222a4627"
+    },
+    "progress.json": {
+      "bytes": 53,
+      "sha256": "8fe259b47b0ac01f9cbbcc408430766f597d7270ea9ee7cae6b7590f5f3a6b02"
+    },
+    "ref_ablation_047.png": {
+      "bytes": 3755377,
+      "sha256": "61d5746606a2cf8d1e21f3db17a593df94ccd4f22aca2c55fddeb332245e1778"
+    },
+    "ref_ablation_074.png": {
+      "bytes": 2817551,
+      "sha256": "9a7ddd83cf1f0c1538b2331aae33687812b427be7254ef39164ff074f2ce1df9"
+    },
+    "run_config.json": {
+      "bytes": 1314,
+      "sha256": "28b7ef11dac630e6d8a0e06a54396f495a0984c9f700d74033fe61727ce7bfef"
+    },
+    "summary.json": {
+      "bytes": 177,
+      "sha256": "ff6b3472aea0ad7bae19546be24652e47fd9bccdc84e4767244e019e65477d4d"
+    }
+  }
+}
