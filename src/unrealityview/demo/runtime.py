@@ -72,4 +72,6 @@ def refine(model, codec, raw, mask, observed, reference=None):
         rgb = decoded_rgb_for_loss(codec.decode(z)).float().clamp(0, 1)
     if not torch.isfinite(rgb).all():
         raise ValueError('Nonfinite inference output')
+    rgb[:, :, :6] = 0
+    rgb[:, :, 313:] = 0
     return z, rgb
