@@ -1,0 +1,22 @@
+{
+  "latent_maxabs_threshold": 0.01,
+  "strict_less_than": true,
+  "scope": "encoder + fused Difix; decoded RGB also includes decoder",
+  "variants": {
+    "channels_last_only": {
+      "passed": false,
+      "max_abs_latent_difference": 0.28125,
+      "decoded_rgb_l1": 0.002897382015362382,
+      "decoded_rgb_psnr_db": 45.03558060538707,
+      "reason": "Unchanged strict latent parity gate failed; path not approved"
+    },
+    "compile_only": {
+      "passed": false,
+      "max_abs_latent_difference": 0.1954345703125,
+      "decoded_rgb_l1": 0.0032530149910598993,
+      "decoded_rgb_psnr_db": 44.17974940060732,
+      "reason": "Unchanged strict latent parity gate failed; path not approved"
+    }
+  },
+  "compile_timeout_seconds": 360
+}

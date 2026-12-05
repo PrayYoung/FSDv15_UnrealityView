@@ -1,0 +1,21 @@
+{
+  "run_id": "vast-20261205T055152Z-42267-8197ed",
+  "source_commit": "e2103a8d764d92e1f6e77c1933bfac3b39724ad4",
+  "classification": "SUCCESS",
+  "approx_cost_usd": 0.0585,
+  "destroyed_verified": true,
+  "cap": 0.6,
+  "checkpoint_selection": {
+    "source_result_commit": "77b3a6a",
+    "step": 700,
+    "adapter_sha256": "8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8",
+    "adapter_bytes": 24530672,
+    "visual_review_basis": "User-selected sharp step700 EMA; earlier PSNR/VGG regression remains disclosed"
+  },
+  "verification": {
+    "complete": true,
+    "classification": "SUCCESS",
+    "media_verified": true,
+    "visual_review_required": true
+  }
+}

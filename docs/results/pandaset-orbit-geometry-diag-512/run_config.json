@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "source_result_commit": "77b3a6a",
+    "step": 700,
+    "adapter_sha256": "8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8",
+    "adapter_bytes": 24530672,
+    "visual_review_basis": "User-selected sharp step700 EMA; earlier PSNR/VGG regression remains disclosed"
+  },
+  "depth": {
+    "source": {
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2.git",
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf"
+    },
+    "model": {
+      "repo": "depth-anything/Depth-Anything-V2-Metric-VKITTI-Small",
+      "revision": "c725b8589bdf6ab04072cab74c0467830db80d6d",
+      "filename": "depth_anything_v2_metric_vkitti_vits.pth",
+      "sha256": "9203e538d35255c90dda4b7fedb47ff33fe725497bcca3b1e53b3a65ee63f0cb"
+    },
+    "encoder": "vits",
+    "max_depth": 80,
+    "input_size": 518
+  },
+  "validation": [
+    "047",
+    "074"
+  ],
+  "native_archive_download": false,
+  "reserved_test_access": false,
+  "training_updates": 0,
+  "flying_pixel_max_log_diff": 0.12,
+  "stencil": "3x3",
+  "history": "v3 causal 9 timestamps; ground/distant past mask",
+  "common_postprocess": "one pinhole close; active rows 6:313",
+  "reference": "max optical-axis cosine, including all 6 cameras",
+  "no_reference": "true V1 with ordinary attention; mask adapter retained"
+}
