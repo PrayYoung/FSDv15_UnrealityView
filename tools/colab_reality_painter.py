@@ -40,7 +40,32 @@ def extract(archive,directory):
             p=Path(member.name)
             if p.is_absolute() or '..' in p.parts or p.parts[0]!='reality_painter_return' or not (member.isfile() or member.isdir()):raise ValueError('Unsafe return archive')
             source.extract(member,directory,filter='data')
-    root=directory/'reality_painter_return';validate_return(root);return root
+    root=directory/'reality_painter_return';validate_campaign_return(root);return root
+
+
+def validate_campaign_return(root):
+    """Accept the original nested-seal omission only with child verification.
+
+    The first worker excluded every file named artifact_manifest.json from its
+    parent manifest. Keep that original evidence intact; permit only the two
+    known child manifests and independently validate their complete file sets.
+    """
+    from tools.remote_runner.artifact_sync import ArtifactError
+    try:
+        validate_return(root)
+        return dict(legacy_nested_seal=False)
+    except ArtifactError as error:
+        if str(error)!='Artifact manifest file set mismatch':raise
+        manifest=root/'artifact_manifest.json';expected=json.loads(manifest.read_text())['files']
+        actual={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p!=manifest}
+        allowed={'reality_v4/artifact_manifest.json','painter/artifact_manifest.json'}
+        if set(expected)-actual or actual-set(expected)!=allowed:raise
+        for name,record in expected.items():
+            p=root/name
+            if p.stat().st_size!=record['bytes'] or sha(p)!=record['sha256']:raise ArtifactError('Artifact checksum mismatch:'+name)
+        for child in ('reality_v4','painter'):validate_return(root/child)
+        return dict(legacy_nested_seal=True,all_payload_hashes_verified=True,both_child_manifests_verified=True,
+                    exception='Original parent omitted only the two known child manifest files; original manifests preserved unchanged')
 
 
 def check_gif(path,size):

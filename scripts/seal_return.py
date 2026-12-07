@@ -11,7 +11,7 @@ def seal(root):
     for path in sorted(root.rglob('*')):
         if path.is_symlink():
             raise ValueError('Artifact symlinks are not supported')
-        if path.is_file() and path.name != 'artifact_manifest.json':
+        if path.is_file() and path != root / 'artifact_manifest.json':
             files[path.relative_to(root).as_posix()] = dict(bytes=path.stat().st_size,
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     if not files:
