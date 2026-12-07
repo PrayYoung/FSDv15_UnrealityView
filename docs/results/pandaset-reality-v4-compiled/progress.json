@@ -1,0 +1,4 @@
+{
+  "stage": "benchmark",
+  "variant": "compile_plus_channels_last"
+}

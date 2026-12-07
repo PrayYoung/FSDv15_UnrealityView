@@ -1,0 +1,14 @@
+{
+  "session": "uv-reality-painter-1205-170050",
+  "source_commit": "8342fa858973e01c84f12ce8afaab5415a89b923",
+  "classification": "SUCCESS",
+  "gpu": "L4",
+  "unit_rate_per_hour": 2.73,
+  "unit_ceiling": 6.0,
+  "released_verified": true,
+  "returned_bytes": 221623955,
+  "verification": {
+    "complete": true,
+    "visual_review_required": true
+  }
+}

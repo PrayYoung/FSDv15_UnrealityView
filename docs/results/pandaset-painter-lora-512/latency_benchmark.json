@@ -1,0 +1,42 @@
+{
+  "gpu": "NVIDIA L4",
+  "precision": "BF16",
+  "variants": {
+    "reality": {
+      "median_ms": 64.20223999023438,
+      "p95_ms": 65.39146003723145,
+      "batch_size": 1,
+      "warmup": 5,
+      "repeats": 20
+    },
+    "vangogh": {
+      "median_ms": 64.59033584594727,
+      "p95_ms": 65.67885055541993,
+      "batch_size": 1,
+      "warmup": 5,
+      "repeats": 20
+    },
+    "ukiyoe": {
+      "median_ms": 64.57753372192383,
+      "p95_ms": 65.46974601745606,
+      "batch_size": 1,
+      "warmup": 5,
+      "repeats": 20
+    }
+  },
+  "merge_ms": {
+    "vangogh": 33.06402399994113,
+    "ukiyoe": 33.820896000179346
+  },
+  "fusion": {
+    "vangogh": {
+      "latent_max_abs": 0.13671875,
+      "latent_mean_abs": 0.00848388671875
+    },
+    "ukiyoe": {
+      "latent_max_abs": 0.107421875,
+      "latent_mean_abs": 0.007080078125
+    }
+  },
+  "scope": "Warmed CUDA-event preloaded rough encode + one merged UNet + Tiny decode; excludes cached front-reference prep, depth/reprojection, IO and style-slider weight merge; merge time separately measured. Not an RTX3090 measurement unless that GPU is actually present."
+}

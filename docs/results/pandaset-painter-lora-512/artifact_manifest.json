@@ -1,0 +1,120 @@
+{
+  "files": {
+    "blend_047.png": {
+      "bytes": 2535689,
+      "sha256": "ce95d6cfa0f3c7c31fa1105609da1d03eaaa8b522499a8d4fc8c32cbb2ffe9d4"
+    },
+    "blend_074.png": {
+      "bytes": 2171979,
+      "sha256": "01722c34b15f7197f896f4970027809f683371482eb0cda2e5e32ff6b356bfec"
+    },
+    "cuda_preflight.json": {
+      "bytes": 2265,
+      "sha256": "019f1775cfa07ee865cce8e1784ba6399cd5f0eb58da60bd2829c3ef62aa1845"
+    },
+    "data_receipt.json": {
+      "bytes": 12342,
+      "sha256": "05b1711ac7be647ceca2bf0fec3bb4d58a95c0382c17713ce12c2ce0418044e5"
+    },
+    "evaluation.json": {
+      "bytes": 6544,
+      "sha256": "d8d95fe188ef11a528c1056d86800eafd81106b244b997cb3f6125b45c0d43eb"
+    },
+    "hero_047_painter_4panel.png": {
+      "bytes": 1240690,
+      "sha256": "bbe7a4a518485648e203f7107de71c5ef1bfd0a6d56bab4a8f8b6078beb77d12"
+    },
+    "hero_047_painter_4panel_ego.png": {
+      "bytes": 1216230,
+      "sha256": "f9d40130110101ec9bda0e2c26333e5edfa78ffa87225d121bc183daeeab4e1c"
+    },
+    "hero_074_painter_4panel.png": {
+      "bytes": 1104583,
+      "sha256": "9e0d0085c0b28000fa9b21dedbc886ff89f351f7b8f10bb29dc00b8ac56f3bdd"
+    },
+    "hero_074_painter_4panel_ego.png": {
+      "bytes": 1100363,
+      "sha256": "c595758d7628141bd3f2dec7c303c5d55f9cd177d52c226a75ddbf0723b74cf5"
+    },
+    "latency_benchmark.json": {
+      "bytes": 1128,
+      "sha256": "4be17316100025bb1d55133d271c25c085f9ded3fb0987a45ee2b4679f6bf59e"
+    },
+    "orbit_047_vangogh.gif": {
+      "bytes": 9236910,
+      "sha256": "6e832282bd08a8a47e95a8cc6ff0d62f85c2d1f22da7cd622e459c1c40d67788"
+    },
+    "orbit_074_vangogh.gif": {
+      "bytes": 9032016,
+      "sha256": "e19a632cdd1f26fb852d40ebe4331b54a2e4e612cc19aa4f1ac5c608ab877b49"
+    },
+    "parameters.json": {
+      "bytes": 34378,
+      "sha256": "48b727700869c025e956697a5b0f5fd3942c1158e2a3739018bc38f5ca73f78e"
+    },
+    "progress.json": {
+      "bytes": 77,
+      "sha256": "764f03b7f142bdd9c2f1c9c0b09419a187bbb42fce489346bab3677e61a83e9d"
+    },
+    "progression_ukiyoe_047.png": {
+      "bytes": 1253632,
+      "sha256": "98c9e54368751b8345796cf1cd19d8decf2494b9f9658cbc03a24b9ebab24718"
+    },
+    "progression_ukiyoe_074.png": {
+      "bytes": 1061203,
+      "sha256": "c48781be020b7232617152a5e5efa832f70485a41416c7a90d3719ca3bfaaf43"
+    },
+    "progression_vangogh_047.png": {
+      "bytes": 1332767,
+      "sha256": "6774ce71f17401b2bd794c838a17ddfe0695ce193e81245168d0db4775d6f854"
+    },
+    "progression_vangogh_074.png": {
+      "bytes": 1171429,
+      "sha256": "98d8debcc438f346248bba88f6d0acdf87877b637154e7bf3e6e1a6be7b197dd"
+    },
+    "run_config.json": {
+      "bytes": 3485,
+      "sha256": "ec557fa39f33e3da82e352cbd4023baac802f16a5181d7cc295f7e26a4d532ab"
+    },
+    "summary.json": {
+      "bytes": 513,
+      "sha256": "b2c63c3082cc4e01bcd24540bac4de1490ce2337d2b322c0d1c0ace6ba7b2ef6"
+    },
+    "training_curve.json": {
+      "bytes": 24975,
+      "sha256": "ea32dbabec2a6008a4d676850e3773987d6884a2c78d7f52a3fa946394c9bc99"
+    },
+    "ukiyoe_lora.safetensors": {
+      "bytes": 24506272,
+      "sha256": "4d0193bf2d55a2d9bbf63a3e1d17f77bd2a70507204636bfa5da6e84b16b86ee"
+    },
+    "unreality_047_painter_4panel.gif": {
+      "bytes": 32178857,
+      "sha256": "8403d0ed10c44a5357b92b81daf1f3d28fb08bff538cec30a44d4d0796f7b523"
+    },
+    "unreality_047_painter_4panel_ego.gif": {
+      "bytes": 31474857,
+      "sha256": "fd30b5ad914156bec1aca6fbe5a717e0cf194fbad73e7adcd1b3c5c498cff67b"
+    },
+    "unreality_074_painter_4panel.gif": {
+      "bytes": 30029695,
+      "sha256": "3e10de76476c46c24b8ad851ba1c386060bbc60d0101e3f45a78324d513b89c4"
+    },
+    "unreality_074_painter_4panel_ego.gif": {
+      "bytes": 29900677,
+      "sha256": "6300561447125a4a4a42ba5388fb8dc039c4a6aad37f4030cf11d37425c83c4b"
+    },
+    "validation_ukiyoe.json": {
+      "bytes": 910,
+      "sha256": "c53839ee852b51c5bed96673522fbba50eec8157db975fcd78810ca3d79e8d51"
+    },
+    "validation_vangogh.json": {
+      "bytes": 911,
+      "sha256": "cd06bf07623e077c1db948c4439d7297a71e5b3eebf3e271ca6122f2bbe57b7b"
+    },
+    "vangogh_lora.safetensors": {
+      "bytes": 24506280,
+      "sha256": "f26ba22158a9085dcaa0b6db8bd8f9a1f2fb44f7e0281cea76c3ac965970e71c"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "completed_training_updates": 1200,
+  "styles": [
+    "vangogh",
+    "ukiyoe"
+  ],
+  "updates_per_style": 600,
+  "preflight_updates_excluded": 3,
+  "train_scenes": 10,
+  "validation_frames": 136,
+  "total_seconds": 4236.341609847,
+  "visual_review_required": true,
+  "semantic_truthfulness_guaranteed": false,
+  "target": "Cached Branch-A targets are generated 3DGS/Difix teachers, not real novel-view photographs; content/light constraints do not guarantee semantic truthfulness."
+}

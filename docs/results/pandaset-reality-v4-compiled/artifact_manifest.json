@@ -1,0 +1,44 @@
+{
+  "files": {
+    "compile_parity.json": {
+      "bytes": 15593,
+      "sha256": "cebd52afb327210db3a67150aeb2b405a1ce15be61b49eb911a3c608eef0440c"
+    },
+    "compile_parity_diff.png": {
+      "bytes": 4406820,
+      "sha256": "e57635fa4ad8d8da31f0aab8ed97644a6f3f3d3908992765776a04302c02ea85"
+    },
+    "latency_benchmark.json": {
+      "bytes": 5752,
+      "sha256": "d2ab32782f31b04ae66c5ee074023d75f26c9d646a2fec429a0207fbad1ef87b"
+    },
+    "orbit_v4_047_angles.png": {
+      "bytes": 1242700,
+      "sha256": "b6db3bb731f337a2260d410dbaf1483aae08124f1490a1e676c9db2cb55591bc"
+    },
+    "orbit_v4_074_angles.png": {
+      "bytes": 945417,
+      "sha256": "817d2f2c9bb7cc03520f72e109afae689f73734dab15fcf9003881346d0b20b7"
+    },
+    "progress.json": {
+      "bytes": 70,
+      "sha256": "34d5f566ec6c153cbd256856aee42d97ee8008ceaf8a7bbd2415362e9ec897a4"
+    },
+    "reality_v4_orbit_047.gif": {
+      "bytes": 8417640,
+      "sha256": "d27d09c3237eb3a077e320673b818b9b509183e97577a2f4be2929a8da9cfbbb"
+    },
+    "reality_v4_orbit_074.gif": {
+      "bytes": 7243608,
+      "sha256": "21d5efd7c186a971dfbe4a8d4bf0a72b4caeb408193e3a7307355bb2d189979c"
+    },
+    "run_config.json": {
+      "bytes": 1355,
+      "sha256": "1424fb72b2d37492a5f3c5fae81850d7b81f9efeeaec440df86dc702560c8e15"
+    },
+    "summary.json": {
+      "bytes": 305,
+      "sha256": "7d678ef8ace1a51f7ea8270ca81a6b1bcd52a05241ea7214b639ff28ba68d951"
+    }
+  }
+}

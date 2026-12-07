@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "training_updates": 0,
+  "validation_frames": 136,
+  "total_seconds": 290.608277329,
+  "visual_review_required": true,
+  "gpu": "NVIDIA L4",
+  "variants_completed": [
+    "eager_nchw",
+    "eager_channels_last",
+    "compile_only_nchw",
+    "compile_plus_channels_last"
+  ]
+}
