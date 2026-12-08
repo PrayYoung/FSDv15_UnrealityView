@@ -15,9 +15,9 @@ SPECS={
  'depth_accel':dict(result='docs/results/pandaset-depth-frontend-accel',units=1.5,max_seconds=2100)}
 
 
-def package(repo,kind):
+def package(repo,kind,backend='colab'):
     split=('train','val') if kind=='painter_v2' else ('val',)
-    prepared=prepare(repo,make_parts=False,backend='colab',allowed_splits=split);root=Path(prepared['stage'])
+    prepared=prepare(repo,make_parts=False,backend=backend,allowed_splits=split);root=Path(prepared['stage'])
     prior=json.loads((repo/'.private/difix_sharp_state.json').read_text());adapter=Path(prior['result_dir'])/'best_val_ema.safetensors'
     if sha(adapter)!='8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8':raise ValueError('Wrong frozen Reality adapter')
     os.link(adapter,root/'inputs/model_adapter.safetensors')
@@ -37,6 +37,7 @@ def package(repo,kind):
     for name in extra:
         p=root/name;manifest['files'][name]=dict(bytes=p.stat().st_size,sha256=sha(p))
     atomic_json(root/'SOURCE_MANIFEST.json',manifest)
+    if backend=='vast':return prepared
     directory=Path(tempfile.mkdtemp(prefix='uv-brushwork-upload-',dir='/private/tmp'));writer=Parts(directory)
     try:
         with tarfile.open(fileobj=writer,mode='w|') as archive:
@@ -84,9 +85,11 @@ def publish(repo,root,s):
         if p.is_file() and p.suffix in ('.json','.png','.gif'):shutil.copy2(p,destination/p.name)
     balances=[re.search(r'Current balance:\s*([0-9.]+)',s.get(k,'')) for k in ('usage_before','usage_after')]
     used=round(float(balances[0][1])-float(balances[1][1]),2) if all(balances) else None
-    atomic_json(destination/'execution.json',dict(**{k:s.get(k) for k in ('session','source_commit','classification','gpu','unit_ceiling','unit_rate_per_hour','released_verified','returned_bytes')},compute_units_used=used,verification=verification))
+    fields=('backend','session','source_commit','classification','gpu','unit_ceiling','unit_rate_per_hour','released_verified','returned_bytes','run_id','max_cost_usd','approx_cost_usd')
+    atomic_json(destination/'execution.json',dict(**{k:s[k] for k in fields if k in s},compute_units_used=used,verification=verification))
     title='Painter LoRA v2: Reality-anchored brushwork' if kind=='painter_v2' else 'Camera-only depth frontend acceleration'
-    lines=[f'# {title}','',f"Execution: **{s['classification']}**. Complete: **{verification.get('complete',False)}**. Session release verified: **{s['released_verified']}**. Colab L4 unit ceiling: **{s['unit_ceiling']}**.",'',
+    budget=(f"Vast {s['gpu']} rental cap **${s['max_cost_usd']:.2f}**. Estimated cost **${s['approx_cost_usd']:.4f}**." if s['backend']=='vast' else f"Colab L4 unit ceiling **{s['unit_ceiling']}**.")
+    lines=[f'# {title}','',f"Execution **{s['classification']}**. Complete **{verification.get('complete',False)}**. Session release verified **{s['released_verified']}**. {budget}",'',
         'Only the existing train/validation compact caches and pinned sharp step700 model were accessed. No native PandaSet archives, reserved test access or prior-result changes. All targets and references are generated/proxy views, not real novel-view ground truth.','',
         '## Scope','']
     if kind=='painter_v2':
