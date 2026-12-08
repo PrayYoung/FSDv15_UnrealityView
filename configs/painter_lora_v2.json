@@ -1,0 +1,23 @@
+{
+  "styles": ["vangogh", "ukiyoe"],
+  "steps_per_style": 400,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "rank": 16,
+  "alpha": 32,
+  "learning_rate": 0.00015,
+  "minimum_learning_rate": 0.000015,
+  "warmup_steps": 40,
+  "ema_decay": 0.99,
+  "validation_steps": [0, 100, 200, 400],
+  "hole_augmentation_probability": 0.30,
+  "reference_dropout_probability": 0.15,
+  "gradient_clip": 1.0,
+  "weight_decay": 0.01,
+  "weights": {"content": 1.5, "gram": 0.45, "adain": 0.1, "luma": 1.5, "lights": 1.5, "latent": 0.35, "temporal": 1.5},
+  "gram_layers": [3, 8, 15],
+  "adain_layers": [3, 8],
+  "preflight_style_sum_max": 3.0,
+  "unit_ceiling": 4.5,
+  "anchor": "Detached frozen Reality output on exactly the same pair-augmented inputs; teacher metrics reported separately"
+}

@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT=Path('/content/unrealityview-reality-painter')
 RETURN=ROOT/'outputs/reality_painter_return'
+SCIENCE_KIND=os.environ.get('UV_SCIENCE_KIND')
+if SCIENCE_KIND:RETURN=ROOT/'outputs/science_return'
 STATUS=Path('/content/uv-reality-painter-state.json')
 
 
@@ -51,19 +53,22 @@ def main():
     lease(limit+600);status(state='running',stage='unpack')
     try:
         unpack();RETURN.mkdir(parents=True,exist_ok=True)
-        (RETURN/'backend.json').write_text(json.dumps(dict(backend='colab',requested_gpu=os.environ['UV_GPU'],unit_rate_per_hour=float(os.environ['UV_UNIT_RATE']),unit_ceiling=6.,wall_budget_seconds=limit)))
+        (RETURN/'backend.json').write_text(json.dumps(dict(backend='colab',requested_gpu=os.environ['UV_GPU'],unit_rate_per_hour=float(os.environ['UV_UNIT_RATE']),unit_ceiling=float(os.environ.get('UV_UNIT_CEILING','6')),wall_budget_seconds=limit)))
         with (RETURN/'worker.log').open('w',buffering=1) as log:
             # Separate children allow an accurate remaining-wall budget at each stage.
             stages=[('setup',['bash','scripts/demo_setup.sh']),
                 ('reality_v4',['.venv/bin/python','scripts/benchmark_reality_v4.py','--cache','inputs/flying_scenes','--adapter','inputs/model_adapter.safetensors','--output','outputs/reality_painter_return/reality_v4']),
                 ('painter',['.venv/bin/python','scripts/train_painter_lora.py','--cache','inputs/flying_scenes','--adapter','inputs/model_adapter.safetensors','--output','outputs/reality_painter_return/painter'])]
+            if SCIENCE_KIND:
+                if SCIENCE_KIND not in ('painter_v2','depth_accel'):raise ValueError('Unknown science campaign')
+                stages=[('setup',['bash','scripts/demo_setup.sh']),(SCIENCE_KIND,['bash','scripts/science_stage.sh',SCIENCE_KIND])]
             for stage,command in stages:
                 remaining=limit-(time.monotonic()-started)
                 if remaining<180:raise TimeoutError('Session budget exhausted before next stage')
                 env=os.environ.copy();env.update(PYTHONPATH=str(ROOT/'src')+':'+str(ROOT),HF_HOME=str(ROOT/'.cache/huggingface'),HF_HUB_DISABLE_PROGRESS_BARS='1',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4',OPENBLAS_NUM_THREADS='4',UNREALITY_WALL_BUDGET_SECONDS=str(remaining))
                 # The existing setup sets LD_LIBRARY_PATH for its child only;
                 # invoke workload via the same documented CUDA environment shim.
-                if stage!='setup':
+                if stage!='setup' and not SCIENCE_KIND:
                     command=['bash','scripts/reality_painter_stage.sh',stage]
                 process=subprocess.Popen(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
                 status(state='running',stage=stage,pid=process.pid);print('COLAB_PHASE',stage,flush=True)
@@ -71,7 +76,7 @@ def main():
                     try:process.wait(timeout=min(60,max(1,limit-(time.monotonic()-started))))
                     except subprocess.TimeoutExpired:
                         if time.monotonic()-started>=limit:raise TimeoutError('Colab wall/compute-unit deadline reached')
-                        p=RETURN/stage/'progress.json';progress=json.loads(p.read_text()) if p.exists() else {}
+                        p=(RETURN if SCIENCE_KIND else RETURN/stage)/'progress.json';progress=json.loads(p.read_text()) if p.exists() else {}
                         status(state='running',stage=stage,pid=process.pid,progress=progress)
                 code=process.returncode
                 if code:break
@@ -86,12 +91,12 @@ def main():
             except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=10)
         if RETURN.exists():
             python=ROOT/'.venv/bin/python';executable=str(python) if python.exists() else sys.executable
-            for directory in (RETURN/'reality_v4',RETURN/'painter',RETURN):
+            for directory in ((RETURN,) if SCIENCE_KIND else (RETURN/'reality_v4',RETURN/'painter',RETURN)):
                 if directory.exists() and any(directory.iterdir()):
                     sealed=subprocess.run([executable,str(ROOT/'scripts/seal_return.py'),str(directory)],cwd=ROOT,capture_output=True,text=True)
                     if sealed.returncode:print('COLAB_SEAL_ERROR',sealed.stderr[-1000:],flush=True);code=1
             archive=Path('/content/uv-reality-painter-return.tar.gz')
-            with tarfile.open(archive,'w:gz',compresslevel=1) as tar:tar.add(RETURN,arcname='reality_painter_return')
+            with tarfile.open(archive,'w:gz',compresslevel=1) as tar:tar.add(RETURN,arcname=RETURN.name)
             parts=[];part_root=Path('/content/uv-final-return');part_root.mkdir(exist_ok=True)
             with archive.open('rb') as source:
                 for index,block in enumerate(iter(lambda:source.read(16*2**20),b'')):
