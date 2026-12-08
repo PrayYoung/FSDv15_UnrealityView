@@ -1,0 +1,79 @@
+{
+  "scenes": [
+    {
+      "scene": "047",
+      "variants": {
+        "reality": {
+          "vgg_content_vs_reality": 0.0,
+          "luma_hole_l1_vs_reality": 0.0,
+          "signal_light_l1_vs_reality": 0.0,
+          "signal_light_l1_vs_teacher": 0.23556611467810237,
+          "frame_delta_l1": 0.04019204527139664,
+          "motion_residual_l1": 0.0,
+          "consecutive_frames": 68
+        },
+        "vangogh": {
+          "vgg_content_vs_reality": 0.9998549538500169,
+          "luma_hole_l1_vs_reality": 0.0675178455079303,
+          "signal_light_l1_vs_reality": 0.17417962761486278,
+          "signal_light_l1_vs_teacher": 0.22486309794818654,
+          "frame_delta_l1": 0.10291094332933426,
+          "motion_residual_l1": 0.09581094980239868,
+          "consecutive_frames": 68
+        },
+        "ukiyoe": {
+          "vgg_content_vs_reality": 0.8638411409714642,
+          "luma_hole_l1_vs_reality": 0.08039493530112155,
+          "signal_light_l1_vs_reality": 0.16025134526631413,
+          "signal_light_l1_vs_teacher": 0.18315681771320455,
+          "frame_delta_l1": 0.09831760823726654,
+          "motion_residual_l1": 0.08952853083610535,
+          "consecutive_frames": 68
+        }
+      }
+    },
+    {
+      "scene": "074",
+      "variants": {
+        "reality": {
+          "vgg_content_vs_reality": 0.0,
+          "luma_hole_l1_vs_reality": 0.0,
+          "signal_light_l1_vs_reality": 0.0,
+          "signal_light_l1_vs_teacher": 0.24453188303638906,
+          "frame_delta_l1": 0.016942080110311508,
+          "motion_residual_l1": 0.0,
+          "consecutive_frames": 68
+        },
+        "vangogh": {
+          "vgg_content_vs_reality": 1.078003252253813,
+          "luma_hole_l1_vs_reality": 0.06981728729956291,
+          "signal_light_l1_vs_reality": 0.1589893738136572,
+          "signal_light_l1_vs_teacher": 0.24951768096755533,
+          "frame_delta_l1": 0.060120198875665665,
+          "motion_residual_l1": 0.056630536913871765,
+          "consecutive_frames": 68
+        },
+        "ukiyoe": {
+          "vgg_content_vs_reality": 0.9699603599660537,
+          "luma_hole_l1_vs_reality": 0.04022495503373006,
+          "signal_light_l1_vs_reality": 0.18577728289015152,
+          "signal_light_l1_vs_teacher": 0.27199728436329784,
+          "frame_delta_l1": 0.05795810744166374,
+          "motion_residual_l1": 0.05512644350528717,
+          "consecutive_frames": 68
+        }
+      }
+    }
+  ],
+  "v1_adapters": {
+    "vangogh": {
+      "sha256": "f26ba22158a9085dcaa0b6db8bd8f9a1f2fb44f7e0281cea76c3ac965970e71c",
+      "bytes": 24506280
+    },
+    "ukiyoe": {
+      "sha256": "4d0193bf2d55a2d9bbf63a3e1d17f77bd2a70507204636bfa5da6e84b16b86ee",
+      "bytes": 24506272
+    }
+  },
+  "baseline": "Same-host saved v1 adapters, alpha.4; zero training"
+}

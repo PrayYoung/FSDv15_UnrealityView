@@ -1,0 +1,64 @@
+{
+  "files": {
+    "data_receipt.json": {
+      "bytes": 12275,
+      "sha256": "4dcb125e7dff1b59f7cea27e48c60d907b8e984e2071b5bbff00794f8cacab45"
+    },
+    "hero_047_v1_alpha04_4panel.png": {
+      "bytes": 1091405,
+      "sha256": "fce77f71f74cd3d71b6869e4b6e8bd9fbedb863a3ce59c186f890aca9f57ad71"
+    },
+    "hero_047_v1_alpha04_4panel_ego.png": {
+      "bytes": 1068186,
+      "sha256": "377d9332aba6618b376d8ff065bb1acd57a46492edc9cc33430f3d6b22b50735"
+    },
+    "hero_074_v1_alpha04_4panel.png": {
+      "bytes": 914038,
+      "sha256": "fc67461830f484eaf58bff70d31904047b22bb1874aa92151ec526104a940bf0"
+    },
+    "hero_074_v1_alpha04_4panel_ego.png": {
+      "bytes": 894633,
+      "sha256": "ebde74838114c222571600679334b4720505ca33e9b6350512da514b51bf1c9f"
+    },
+    "initial_style_gate.json": {
+      "bytes": 136,
+      "sha256": "e7795221ccb6cc89ce822a3e663792cec1dbba299b1c48ccee3ddc4f1ecc3777"
+    },
+    "latency_benchmark.json": {
+      "bytes": 3392,
+      "sha256": "4c9c6bea2df5f13d3e43854d5f0cbda627a9330a01aa5c3f61704e74e83eeef3"
+    },
+    "parameters.json": {
+      "bytes": 34378,
+      "sha256": "48b727700869c025e956697a5b0f5fd3942c1158e2a3739018bc38f5ca73f78e"
+    },
+    "run_config.json": {
+      "bytes": 3456,
+      "sha256": "d43723a8450dfab03d18c99ba891fa2ece56bb7dba27c0d452071cb501f6158c"
+    },
+    "source_manifest.json": {
+      "bytes": 49132,
+      "sha256": "ba907081057648b1b20a12aeb71e0d482127c3d5e10e2ad319267c3280ae4455"
+    },
+    "unreality_047_v1_alpha04_4panel.gif": {
+      "bytes": 31709229,
+      "sha256": "cb773a0a91405120421c1328e132af83abd03910d3be209613d934f3f02b8353"
+    },
+    "unreality_047_v1_alpha04_4panel_ego.gif": {
+      "bytes": 30954132,
+      "sha256": "9b7fdc12577090ca55575baf3239bfeeeebe7f9205536eb6b5b9809870180928"
+    },
+    "unreality_074_v1_alpha04_4panel.gif": {
+      "bytes": 29463654,
+      "sha256": "83cfb61e995f789177b1fe4a53801c4d9379bfa73c7019e48b9a857f58385325"
+    },
+    "unreality_074_v1_alpha04_4panel_ego.gif": {
+      "bytes": 28615356,
+      "sha256": "2119ef725363e81c7233bda38c58b7eff8d89c1b1924cb08e08f19ccc41acd24"
+    },
+    "v1_alpha04_evaluation.json": {
+      "bytes": 2802,
+      "sha256": "1ff9abb493dfcca82c2d8bd6d1b4c4f56a3e5c892c0f06d24013ca67bf1a1d9f"
+    }
+  }
+}

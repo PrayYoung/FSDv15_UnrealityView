@@ -1,0 +1,101 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "variants": {
+    "v1_vangogh_alpha_.4": {
+      "eager": {
+        "median_ms": 69.60057830810547,
+        "p95_ms": 73.07370452880859,
+        "batch_size": 1,
+        "warmup": 5,
+        "repeats": 20,
+        "component_fps": 14.367696710409993
+      },
+      "compiled": {
+        "passed": false,
+        "probes": [
+          {
+            "decoded_rgb_psnr_db": 34.586195471342734,
+            "decoded_rgb_l1": 0.009786196984350681,
+            "latent_max_abs": 1.2109375,
+            "latent_mean_abs": 0.011711441911756992,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          },
+          {
+            "decoded_rgb_psnr_db": 34.51679685684661,
+            "decoded_rgb_l1": 0.010358401574194431,
+            "latent_max_abs": 0.3955078125,
+            "latent_mean_abs": 0.011436148546636105,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          },
+          {
+            "decoded_rgb_psnr_db": 35.415561095852766,
+            "decoded_rgb_l1": 0.009122236631810665,
+            "latent_max_abs": 0.1640625,
+            "latent_mean_abs": 0.009853295981884003,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          },
+          {
+            "decoded_rgb_psnr_db": 35.74956758473489,
+            "decoded_rgb_l1": 0.008431641384959221,
+            "latent_max_abs": 0.515625,
+            "latent_mean_abs": 0.010801742784678936,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          },
+          {
+            "decoded_rgb_psnr_db": 37.99672949422111,
+            "decoded_rgb_l1": 0.0052604954689741135,
+            "latent_max_abs": 0.15234375,
+            "latent_mean_abs": 0.010268643498420715,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          },
+          {
+            "decoded_rgb_psnr_db": 37.65181863687109,
+            "decoded_rgb_l1": 0.005452227778732777,
+            "latent_max_abs": 0.4384765625,
+            "latent_mean_abs": 0.01172410137951374,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          },
+          {
+            "decoded_rgb_psnr_db": 39.134326316914155,
+            "decoded_rgb_l1": 0.005307082552462816,
+            "latent_max_abs": 0.26953125,
+            "latent_mean_abs": 0.011726919561624527,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          },
+          {
+            "decoded_rgb_psnr_db": 37.98466158671681,
+            "decoded_rgb_l1": 0.0058348816819489,
+            "latent_max_abs": 0.37109375,
+            "latent_mean_abs": 0.012009108439087868,
+            "visual_gate_passed": false,
+            "old_strict_latent_gate_passed": false
+          }
+        ],
+        "median_ms": 29.751952171325684,
+        "p95_ms": 30.35207290649414,
+        "batch_size": 1,
+        "warmup": 5,
+        "repeats": 20,
+        "component_fps": 33.611239835340264
+      },
+      "probe_frames": [
+        12,
+        35,
+        55,
+        75
+      ],
+      "scenes": [
+        "047",
+        "074"
+      ]
+    }
+  },
+  "scope": "Warmed merged one-pass encode/refine/decode, excludes reference prep, depth, IO and merge; gatePSNR>=40,L1<=.01"
+}
