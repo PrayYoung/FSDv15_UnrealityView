@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "completed_training_updates": 800,
+  "styles": [
+    "vangogh",
+    "ukiyoe"
+  ],
+  "updates_per_style": 400,
+  "preflight_updates_excluded": 3,
+  "train_scenes": 10,
+  "validation_frames": 136,
+  "total_seconds": 5234.301783550065,
+  "visual_review_required": true,
+  "semantic_truthfulness_guaranteed": false,
+  "target": "Generated teacher; v2 training anchors frozen Reality, neither is real-world novel-view GT"
+}
