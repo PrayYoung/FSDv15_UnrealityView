@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 from tools.chase_3dgs.flying_campaign import terminal_receipt
-from tools.colab_brushwork_campaign import SPECS, package, publish, sha
+from tools.colab_brushwork_campaign import package, publish, result_path, sha
 from tools.remote_runner.artifact_sync import validate_return
 from unrealityview.data.cache import atomic_json
 
@@ -16,10 +16,11 @@ from unrealityview.data.cache import atomic_json
 RENTALS = {'painter_v2': (.75, 6900), 'depth_accel': (.30, 1800)}
 
 
-def run(repo, directory, kind):
+def run(repo, directory, kind, *, retry=False):
     cap, seconds = RENTALS[kind]
     state_path = directory / f'{kind}.json'
-    if state_path.exists() or (repo / SPECS[kind]['result']).exists():
+    destination = result_path(kind, retry, backend='vast')
+    if state_path.exists() or (repo / destination).exists():
         raise RuntimeError(f'An existing {kind} attempt or report needs review')
     baseline = {str(p.relative_to(repo)): sha(p) for p in (repo / 'docs/results').rglob('*') if p.is_file()}
     baseline['configs/painter_lora.json'] = sha(repo / 'configs/painter_lora.json')
@@ -37,7 +38,8 @@ def run(repo, directory, kind):
         f'''trap '.venv/bin/python scripts/seal_return.py {output}' EXIT\n'''
         f'timeout --kill-after=15s {seconds}s bash scripts/science_stage.sh {kind}\n'
     )
-    state = dict(kind=kind, backend='vast', gpu='RTX 3090', max_cost_usd=cap,
+    state = dict(kind=kind, backend='vast', retry=retry, destination=destination,
+                 gpu='RTX 3090', max_cost_usd=cap,
                  baseline_files=baseline, source_commit=bundle['source_commit'], state='submitting')
     atomic_json(state_path, state)
     args = ['vast-run', 'run', '--project-root', str(stage), '--gpu-model', 'RTX 3090',
@@ -71,7 +73,7 @@ def run(repo, directory, kind):
             state['verification'] = publish(repo, root, state)
             if state['verification'].get('complete') or state['verification'].get('scientific_gate_stop'):
                 state['state'] = 'complete'
-        return state['classification'] not in ('INFRASTRUCTURE_FAILED',)
+        return state['released_verified']
     except Exception as error:
         state.update(state='needs_review', error=str(error))
         raise
@@ -84,8 +86,17 @@ def run(repo, directory, kind):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--colab-state', type=Path, required=True)
+    parser.add_argument('--depth-colab-state', type=Path)
     parser.add_argument('--state-dir', type=Path, required=True)
+    parser.add_argument('--retry', action='store_true')
     args = parser.parse_args()
+    if args.retry:
+        if args.depth_colab_state is None:
+            parser.error('--retry requires --depth-colab-state')
+        depth_colab = json.loads(args.depth_colab_state.read_text())
+        if (depth_colab.get('kind') != 'depth_accel' or not depth_colab.get('released_verified')
+                or depth_colab.get('classification') != 'INFRASTRUCTURE_FAILED'):
+            raise RuntimeError('Depth retry requires verified Colab release and infrastructure failure')
     colab = json.loads(args.colab_state.read_text())
     launch_error = colab.get('error', '')
     allocation_failed = 'L4 allocation failed' in launch_error
@@ -103,8 +114,9 @@ def main():
     args.state_dir.mkdir(parents=True, exist_ok=True)
     with (args.state_dir / 'queue.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for kind in RENTALS:
-            if not run(Path.cwd(), args.state_dir.resolve(), kind):
+        kinds = ('depth_accel', 'painter_v2') if args.retry else tuple(RENTALS)
+        for kind in kinds:
+            if not run(Path.cwd(), args.state_dir.resolve(), kind, retry=args.retry):
                 break
 
 

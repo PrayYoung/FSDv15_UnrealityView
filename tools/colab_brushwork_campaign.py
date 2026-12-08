@@ -15,9 +15,13 @@ SPECS={
  'depth_accel':dict(result='docs/results/pandaset-depth-frontend-accel',units=1.5,max_seconds=2100)}
 
 
-def result_path(kind, retry=False):
+def result_path(kind, retry=False, *, backend='colab'):
     path = SPECS[kind]['result']
-    return path + '-colab-retry1' if retry else path
+    if not retry:
+        return path
+    if backend not in ('colab', 'vast'):
+        raise ValueError('Unknown retry backend')
+    return f'{path}-{backend}-retry1'
 
 
 def package(repo,kind,backend='colab'):
@@ -83,7 +87,7 @@ def verify(root,kind):
 
 def publish(repo,root,s):
     verify_v1(repo,s['baseline_files']);kind=s['kind'];verification=verify(root,kind) if (root/'summary.json').exists() else dict(complete=False,reason='No terminal summary')
-    relative=result_path(kind,s.get('retry',False))
+    relative=result_path(kind,s.get('retry',False),backend=s['backend'])
     destination=repo/relative
     if destination.exists():raise ValueError('Refuse to overwrite any prior result')
     destination.mkdir(parents=True)

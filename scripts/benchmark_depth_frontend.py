@@ -115,6 +115,7 @@ def main():
                 row.update(status='completed',probes=probes,components=component,approved=all(p['visual_gate_passed'] for p in probes),
                     median_total_frontend_ms=float(np.mean([r['components']['total_frontend_ms']['wall']['median_ms'] for r in component])))
                 configs[name]=(count,size,compiled,stride)
+                print(f'DEPTH_VARIANT_COMPLETED {name} probes={len(probes)} rgb_gate_passed={row["approved"]}',flush=True)
             except Exception as error:row['error']=f'{type(error).__name__}: {str(error)[-1000:]}'
             finally:signal.alarm(0);matrix.append(row);atomic_json(out/'frontend_matrix.json',dict(rows=matrix,precision='FP16 depth; BF16 Tiny/refiner',selection_requires_visual_review=True))
     finally:signal.signal(signal.SIGALRM,previous)

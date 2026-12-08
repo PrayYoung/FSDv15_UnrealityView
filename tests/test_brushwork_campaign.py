@@ -18,3 +18,4 @@ def test_bad_return_path_rejected(tmp_path):
 def test_retry_destinations_preserve_previous_reports():
     for kind in ('painter_v2','depth_accel'):
         assert result_path(kind,retry=True)==result_path(kind)+'-colab-retry1'
+        assert result_path(kind,retry=True,backend='vast')==result_path(kind)+'-vast-retry1'

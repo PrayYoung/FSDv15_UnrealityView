@@ -142,6 +142,7 @@ def main():
             with torch.no_grad():
                 for n,p in params.items():ema[n].lerp_(p,1-config['ema_decay'])
             atomic_json(out/'progress.json',dict(stage='training',style=name,completed_updates=step,total_updates=400))
+            if step==1:print(f'PAINTER_TRAINING_STARTED {name} optimizer_update=1',flush=True)
             if step==1 or step%20==0:
                 curves.setdefault(name,[]).append(dict(step=step,learning_rate=rate,seconds=time.monotonic()-started,weighted_terms={k:v*config['weights'].get(k,1) for k,v in terms.items()},**terms));atomic_json(out/'training_curve.json',curves)
             if step in (100,200,400):
