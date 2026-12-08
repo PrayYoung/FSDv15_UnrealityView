@@ -9,6 +9,8 @@ Requested by IMG_0362–0364. Two **separate sequential Colab L4 campaigns**, ea
 
 If a fresh Colab L4 allocation or GPU readiness check fails before the workload starts, the user has authorized a Vast or RunPod fallback after verified release. The Vast path uses one RTX 3090 rental per experiment, with a $0.30 hourly ceiling and respective rental caps of $0.75 and $0.30. Vast owns artifact sync and rental destruction. These runs use the same inputs and gates, with timings attributed to their actual GPU.
 
+The requested Colab retries use separate `-colab-retry1` result directories and the original 4.5 and 1.5 unit caps. Painter disables the autocast weight cache during the paired training forward to keep gradient checkpoint replay consistent. Depth uses each stage's own precision during timing, including FP32 for reprojection. The retry queue proceeds to the independent depth job after verified Painter session release.
+
 Reserve10% compute-unit headroom and subtract allocation/upload/setup elapsed time. Record actual rate/hardware; do not assume historical RTX3090 or L4 rates. Each campaign gets its own session/state/return. The second campaign runs only after the first reaches a successful engineering terminal state and release is verified; an explicit scientific preflight stop may still permit the independent depth campaign. No training retry is automatically launched.
 
 ## Immutable baseline and transfer policy

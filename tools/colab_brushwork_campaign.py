@@ -15,6 +15,11 @@ SPECS={
  'depth_accel':dict(result='docs/results/pandaset-depth-frontend-accel',units=1.5,max_seconds=2100)}
 
 
+def result_path(kind, retry=False):
+    path = SPECS[kind]['result']
+    return path + '-colab-retry1' if retry else path
+
+
 def package(repo,kind,backend='colab'):
     split=('train','val') if kind=='painter_v2' else ('val',)
     prepared=prepare(repo,make_parts=False,backend=backend,allowed_splits=split);root=Path(prepared['stage'])
@@ -78,7 +83,8 @@ def verify(root,kind):
 
 def publish(repo,root,s):
     verify_v1(repo,s['baseline_files']);kind=s['kind'];verification=verify(root,kind) if (root/'summary.json').exists() else dict(complete=False,reason='No terminal summary')
-    destination=repo/SPECS[kind]['result']
+    relative=result_path(kind,s.get('retry',False))
+    destination=repo/relative
     if destination.exists():raise ValueError('Refuse to overwrite any prior result')
     destination.mkdir(parents=True)
     for p in root.iterdir():
@@ -128,19 +134,20 @@ def publish(repo,root,s):
         analysis += ['',data['scope'],'','Inspect stride2 comparison GIFs for car lag/ghosting; the stride2 variant is never automatically selected.']
     analysis += ['','Next decision: inspect vehicles, hole luminance, night lights and temporal artifacts against the matched baselines. No follow-up training or default promotion has been launched.']
     (destination/'ANALYSIS.md').write_text('\n'.join(analysis));verify_v1(repo,s['baseline_files'])
-    relative=SPECS[kind]['result'];subprocess.run(['git','add',relative],check=True)
+    subprocess.run(['git','add',relative],check=True)
     subprocess.run(['git','-c','user.name=UnrealityView contributors','-c','user.email=contributors@unrealityview.invalid','commit','--only','-m','Publish '+title,'--',relative],check=True)
     subprocess.run(['git','-c','http.postBuffer=268435456','-c','http.version=HTTP/1.1','push','origin','main'],check=True,timeout=180)
     return verification
 
-def run(path,kind):
+def run(path,kind,*,retry=False):
     spec=SPECS[kind]
+    destination=result_path(kind,retry)
     repo=Path.cwd();path=Path(path).resolve()
     with path.with_suffix('.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if path.exists() or (repo/spec['result']).exists():raise ValueError('Existing campaign/results; no duplicate submission')
+        if path.exists() or (repo/destination).exists():raise ValueError('Existing campaign/results; no duplicate submission')
         guard=subprocess.Popen(['caffeinate','-i','-w',str(os.getpid())],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) if sys.platform=='darwin' else None
-        s=dict(state='preparing',backend='colab',gpu='L4',unit_ceiling=spec['units'],kind=kind,controller_pid=os.getpid(),created_at=datetime.now(timezone.utc).isoformat(),baseline_files={str(p.relative_to(repo)):sha(p) for p in (repo/'docs/results').rglob('*') if p.is_file()})
+        s=dict(state='preparing',backend='colab',gpu='L4',unit_ceiling=spec['units'],kind=kind,retry=retry,controller_pid=os.getpid(),created_at=datetime.now(timezone.utc).isoformat(),baseline_files={str(p.relative_to(repo)):sha(p) for p in (repo/'docs/results').rglob('*') if p.is_file()})
         session='uv-'+kind+'-'+datetime.now(timezone.utc).strftime('%m%d-%H%M%S');s['session']=session
         directory=repo/'.private/colab_reality_painter_returns'/session;directory.mkdir(parents=True)
         s['baseline_files']['configs/painter_lora.json']=sha(repo/'configs/painter_lora.json')
@@ -148,7 +155,7 @@ def run(path,kind):
             s['last_updated_at']=datetime.now(timezone.utc).isoformat();atomic_json(path,s)
             research_path=repo/'.private/RESEARCH_STATE.json'
             if research_path.exists():
-                research=json.loads(research_path.read_text());research['active_experiment']=dict(id=kind,purpose='Frozen brushwork/depth protocol',design='docs/BRUSHWORK_DEPTH_PROTOCOL.md',backend='colab',state='completed' if s['state']=='complete' else 'failed' if s['state'] in ('needs_review','failed') else 'running_remote' if s['state']=='running_remote' else 'submitted',job_ref=s['session'],output_ref=spec['result'],last_checked_at=s['last_updated_at']);atomic_json(research_path,research)
+                research=json.loads(research_path.read_text());research['active_experiment']=dict(id=kind,purpose='Frozen brushwork/depth protocol',design='docs/BRUSHWORK_DEPTH_PROTOCOL.md',backend='colab',state='completed' if s['state']=='complete' else 'failed' if s['state'] in ('needs_review','failed') else 'running_remote' if s['state']=='running_remote' else 'submitted',job_ref=s['session'],output_ref=destination,last_checked_at=s['last_updated_at']);atomic_json(research_path,research)
         save();log=path.with_suffix('.log').open('a',buffering=1);allocated=False;root=None;bundle=None;process=None
         def cli(args,timeout=180):
             r=subprocess.run(['colab',*args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=timeout);log.write(r.stdout);log.flush();return r
@@ -226,8 +233,8 @@ def run(path,kind):
         research['active_experiment'].update(state='completed' if s['state']=='complete' else 'failed',job_ref=session,backend='colab',last_checked_at=s['last_updated_at']);atomic_json(research_path,research)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--states',type=Path,nargs='+',required=True);p.add_argument('--kinds',choices=tuple(SPECS),nargs='+',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--states',type=Path,nargs='+',required=True);p.add_argument('--kinds',choices=tuple(SPECS),nargs='+',required=True);p.add_argument('--retry',action='store_true');a=p.parse_args()
     if len(a.states)!=len(a.kinds):raise ValueError('Each campaign needs its own state')
     for kind,path in zip(a.kinds,a.states):
-        run(path,kind);s=json.loads(path.read_text())
-        if s.get('classification')!='SUCCESS' or not s.get('released_verified'):break
+        run(path,kind,retry=a.retry);s=json.loads(path.read_text())
+        if not s.get('released_verified') or (not a.retry and s.get('classification')!='SUCCESS'):break

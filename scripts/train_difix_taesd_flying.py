@@ -23,8 +23,8 @@ def finite(x):
     return x
 
 
-def timing(fn,warmup=5,repeats=20):
-    with torch.no_grad(),torch.autocast('cuda',dtype=torch.bfloat16):
+def timing(fn,warmup=5,repeats=20,*,autocast=True):
+    with torch.no_grad(),torch.autocast('cuda',dtype=torch.bfloat16,enabled=autocast):
         for _ in range(warmup):fn()
         values=[]
         for _ in range(repeats):

@@ -3,8 +3,26 @@ import torch
 from unrealityview.pipeline2.painter_losses import PainterLoss
 from unrealityview.pipeline2.painter_pairs import consecutive_pairs,augment_pairs
 from torch import nn
+from torch.utils.checkpoint import checkpoint
+from unrealityview.pipeline2.painter_lora import PainterLoRA
 
 def small_features():return nn.Sequential(*[nn.Conv2d(3,3,1) if i in (0,5,10,17) else nn.ReLU() for i in range(23)])
+
+
+def test_frozen_reference_then_checkpointed_style_backward_under_bf16():
+    model=nn.Module();model.unet=nn.Module();model.unet.to_q=nn.Linear(8,8)
+    style=PainterLoRA(model,rank=2,alpha=4)
+    x=torch.randn(4,8,requires_grad=True)
+    with torch.autocast('cpu',dtype=torch.bfloat16,cache_enabled=False):
+        style.set_scale(0.)
+        with torch.no_grad():base=model.unet.to_q(x)
+        style.set_scale(1.)
+        styled=checkpoint(model.unet.to_q,x,use_reentrant=False)
+        loss=(styled.float()-base.float()+1).square().mean()
+    loss.backward()
+    grad=model.unet.to_q.lora_b.grad
+    assert torch.isfinite(grad).all() and grad.abs().sum()>0
+    assert model.unet.to_q.base.weight.grad is None
 
 
 def test_v2_shallow_stats_temporal_and_hole_gradients():

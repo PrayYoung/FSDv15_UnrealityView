@@ -104,7 +104,9 @@ def main():
                         with torch.autocast('cuda',dtype=torch.float16):return net(batch)
                     def total():
                         front.history.pop(43,None);return front.render(43,0)
-                    components={key:dict(cuda=timing(fn,warmup=3,repeats=10),wall=wall_timing(fn)) for key,fn in (
+                    # Each component owns its precision. A BF16 wrapper here
+                    # changes FP32 reprojection matmuls and breaks z-buffer scatter.
+                    components={key:dict(cuda=timing(fn,warmup=3,repeats=10,autocast=False),wall=wall_timing(fn)) for key,fn in (
                         ('taesd_cam_decode',decode),('preprocess',lambda:preprocess_rgb(rgb,size)),('depth_forward',infer_depth),
                         ('scale_align',lambda:align_camera_scales(d,k,poses)),('reproject_splat',lambda:front.render(43,0)),('total_frontend_ms',total))}
                     component.append(dict(scene=identity,components=components,alignment_graphs=front.graphs,
@@ -128,7 +130,14 @@ def main():
             for yaw in (0,25):
                 base=baseline[s,yaw][1][0].cpu();current=pictures[name,s,yaw]
                 rows.append([base,current,((current-base).abs()*10).clamp(0,1)]);labels.append(name+f' yaw{yaw}')
-        sheet(out/f'variant_compare_{identity}.png',rows,labels,['Baseline compiled Reality','Depth candidate','Absolute diff x10'])
+        if not rows:
+            for yaw in (0,25):
+                base=baseline[s,yaw][1][0].cpu()
+                rows.append([base,torch.zeros_like(base),torch.zeros_like(base)])
+                labels.append(f'Baseline yaw {yaw}')
+            columns=['Baseline compiled Reality','No completed candidate','No comparison']
+        else:columns=['Baseline compiled Reality','Depth candidate','Absolute diff x10']
+        sheet(out/f'variant_compare_{identity}.png',rows,labels,columns)
     temporal_rows=[];e2e=[];winning_frames={}
     for s,identity in enumerate(val.ids):
         scene_outputs={};latencies={}
@@ -186,7 +195,7 @@ def main():
     for s,identity in enumerate(val.ids):gif(winning_frames[s],out/f'fast_orbit_{identity}.gif')
     atomic_json(out/'end_to_end_latency.json',dict(scenes=e2e,temporal=temporal_rows,candidate=candidate,temporal_gate_passed=temporal_pass,
         note=candidate_note,scope='Synchronized loop includes current camera-proxy decode/depth/alignment, causal history reprojection/filter/close, compiled refiner, GPU-to-CPU image transfer and cached OpenCV ego lookup/blend; excludes front-reference preparation, nativeJPEG/pose ingest and display. First8frames excluded; no sum-of-components FPS claim.'))
-    atomic_json(out/'summary.json',dict(status='completed',training_updates=0,validation_frames=136,candidate=candidate,temporal_gate_passed=temporal_pass,
+    atomic_json(out/'summary.json',dict(status='completed' if configs else 'matrix_failed',training_updates=0,validation_frames=136,candidate=candidate,temporal_gate_passed=temporal_pass,
         default_promoted=False,visual_review_required=True,total_seconds=time.monotonic()-started))
 
 

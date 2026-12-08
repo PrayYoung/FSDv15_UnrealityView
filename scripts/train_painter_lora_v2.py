@@ -82,7 +82,9 @@ def main():
         model.train();opt.zero_grad(set_to_none=True);terms={}
         for _ in range(config['grad_accum']):
             pairs=consecutive_pairs()
-            with torch.autocast('cuda',dtype=torch.bfloat16):
+            # Checkpoint replay must execute the same casts as the training
+            # forward. The frozen no-grad pass must not seed a shared cache.
+            with torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):
                 b=prepare(train,pairs,codec,False);b,draws=augment_pairs(b)
                 b['rough_z'],_=codec.encode(b['rough_rgb'])
                 style.set_scale(0.)
