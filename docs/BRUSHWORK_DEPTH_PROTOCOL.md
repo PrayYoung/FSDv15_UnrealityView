@@ -7,7 +7,7 @@ Requested by IMG_0362–0364. Two **separate sequential Colab L4 campaigns**, ea
 | Painter v2 / matched v1.4 baseline |4.5|`docs/results/pandaset-painter-lora-v2-512/`|
 | Zero-training depth acceleration |1.5|`docs/results/pandaset-depth-frontend-accel/`|
 
-If a fresh Colab L4 allocation fails and the CLI confirms release and zero units used, the user has authorized a Vast or RunPod fallback. The Vast path uses one RTX 3090 rental per experiment, with a $0.30 hourly ceiling and respective rental caps of $0.75 and $0.30. Vast owns artifact sync and rental destruction. These runs use the same inputs and gates, with timings attributed to their actual GPU.
+If a fresh Colab L4 allocation or GPU readiness check fails before the workload starts, the user has authorized a Vast or RunPod fallback after verified release. The Vast path uses one RTX 3090 rental per experiment, with a $0.30 hourly ceiling and respective rental caps of $0.75 and $0.30. Vast owns artifact sync and rental destruction. These runs use the same inputs and gates, with timings attributed to their actual GPU.
 
 Reserve10% compute-unit headroom and subtract allocation/upload/setup elapsed time. Record actual rate/hardware; do not assume historical RTX3090 or L4 rates. Each campaign gets its own session/state/return. The second campaign runs only after the first reaches a successful engineering terminal state and release is verified; an explicit scientific preflight stop may still permit the independent depth campaign. No training retry is automatically launched.
 

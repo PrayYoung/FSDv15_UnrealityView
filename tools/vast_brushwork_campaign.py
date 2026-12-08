@@ -87,14 +87,19 @@ def main():
     parser.add_argument('--state-dir', type=Path, required=True)
     args = parser.parse_args()
     colab = json.loads(args.colab_state.read_text())
+    launch_error = colab.get('error', '')
+    allocation_failed = 'L4 allocation failed' in launch_error
+    preflight_failed = ('colab_reality_painter_resource.py' in launch_error
+                        or 'L4 resource/early-lease preflight failed' in launch_error)
     if (colab.get('classification') != 'INFRASTRUCTURE_FAILED'
             or not colab.get('released_verified')
-            or 'L4 allocation failed' not in colab.get('error', '')):
-        raise RuntimeError('Vast fallback requires a confirmed Colab allocation failure and cleanup')
+            or colab.get('exec_cli_pid')
+            or not (allocation_failed or preflight_failed)):
+        raise RuntimeError('Vast fallback requires a confirmed Colab startup failure and cleanup')
     before, after = (re.search(r'Current balance:\s*([0-9.]+)', colab.get(key, ''))
                      for key in ('usage_before', 'usage_after'))
-    if not before or not after or before[1] != after[1]:
-        raise RuntimeError('The Colab allocation attempt has no verified zero-charge receipt')
+    if not before or not after or (allocation_failed and before[1] != after[1]):
+        raise RuntimeError('The Colab startup attempt has no verified usage receipt')
     args.state_dir.mkdir(parents=True, exist_ok=True)
     with (args.state_dir / 'queue.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
