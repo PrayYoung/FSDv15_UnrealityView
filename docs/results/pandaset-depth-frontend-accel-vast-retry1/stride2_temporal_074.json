@@ -1,0 +1,8 @@
+{
+  "scene": "074",
+  "frame_delta_l1": 0.020007476210594177,
+  "motion_residual_l1": 0.020876336842775345,
+  "consecutive_frames": 68,
+  "automatic_approval": false,
+  "depth": "eager392; isolates temporal reuse from compilation"
+}

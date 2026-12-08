@@ -1,0 +1,64 @@
+{
+  "files": {
+    "camera_coverage.json": {
+      "bytes": 5001,
+      "sha256": "d83f72a29d6f61185c66d743c1fd744e59f9d1eff4a0e1e3da84ff070c543e4c"
+    },
+    "end_to_end_latency.json": {
+      "bytes": 22204,
+      "sha256": "c29adb5761f9d9f91c0bc39f5d41450ce63e8ddf0f2d46a67881c4f54e069b26"
+    },
+    "fast_orbit_047.gif": {
+      "bytes": 8418197,
+      "sha256": "061243693df5e1f95afc41221e358026cf76675ac9d9dbcfc7e1c1706620dc52"
+    },
+    "fast_orbit_074.gif": {
+      "bytes": 7255859,
+      "sha256": "8b80bf01eb4ccfeafeefefca78fdd0118151e7b2dc611b7afa0ceaa84a56c375"
+    },
+    "frontend_matrix.json": {
+      "bytes": 322712,
+      "sha256": "baa327c6388fe936cfd35202d8383848feed40bc45cc7e905c859ea657b80fd5"
+    },
+    "progress.json": {
+      "bytes": 93,
+      "sha256": "7f08ad2ad3aad5a875b3ededb3d1d2ef950cdf4805db004122ec04c86574ddb3"
+    },
+    "run_config.json": {
+      "bytes": 2433,
+      "sha256": "306fb5b118b61825eeb6949692032bf5eaef7ec18d9518b9ef73db67d68356ff"
+    },
+    "source_manifest.json": {
+      "bytes": 40250,
+      "sha256": "22d84be0d49728f0bea64705cf42339974fe392c3db54c58f5f4307857b4b9ac"
+    },
+    "stride2_compare_047.gif": {
+      "bytes": 17780529,
+      "sha256": "64f806bbcddfd63114bde021a947d594216038b98f5c7c95e0b1f271ff0c97d6"
+    },
+    "stride2_compare_074.gif": {
+      "bytes": 14889620,
+      "sha256": "0d0d74eb1d682b66130c44bc21caa2534f47d0256d69a27b91d289c2547b4066"
+    },
+    "stride2_temporal_047.json": {
+      "bytes": 231,
+      "sha256": "59a1a34a7faa25171d857425a93f0fdab319fb48a1c8b28134d5e59312adca45"
+    },
+    "stride2_temporal_074.json": {
+      "bytes": 233,
+      "sha256": "b5cf9e59b9c0cd2e47d705b8ebff37bc7aa02a12e2f40a506960db2741525ea4"
+    },
+    "summary.json": {
+      "bytes": 257,
+      "sha256": "5f498936ab02505e16193c75a6b8e04e34031c210980baac84d54e8a449eb8e8"
+    },
+    "variant_compare_047.png": {
+      "bytes": 541823,
+      "sha256": "79552947c4560dc6acc400e19f1cce7c1dd2597aa587dd22db1595269d0fb59c"
+    },
+    "variant_compare_074.png": {
+      "bytes": 418761,
+      "sha256": "46c605816efba71d03e6e3b0333d66d7c61df529a39e5e0862583bce5ea25972"
+    }
+  }
+}

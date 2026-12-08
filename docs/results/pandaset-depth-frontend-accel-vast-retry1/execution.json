@@ -1,0 +1,16 @@
+{
+  "backend": "vast",
+  "source_commit": "beaf4f23c76390a563c083165ad0e530b2226242",
+  "classification": "SUCCESS",
+  "gpu": "RTX 3090",
+  "released_verified": true,
+  "returned_bytes": 49700356,
+  "run_id": "vast-20261208T055946Z-4101-2cc8d5",
+  "max_cost_usd": 0.3,
+  "approx_cost_usd": 0.1132,
+  "compute_units_used": null,
+  "verification": {
+    "complete": true,
+    "visual_review_required": true
+  }
+}

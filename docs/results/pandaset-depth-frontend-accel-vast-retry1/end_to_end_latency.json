@@ -1,0 +1,768 @@
+{
+  "scenes": [
+    {
+      "scene": "047",
+      "variants": {
+        "baseline": {
+          "median_ms": 240.6932560261339,
+          "p95_ms": 251.59838020335883,
+          "fps": 4.154665637542509,
+          "frames_measured": 60,
+          "overlay_cache_hit_fraction": 1.0,
+          "overlay_cpu_median_ms": 1.1553263757377863,
+          "overlay_preload": "Each pose sprite warmed before timed loop; dynamic raster cost excluded"
+        },
+        "candidate": {
+          "median_ms": 240.67059508524835,
+          "p95_ms": 1815.9930289024487,
+          "fps": 4.15505683046069,
+          "frames_measured": 60,
+          "overlay_cache_hit_fraction": 1.0,
+          "overlay_cpu_median_ms": 1.2525932397693396,
+          "overlay_preload": "Each pose sprite warmed before timed loop; dynamic raster cost excluded"
+        }
+      }
+    },
+    {
+      "scene": "074",
+      "variants": {
+        "baseline": {
+          "median_ms": 248.53586009703577,
+          "p95_ms": 261.75023780670017,
+          "fps": 4.023564243846222,
+          "frames_measured": 60,
+          "overlay_cache_hit_fraction": 1.0,
+          "overlay_cpu_median_ms": 1.2565965298563242,
+          "overlay_preload": "Each pose sprite warmed before timed loop; dynamic raster cost excluded"
+        },
+        "candidate": {
+          "median_ms": 243.51427354849875,
+          "p95_ms": 250.27712299488485,
+          "fps": 4.106535462697788,
+          "frames_measured": 60,
+          "overlay_cache_hit_fraction": 1.0,
+          "overlay_cpu_median_ms": 1.1243035551160574,
+          "overlay_preload": "Each pose sprite warmed before timed loop; dynamic raster cost excluded"
+        }
+      }
+    }
+  ],
+  "temporal": [
+    {
+      "scene": "047",
+      "candidate": "baseline_6cam_392_eager",
+      "quality": {
+        "decoded_rgb_psnr_db": 120.0,
+        "decoded_rgb_l1": 0.0,
+        "visual_gate_passed": true,
+        "per_frame": [
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          }
+        ]
+      },
+      "temporal": {
+        "frame_delta_l1": 0.04772041365504265,
+        "motion_residual_l1": 0.0,
+        "consecutive_frames": 68
+      }
+    },
+    {
+      "scene": "074",
+      "candidate": "baseline_6cam_392_eager",
+      "quality": {
+        "decoded_rgb_psnr_db": 120.0,
+        "decoded_rgb_l1": 0.0,
+        "visual_gate_passed": true,
+        "per_frame": [
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          },
+          {
+            "decoded_rgb_psnr_db": 120.0,
+            "decoded_rgb_l1": 0.0,
+            "visual_gate_passed": true
+          }
+        ]
+      },
+      "temporal": {
+        "frame_delta_l1": 0.020679820328950882,
+        "motion_residual_l1": 0.0,
+        "consecutive_frames": 68
+      }
+    }
+  ],
+  "candidate": "baseline_6cam_392_eager",
+  "temporal_gate_passed": true,
+  "note": "Numerically parity-qualified candidate; semantic/car/ghost review still required before any default change.",
+  "scope": "Synchronized loop includes current camera-proxy decode/depth/alignment, causal history reprojection/filter/close, compiled refiner, GPU-to-CPU image transfer and cached OpenCV ego lookup/blend; excludes front-reference preparation, nativeJPEG/pose ingest and display. First8frames excluded; no sum-of-components FPS claim."
+}
