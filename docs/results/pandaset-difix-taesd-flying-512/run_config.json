@@ -22,8 +22,6 @@
   "pixel_hole_probability": 0.3,
   "reference_dropout_probability": 0.15,
   "maximum_paid_attempts": 1,
-  "max_cost_usd": 1.5,
-  "hourly_ceiling_usd": 0.35,
   "taesd_min_psnr_db": 17.0,
   "max_taesd_drop_db": 2.5,
   "native_fallback_max_ms": 80.0,

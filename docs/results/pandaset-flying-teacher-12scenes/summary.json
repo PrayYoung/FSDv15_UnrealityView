@@ -513,9 +513,7 @@
       "state": "published",
       "attempts": [
         {
-          "run_id": "vast-20261128T033517Z-84745-c0abad",
           "classification": "SUCCESS",
-          "approx_cost_usd": 0.9196,
           "destroyed_verified": true,
           "source_commit": "99ad78f55dbfee6a196e059a198b96dd8444a875"
         }
@@ -526,44 +524,32 @@
       "state": "published",
       "attempts": [
         {
-          "run_id": "vast-20261128T073200Z-96195-f6e634",
           "classification": "INFRASTRUCTURE_FAILED",
-          "approx_cost_usd": 0.0492,
           "destroyed_verified": true,
           "source_commit": "99ad78f55dbfee6a196e059a198b96dd8444a875"
         },
         {
-          "run_id": "vast-20261128T182609Z-19526-f52db9",
           "classification": "WORKLOAD_FAILED",
-          "approx_cost_usd": 1.646,
           "destroyed_verified": true,
           "source_commit": "99ad78f55dbfee6a196e059a198b96dd8444a875"
         },
         {
-          "run_id": "vast-20261129T022638Z-30965-62c1e6",
           "classification": "INFRASTRUCTURE_FAILED",
-          "approx_cost_usd": 0.0,
           "destroyed_verified": true,
           "source_commit": "a61434728f531b3586125dae856162beccbeeb18"
         },
         {
-          "run_id": "vast-20261129T022900Z-31199-30cdde",
           "classification": "CANCELLED_BEFORE_WORKLOAD",
-          "approx_cost_usd": 0.0057,
           "destroyed_verified": true,
           "source_commit": "a0a4e23e93d9d04a88b715b83a7d71b0a7773b2b"
         },
         {
-          "run_id": "vast-20261129T023145Z-31499-dc4f69",
           "classification": "WORKLOAD_FAILED",
-          "approx_cost_usd": 0.206,
           "destroyed_verified": true,
           "source_commit": "729f38ece4907a0d12e55e1c76b72ea10522c701"
         },
         {
-          "run_id": "vast-20261129T041637Z-33412-c51bf1",
           "classification": "SUCCESS",
-          "approx_cost_usd": 1.0703,
           "destroyed_verified": true,
           "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d"
         }
@@ -574,38 +560,28 @@
       "state": "complete",
       "attempts": [
         {
-          "run_id": "vast-20261129T082148Z-37353-e7cb96",
           "classification": "ARTIFACT_FAILED",
-          "approx_cost_usd": 0.0371,
           "destroyed_verified": true,
           "source_commit": "d16ab8fbe7c35338e4e55daa7491ac544051f30d"
         },
         {
-          "run_id": "vast-20261129T191245Z-45402-85c2a3",
           "classification": "INFRASTRUCTURE_FAILED",
-          "approx_cost_usd": 0.0058,
           "destroyed_verified": true,
           "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
         },
         {
-          "run_id": "vast-20261130T021037Z-50575-f60186",
           "classification": "INFRASTRUCTURE_FAILED",
-          "approx_cost_usd": 0.0,
           "destroyed_verified": true,
           "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
         },
         {
-          "run_id": "vast-20261130T021401Z-50812-ebdc1b",
           "classification": "SUCCESS",
-          "approx_cost_usd": 0.9192,
           "destroyed_verified": true,
           "source_commit": "da1d7755f8dc039b1e874ffebe62c9d4f7709393"
         }
       ]
     }
   ],
-  "total_estimated_rental_cost_usd": 4.8589,
-  "maximum_total_budget_usd": 8,
   "reported_cost_is_provider_invoice": false,
   "visual_approval": false,
   "training_launched": false,

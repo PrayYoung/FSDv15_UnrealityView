@@ -1,11 +1,7 @@
 # Next Campaigns Protocol: Sync-Free Depth Frontend v2 & Paired ControlNet-Distilled Style LoRAs
 
-Frozen protocol before remote GPU execution. Primary backend: `colab` CLI (`L4`, 71.40 CU available); automatic fallback on pre-workload allocation/preflight failure: `vast-run` (`RTX 3090`, `<= $0.30/hr`).
+Frozen protocol before remote GPU execution. Primary backend: `colab` CLI (`L4`); automatic fallback on pre-workload allocation/preflight failure: `vast-run` (`RTX 3090`).
 
-| Campaign | Colab L4 ceiling | Colab max wall | Vast 3090 cap | Vast max wall | Result directory |
-| --- | ---: | ---: | ---: | ---: | --- |
-| `depth_accel_v2` | 1.5 CU | 2400 s | \$0.35 | 2100 s | `docs/results/pandaset-depth-frontend-accel-v2/` |
-| `style_distill_v1` | 4.5 CU | 7200 s | \$0.75 | 6900 s | `docs/results/pandaset-style-distill-lora-512/` |
 
 ## Immutable Baselines and Data Scope
 
@@ -37,12 +33,10 @@ Frozen protocol before remote GPU execution. Primary backend: `colab` CLI (`L4`,
 
 ## Campaign 3: `native_ingest_v1` (Native `1920×1080` Camera JPEG Ingest Benchmark)
 
-- **Budget & Hardware:** Colab L4 ceiling `1.5 CU` (`max_seconds=2400`) or Vast RTX 3090 fallback `$0.35` (`max_price=$0.30/hr`, `max_seconds=2100`).
 - **Scope & Data Policy:** Validation-only (`047`, `074`). Native `1920×1080` camera JPEGs (`00..79.jpg` across the 6 cameras) and camera JSONs are fetched directly into ephemeral remote memory via HTTP Range from pinned `configs/pandaset_archive.json` (CRC32-verified by `ZipFile.read`, `< 160 MiB`, never touching the 8 reserved test scenes or persisting native JPEGs/archives).
 - **Measurements:** Parallel `cv2.imdecode` + `INTER_AREA` resize (`NativeOrbitFrontend`), pose parity check against cached `camera_to_world` (`atol=1e-4`), true raw-JPEG-to-display steady-state 60-frame loop FPS (including live front-reference TAESD encoding) across `proxy_eager_392`, `native_jpeg_eager_392`, and `native_jpeg_compiled_336`, plus 136-frame teacher-relative PSNR / VGG / Hole L1 comparison.
 
 ## Campaign 4: `style_distill_v2` (Stronger ControlNet-Distilled Style LoRAs)
 
-- **Budget & Hardware:** Colab L4 ceiling `5.5 CU` (`max_seconds=7800`) or Vast RTX 3090 fallback `$0.85` (`max_price=$0.30/hr`, `max_seconds=7200`).
 - **Hypothesis:** `style_distill_v1`'s soft contrast (`15.18 dB` Comic, `18.04 dB` Ukiyo-e vs teacher) stemmed from linear-only LoRA capacity, `'remove degradation'` prompt conditioning, photorealistic front-reference cross-view attention, and strong Reality temporal/L1 clamping. Conditioning Difix on style-specific CLIP prompts, adding spatial `3×3` `Conv2d` + `Linear` LoRAs (`ConvLinearPainterLoRA`, zero extra inference pass once fused), supervising **both** interleaved views (`DifixRefiner.forward_both`) against batched 4-step ControlNet teachers, and adding `4×8` spatial-tile Gram/AdaIN + `sobel_l1` edge losses (`DistillLossV2`) recovers bold teacher stylization at the same ~36.5 ms compiled runtime.
 - **Schedule:** `10 train + 2 val` compact caches (`549,583,822` bytes), 3 excluded CUDA preflight updates, 400 updates/style (800 total), eager + compiled parity/timing benchmarks, and full 136-frame validation + `+25°` fast-frontend orbits.

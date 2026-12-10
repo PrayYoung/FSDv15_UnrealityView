@@ -8,18 +8,12 @@
   "checkpoint": {
     "source_experiment": "pandaset-difix-taesd-sharp-512",
     "source_result_commit": "77b3a6a",
-    "source_run_id": "vast-20261202T071954Z-90602-23d992",
     "best_step": 700,
     "explicit_user_visual_override": true,
     "prompt_a_fallback": false,
-    "visual_review_basis": "Same sharp step700 checkpoint explicitly requested for showcasev3 in IMG_0349/IMG_0350;retain prior user visual override and original quality limitations.",
-    "authorization_sources": [
-      "IMG_0349.HEIC",
-      "IMG_0350.HEIC"
-    ],
+    "visual_review_basis": "Same sharp step700 checkpoint explicitly requested for showcasev3;retain prior user visual override and original quality limitations.",
     "adapter_sha256": "8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8",
     "adapter_bytes": 24530672,
-    "retry_authorization": "User: ok then let us start run",
     "dependency_fix_verified_by": "docs/results/pandaset-unrealityview-demo-512-v3/triton_colab_smoke.json"
   },
   "disclosures": [

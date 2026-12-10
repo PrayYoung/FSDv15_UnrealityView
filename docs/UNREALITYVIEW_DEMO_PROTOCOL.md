@@ -18,13 +18,12 @@ The orbit uses the existing Pose B calibration, rotating camera position and ori
 
 Measure warmed CUDA-event median/p95 for the eager BF16 refiner, style pass and combined pass. Test `torch.compile(mode='reduce-overhead')` with channels-last. Both refiner and stylizer latent maximum differences must be below 0.01 before optimized timings are approved. Report compilation/parity failures as results; do not loosen the threshold. CPU overlay timings and present proxy depth/projection wall times are separate. Historical scene-040 front-end timings cannot establish current end-to-end FPS.
 
-One canonical `vast-run` paid attempt, hourly ceiling $0.30 and total cap $1.00. The runner owns setup, transfer, monitoring, return synchronization and destruction. Retrieve only sealed critical media/receipts. Publish no model tensors, private paths, provider credentials or native data. A failed scientific result is not authorization for another attempt.
 
 ## Model terms
 
 Difix uses NVIDIA's research/non-commercial model terms: [model card](https://huggingface.co/nvidia/difix_ref). SD-Turbo is pinned to `b261bac6fd2cf515557d5d0707481eafa0485ec2`: [license](https://huggingface.co/stabilityai/sd-turbo/blob/b261bac6fd2cf515557d5d0707481eafa0485ec2/LICENSE.md). This research showcase does not assert commercial clearance or suitability for driving.
 
-## V2 revision authorized by the user (IMG_0347 / IMG_0348)
+## V2 revision
 
 The user explicitly overrides the prior numerical checkpoint fallback: use the sharp experiment's step-700 EMA, result commit `77b3a6a`. Record this as a user visual-review override; it does not reverse the previously reported PSNR/VGG regression. The same validation scenes remain selection-biased.
 
@@ -34,9 +33,8 @@ The NumPy/Pillow car now uses a compact tapered fastback shell with shared verte
 
 A local sanity sheet uses the scene-047 sharp frame and actual cached intrinsics at -25/0/+25 degrees. Its background is fixed for car-placement inspection, so it is not an orbit reconstruction output.
 
-One fresh paid attempt is authorized for V2, cap $1.00 and hourly ceiling $0.30, canonical runner with verified artifact return and destruction. Publish exclusively to `docs/results/pandaset-unrealityview-demo-512-v2/`. Preserve all files in the previous partial showcase and all prior training result folders. No training, reserved-scene access or native archive downloads. Stop after this attempt; no automatic paid retries.
 
-## V3 revision authorized by the user (IMG_0349 / IMG_0350)
+## V3 revision
 
 Use the same sharp step-700 adapter and only validation caches047/074. No training, native archive downloads or reserved scenes. Publish only to `docs/results/pandaset-unrealityview-demo-512-v3/`; protect both prior showcase directories with hashes.
 
@@ -50,4 +48,3 @@ Style candidates are200/240 with the unchanged RGB-distance0.10 plus0.5Sobel sel
 
 Pin Triton3.1.0 alongside Torch2.5.1, check the imported versions, and execute a tiny compiled CUDA kernel during setup. For the full model benchmark, keep the strict max-abs latent difference<0.01 for both the Difix path (including compiled TAESD input encoding) and the style pass. Approve compiled timings only if both pass. Persist eager/overlay benchmark receipts before attempting the full compile. Never loosen parity, silently suppress compiler errors or call component FPS end-to-end throughput.
 
-One fresh canonical Vast attempt, max$1.00 and hourly<=0.30, with verified artifact return and destruction. Preserve all previous results and checkpoint weights. Stop after this attempt; no automatic paid retries.

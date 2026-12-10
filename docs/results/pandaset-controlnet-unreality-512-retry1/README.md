@@ -1,6 +1,6 @@
 # Depth-ControlNet / LCM wild themes
 
-Execution: **SUCCESS**. Complete return: **True**. Rental destroyed: **True**. Approximate cost: **$0.0561**.
+Execution: **SUCCESS**. Complete return: **True**. Instance cleanup verified: **True**.
 
 Inference-only validation scenes **047 day / 074 night** with the user-selected sharp step-700 EMA. No training, native archive download, or reserved-test access. Prior PSNR/VGG regression of this visually selected checkpoint remains disclosed. Camera latents are decoded proxies, not original-resolution camera images.
 

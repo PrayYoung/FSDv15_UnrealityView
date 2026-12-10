@@ -40,8 +40,6 @@
   "stateless": true,
   "generated_history": false,
   "maximum_paid_attempts": 1,
-  "max_cost_usd": 1.5,
-  "hourly_ceiling_usd": 0.35,
   "visual_approval": true,
   "visual_approval_basis": "User-declared in IMG0334/IMG0335 and request to implement and train",
   "pins": {

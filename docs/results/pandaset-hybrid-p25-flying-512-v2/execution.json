@@ -1,8 +1,6 @@
 {
-  "run_id": "vast-20261201T012234Z-76392-31d21e",
   "source_commit": "cb83c77ffa8df752f3ec4f16349ff8d797fbd028",
   "classification": "SUCCESS",
-  "approx_cost_usd": 0.8417,
   "destroyed_verified": true,
   "verification": {
     "classification": "SUCCESS",

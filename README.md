@@ -108,7 +108,7 @@ flowchart TB
 
 PandaSet has no observed camera at our elevated Pose B. We generate supervision by fitting a **dynamic 3DGS scene** to each recorded clip using six cameras, LiDAR initialization, and whole-clip information. A virtual camera renders **frames 12–79** at Pose B; off-the-shelf reference-guided Difix cleans those renders at **640 × 384**, using the native front camera as its reference.
 
-The [verified export](docs/results/pandaset-flying-teacher-12scenes/README.md) contains **12 scenes: 680 training frames and 136 validation frames**. Targets and camera-only rough inputs are aligned and cached at 512 × 320. The export report records approximately **$4.8589** in rental estimates, not provider invoices. These are generated targets with residual distortion—not real drone photographs or independent novel-view ground truth.
+The [verified export](docs/results/pandaset-flying-teacher-12scenes/README.md) contains **12 scenes: 680 training frames and 136 validation frames**. Targets and camera-only rough inputs are aligned and cached at 512 × 320. These are generated targets with residual distortion—not real drone photographs or independent novel-view ground truth.
 
 The online orbit instead estimates depth from the available cameras and reprojects points into each new camera pose. In v3, current-frame points are unchanged; historical points fill holes only when they lie below **ego z = −1.15 m** or beyond **18 m horizontal range**. This preserves causal road/distant-background filling while rejecting many nearby elevated historical points. It is a spatial heuristic, not moving-object segmentation.
 

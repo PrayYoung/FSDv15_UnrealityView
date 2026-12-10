@@ -1,6 +1,6 @@
 # Native 1920x1080 JPEG camera ingest vs 256x160 TAESD proxy
 
-Execution **SUCCESS**. Complete **True**. Session release verified **True**. Colab L4 unit ceiling **1.5**.
+Execution **SUCCESS**. Complete **True**. Session release verified **True**. GPU **NVIDIA L4** (`colab`).
 
 Only validation scenes (`047`, `074`) were fetched ephemerally in RAM via HTTP Range (zero JPEGs persisted, zero reserved test scenes accessed) along with the compact val cache and sharp step-700 Reality adapter.
 

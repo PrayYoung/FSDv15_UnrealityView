@@ -1,8 +1,8 @@
 # V3 retry: completed media, faster overlays, rejected compiled path
 
-The retry completed all136 four-theme validation frames, both68-frame orbit GIFs, the five-angle contact sheet and HTML viewer. The canonical return was verified and published. The workload took approximately7.4minutes. Reported retry cost was $0.0703 and instance destruction was verified. No new paid job remains active under this run. No training updates, reserved-test access or native archive downloads occurred.
+The retry completed all 136 four-theme validation frames, both 68-frame orbit GIFs, the five-angle contact sheet and HTML viewer. The canonical return was verified and published. The workload took approximately 7.4 minutes and instance cleanup was verified. No training updates, reserved-test access or native archive downloads occurred.
 
-The original setup-failure cost was $0.0475, making the two v3 Vast attempts approximately$0.1178 in total. Its records are preserved under [initial-setup-failure](attempts/initial-setup-failure/ANALYSIS.md). The intervening [Colab smoke test](triton_colab_smoke.json) reproduced and fixed the missing-setuptools error. The retry passed setup and reached actual full-model compilation, so that dependency issue is resolved for the observed runtime.
+The intervening [Colab smoke test](triton_colab_smoke.json) reproduced and fixed the missing-setuptools error. The retry passed setup and reached actual full-model compilation, so that dependency issue is resolved for the observed runtime.
 
 ## Overlay performance
 

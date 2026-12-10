@@ -46,4 +46,4 @@ Best selected variant: `difix_taesd_lora`. The step0 baseline was eligible to wi
 
 All scores compare against generated dynamic3DGS+Difix teachers, not real novel-view ground truth. These validation scenes also select checkpoints; no independent-test claim. M1 includes pinhole-filled pixels. Reference/prompt encoding and the explicit reconstruction front end are excluded from measured refiner latency. No reserved scenes, native archives, style training or orbit training.
 
-[Frozen protocol](https://github.com/PrayYoung/FSDv15_UnrealityView/blob/main/docs/DIFIX_TAESD_TRAINING.md)
+[Frozen protocol](../../IMPLEMENTATION.md)

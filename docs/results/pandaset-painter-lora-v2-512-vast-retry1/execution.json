@@ -5,10 +5,6 @@
   "gpu": "RTX 3090",
   "released_verified": true,
   "returned_bytes": 336097640,
-  "run_id": "vast-20261208T063203Z-4865-592242",
-  "max_cost_usd": 0.75,
-  "approx_cost_usd": 0.3678,
-  "compute_units_used": null,
   "verification": {
     "complete": true,
     "visual_review_required": true

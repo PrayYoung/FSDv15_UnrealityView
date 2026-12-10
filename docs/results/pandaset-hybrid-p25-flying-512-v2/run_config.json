@@ -44,8 +44,6 @@
   "timestep": 200,
   "step0_minimum_validation_psnr_db": 15.0,
   "maximum_paid_attempts": 1,
-  "max_cost_usd": 2.0,
-  "hourly_ceiling_usd": 0.35,
   "baseline_result_commit": "0c2dfb54d61053eed2856e65f5b474d72fba43c0",
   "visual_approval": true,
   "visual_approval_basis": "User approved original12caches and requested IMG0336/0337 v2 experiment",

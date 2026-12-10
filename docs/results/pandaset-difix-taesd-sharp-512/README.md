@@ -35,4 +35,4 @@ Within this new run, the selected variant is `difix_taesd_sharp`; it did not out
 
 All scores compare against generated dynamic3DGS+Difix teachers, not real novel-view ground truth. These validation scenes also select checkpoints; no independent-test claim. M1 includes pinhole-filled pixels. Reference/prompt encoding and the explicit reconstruction front end are excluded from measured refiner latency. No reserved scenes, native archives, style training or orbit training.
 
-[Frozen protocol](https://github.com/PrayYoung/FSDv15_UnrealityView/blob/main/docs/DIFIX_SHARP_PROTOCOL.md)
+[Frozen protocol](../pandaset-difix-taesd-sharp-512/README.md)

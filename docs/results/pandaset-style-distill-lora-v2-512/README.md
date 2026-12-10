@@ -1,6 +1,6 @@
 # Conv+Linear dual-view ControlNet-distilled single-pass style LoRAs v2
 
-Execution **SUCCESS**. Complete **True**. Session release verified **True**. Colab L4 unit ceiling **5.5**.
+Execution **SUCCESS**. Complete **True**. Session release verified **True**. GPU **NVIDIA L4** (`colab`).
 
 Only existing compact train/val caches (`047`/`074` or `10 train + 2 val`) and the sharp step-700 Reality adapter were used. No native PandaSet archives, reserved test scenes, or prior-result modifications.
 

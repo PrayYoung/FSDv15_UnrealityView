@@ -1,6 +1,6 @@
 # Prompt A: sharpness experiment outcome
 
-The run completed 1,000 updates and evaluated all 136 validation frames. The best EMA checkpoint was step 700. Pipeline parity and the three-update CUDA preflight passed. The RTX 3090 workload took approximately 40.5 minutes; provisioning, setup and transfer increased total rental time. Reported cost was $0.2416 and instance destruction was verified.
+The run completed 1,000 updates and evaluated all 136 validation frames. The best EMA checkpoint was step 700. Pipeline parity and the three-update CUDA preflight passed. The RTX 3090 workload took approximately 40.5 minutes and instance cleanup was verified.
 
 The new recipe did not establish an improvement over the previous trained Difix checkpoint:
 

@@ -1,6 +1,6 @@
 # Painter LoRA v2: Reality-anchored brushwork
 
-Execution **SUCCESS**. Complete **True**. Session release verified **True**. Vast RTX 3090 rental cap **$0.75**. Estimated cost **$0.3678**.
+Execution **SUCCESS**. Complete **True**. Session release verified **True**. GPU **RTX 3090**.
 
 Only the existing train/validation compact caches and pinned sharp step700 model were accessed. No native PandaSet archives, reserved test access or prior-result changes. All targets and references are generated/proxy views, not real novel-view ground truth.
 

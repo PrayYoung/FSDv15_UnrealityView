@@ -219,25 +219,17 @@ def publish_campaign(repo, root, s):
         if p.is_file() and p.suffix in ('.json', '.png', '.gif'):
             shutil.copy2(p, destination / p.name)
 
-    balances = [re.search(r'Current balance:\s*([0-9.]+)', s.get(k, '')) for k in ('usage_before', 'usage_after')]
-    used = round(float(balances[0][1]) - float(balances[1][1]), 2) if all(balances) else None
     fields = (
         'backend',
-        'session',
         'source_commit',
         'classification',
         'gpu',
-        'unit_ceiling',
-        'unit_rate_per_hour',
         'released_verified',
         'returned_bytes',
-        'run_id',
-        'max_cost_usd',
-        'approx_cost_usd',
     )
     atomic_json(
         destination / 'execution.json',
-        dict(**{k: s[k] for k in fields if k in s}, compute_units_used=used, verification=verification),
+        dict(**{k: s[k] for k in fields if k in s}, verification=verification),
     )
 
     titles = {
@@ -247,11 +239,7 @@ def publish_campaign(repo, root, s):
         'style_distill_v2': 'Conv+Linear dual-view ControlNet-distilled single-pass style LoRAs v2',
     }
     title = titles[kind]
-    budget = (
-        f"Vast {s.get('gpu')} rental cap **${s['max_cost_usd']:.2f}**. Estimated cost **${s['approx_cost_usd']:.4f}**."
-        if s['backend'] == 'vast'
-        else f"Colab L4 unit ceiling **{s.get('unit_ceiling')}**."
-    )
+    hw_note = f"GPU **{s.get('gpu')}** ({s.get('backend')})."
     scope_note = (
         'Only validation scenes (`047`, `074`) were fetched ephemerally in RAM via HTTP Range (zero JPEGs persisted, zero reserved test scenes accessed) along with the compact val cache and sharp step-700 Reality adapter.'
         if kind == 'native_ingest_v1'
@@ -260,7 +248,7 @@ def publish_campaign(repo, root, s):
     lines = [
         f'# {title}',
         '',
-        f"Execution **{s.get('classification')}**. Complete **{verification.get('complete', False)}**. Session release verified **{s.get('released_verified')}**. {budget}",
+        f"Execution **{s.get('classification')}**. Complete **{verification.get('complete', False)}**. Session release verified **{s.get('released_verified')}**. {hw_note}",
         '',
         scope_note,
         '',
