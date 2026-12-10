@@ -1,0 +1,52 @@
+{
+  "files": {
+    "backend.json": {
+      "bytes": 135,
+      "sha256": "aadabe0ba40b1fe74aa24bb085fdc448e9f1dbe8a0045d7d232447c70ee8ce4d"
+    },
+    "camera_coverage.json": {
+      "bytes": 5012,
+      "sha256": "f50c4fc71154309a8e776a109293fefab0c8c13e4be163c932a7cbd9646cbde2"
+    },
+    "end_to_end_latency.json": {
+      "bytes": 24538,
+      "sha256": "a3d468990cf7f2ce922a14815be9576607779cec97e84ac1a5ea4121b3038a7b"
+    },
+    "fast_orbit_047.gif": {
+      "bytes": 8416001,
+      "sha256": "c2ad747a9b6288703323b5a2c48599bbc82299e3358d0ba55fc6abc22216f157"
+    },
+    "fast_orbit_074.gif": {
+      "bytes": 7243173,
+      "sha256": "0c7f9ee11eeb566f31f3de6e39fbf1a52afb3a23b608ed8bdfd6b85d943fe49c"
+    },
+    "frontend_matrix.json": {
+      "bytes": 81622,
+      "sha256": "d5ec65bbf286704960f0f4dd5bfe9004788b746cdbb12fdcaf707d9f59956cb7"
+    },
+    "progress.json": {
+      "bytes": 105,
+      "sha256": "7d7434e828a7d664867da6d6b8bc838e5700a80dd8c6cde7f603fc7bdda6e551"
+    },
+    "run_config.json": {
+      "bytes": 2612,
+      "sha256": "08287a4472ffc4c859e4c515336d116b194f6ddb1d9edc865d703228dd4b0501"
+    },
+    "summary.json": {
+      "bytes": 296,
+      "sha256": "2da61443b0ac1faced090165df27bcf5e9cf57acde725b57ddfb7c12c80c433f"
+    },
+    "variant_compare_047.png": {
+      "bytes": 2905966,
+      "sha256": "07e5f6111424bcbf10112f8728d29b686b45e11516702c8cabe4523fe1ec568f"
+    },
+    "variant_compare_074.png": {
+      "bytes": 2338965,
+      "sha256": "e08f14baf911aa8737b41bc108057fb6af7c05b7d0ff2120138bf64c539bfe2f"
+    },
+    "worker.log": {
+      "bytes": 8035,
+      "sha256": "06a34cbccab2bd1f3c4b263adf02f4c94be43f31fd99250f8580a81d23a1dd92"
+    }
+  }
+}

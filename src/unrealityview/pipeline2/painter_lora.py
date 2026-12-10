@@ -1,7 +1,9 @@
 """One new adapter on an already-fused Reality model; no extra inference pass."""
-import torch
+import math
 from contextlib import contextmanager
+import torch
 from torch import nn
+import torch.nn.functional as F
 from unrealityview.pipeline2.difix_refiner import CompatibleLoRA
 
 
@@ -56,3 +58,61 @@ class PainterLoRA:
                 for parent,leaf,layer,weight in saved:
                     layer.base.weight.copy_(weight)
                     setattr(self.model.unet.get_submodule(parent),leaf,layer)
+
+
+class CompatibleConv2dLoRA(nn.Module):
+    """Rank-decomposed spatial Conv2d LoRA that fuses cleanly back into base.weight."""
+
+    def __init__(self, base, rank=16, alpha=32):
+        super().__init__()
+        if base.groups != 1:
+            raise ValueError('CompatibleConv2dLoRA only supports groups=1 convolutions')
+        self.base = base.requires_grad_(False)
+        self.factor = alpha / rank
+        kh, kw = base.kernel_size
+        self.lora_a = nn.Parameter(torch.empty(rank, base.in_channels * kh * kw, device=base.weight.device, dtype=torch.float32))
+        self.lora_b = nn.Parameter(torch.zeros(base.out_channels, rank, device=base.weight.device, dtype=torch.float32))
+        nn.init.kaiming_uniform_(self.lora_a, a=math.sqrt(5))
+
+    @property
+    def weight(self):
+        return self.base.weight
+
+    @property
+    def bias(self):
+        return self.base.bias
+
+    def forward(self, x, scale=1.0):
+        y = self.base(x)
+        delta_w = (self.lora_b @ self.lora_a).view_as(self.base.weight).to(x.dtype)
+        delta = F.conv2d(x, delta_w, None, self.base.stride, self.base.padding, self.base.dilation, 1)
+        return y + delta.to(y.dtype) * (self.factor * scale)
+
+    @torch.no_grad()
+    def fused(self):
+        delta_w = (self.lora_b.float() @ self.lora_a.float()).view_as(self.base.weight) * self.factor
+        self.base.weight.add_(delta_w.to(self.base.weight.dtype))
+        return self.base
+
+
+class ConvLinearPainterLoRA(PainterLoRA):
+    """Fused single-pass LoRA adapting both attention/FFN linears and ResNet 3x3 convs."""
+
+    CONV_SUFFIXES = ('conv1', 'conv2', 'conv_out')
+
+    def __init__(self, model, rank=16, alpha=32):
+        super().__init__(model, rank=rank, alpha=alpha)
+        conv_names = [
+            n
+            for n, m in model.unet.named_modules()
+            if isinstance(m, nn.Conv2d)
+            and m.groups == 1
+            and n != 'conv_in'
+            and any(n == s or n.endswith('.' + s) for s in self.CONV_SUFFIXES)
+        ]
+        for name in conv_names:
+            parent, _, leaf = name.rpartition('.')
+            target_parent = model.unet.get_submodule(parent) if parent else model.unet
+            setattr(target_parent, leaf, CompatibleConv2dLoRA(model.unet.get_submodule(name), rank, alpha))
+            self.names.append(name)
+        self.set_scale(1.0)

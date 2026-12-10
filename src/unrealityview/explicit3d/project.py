@@ -137,3 +137,107 @@ def align_camera_scales(depth,k,poses,minimum=30):
     logs=torch.linalg.lstsq(matrix,target[:,None]).solution[:,0];logs=logs-logs[0]
     scales=logs.exp().clamp(.25,4)
     return depth*scales[:,None,None],scales,counts
+
+
+def align_camera_scales_fast(depth, k, poses, minimum=30, record_edges=False):
+    """Sync-free batched overlap log-scale graph matching align_camera_scales."""
+    c, h, w = depth.shape
+    if c < 2:
+        return depth, depth.new_ones(c), ([] if record_edges else None)
+    sample = depth[:, ::8, ::8]
+    small = k.clone()
+    small[:, :2, :] /= 8
+    world = unproject(sample, small, poses).reshape(c, -1, 3)
+    idx_a, idx_b = torch.triu_indices(c, c, offset=1, device=depth.device)
+    xyz = torch.bmm(world[idx_a] - poses[idx_b, None, :3, 3], poses[idx_b, :3, :3])
+    uvz = torch.bmm(xyz, k[idx_b].transpose(1, 2))
+    uv = torch.floor(uvz[..., :2] / xyz[..., 2:3] + 0.5).long()
+    sample_a = sample.reshape(c, -1)[idx_a]
+    ok = (
+        torch.isfinite(xyz).all(-1)
+        & (xyz[..., 2] > 0.5)
+        & (sample_a > 0.5)
+        & (uv[..., 0] >= 0)
+        & (uv[..., 0] < w)
+        & (uv[..., 1] >= 0)
+        & (uv[..., 1] < h)
+    )
+    safe_v = uv[..., 1].clamp(0, h - 1)
+    safe_u = uv[..., 0].clamp(0, w - 1)
+    other = depth[idx_b[:, None], safe_v, safe_u]
+    ratio = xyz[..., 2] / other
+    valid = ok & torch.isfinite(ratio) & (ratio > 0.25) & (ratio < 4.0)
+    counts = valid.sum(dim=-1)
+    safe_logs = torch.where(
+        valid,
+        torch.where(valid, ratio, torch.ones_like(ratio)).log(),
+        torch.full_like(ratio, torch.inf),
+    )
+    sorted_logs, _ = safe_logs.sort(dim=-1)
+    med_idx = ((counts - 1) // 2).clamp(min=0)
+    medians = sorted_logs.gather(1, med_idx[:, None]).squeeze(1)
+    active = counts >= minimum
+    pair_rows = depth.new_zeros((len(idx_a), c))
+    pair_rows.scatter_(1, idx_b[:, None], 1.0)
+    pair_rows.scatter_(1, idx_a[:, None], -1.0)
+    pair_rows = pair_rows * active.to(depth.dtype)[:, None]
+    pair_vals = torch.where(active, medians, depth.new_zeros(len(idx_a)))
+    eye = torch.eye(c, device=depth.device, dtype=depth.dtype)
+    matrix = torch.cat((eye * 0.1, pair_rows, eye[:1] * 10.0), dim=0)
+    target = torch.cat((depth.new_zeros(c), pair_vals, depth.new_zeros(1)), dim=0)
+    logs = torch.linalg.lstsq(matrix, target[:, None]).solution[:, 0]
+    logs = logs - logs[0]
+    scales = logs.exp().clamp(0.25, 4.0)
+    edges = None
+    if record_edges:
+        edges = [
+            dict(a=int(a), b=int(b), samples=int(n))
+            for a, b, n in zip(idx_a.tolist(), idx_b.tolist(), counts.tolist())
+            if n >= minimum
+        ]
+    return depth * scales[:, None, None], scales, edges
+
+
+def rasterize_batched_history(points_seq, colors_seq, valid_seq, target_pose, target_k, size):
+    """Sync-free bit-packed (age, z, id) z-buffer matching live-first composite."""
+    t_steps, n_pts, _ = points_seq.shape
+    if t_steps > 15 or n_pts > (1 << 20):
+        raise ValueError('Batched history exceeds bit-packed key capacity')
+    w, h = size
+    xyz = (points_seq - target_pose[:3, 3]) @ target_pose[:3, :3]
+    uvz = xyz @ target_k.T
+    z = xyz[..., 2]
+    uv = uvz[..., :2] / z[..., None]
+    good = (
+        torch.isfinite(xyz).all(-1)
+        & torch.isfinite(uv).all(-1)
+        & torch.isfinite(colors_seq).all(-1)
+        & (z > 0.05)
+        & valid_seq
+    )
+    ij = torch.floor(torch.nan_to_num(uv, nan=-1e6, posinf=1e6, neginf=-1e6).clamp(-1e6, 1e6) + 0.5).long()
+    good &= (ij[..., 0] >= 0) & (ij[..., 0] < w) & (ij[..., 1] >= 0) & (ij[..., 1] < h)
+    sentinel_key = 15 << 52
+    dummy_pixel = w * h
+    pixel = torch.where(good, ij[..., 1] * w + ij[..., 0], dummy_pixel).reshape(-1)
+    safe_z = torch.where(good, z.float(), torch.ones_like(z, dtype=torch.float32))
+    z_bits = safe_z.view(torch.int32).to(torch.int64) & 0xFFFFFFFF
+    ages = torch.arange(t_steps, device=z.device, dtype=torch.int64)[:, None].expand(t_steps, n_pts)
+    local_ids = torch.arange(n_pts, device=z.device, dtype=torch.int64)[None, :].expand(t_steps, n_pts)
+    keys = torch.where(good, (ages << 52) | (z_bits << 20) | local_ids, sentinel_key).reshape(-1)
+    winner_key = torch.full((w * h + 1,), sentinel_key, device=z.device, dtype=torch.int64)
+    winner_key.scatter_reduce_(0, pixel, keys, reduce='amin', include_self=True)
+    w_keys = winner_key[:w * h]
+    observed_flat = w_keys < sentinel_key
+    win_age = (w_keys >> 52).clamp(0, t_steps - 1)
+    win_id = (w_keys & 0xFFFFF).clamp(0, n_pts - 1)
+    colors_flat = colors_seq.reshape(t_steps * n_pts, 3)
+    rgb_flat = torch.where(
+        observed_flat[:, None],
+        colors_flat[win_age * n_pts + win_id],
+        torch.zeros((w * h, 3), device=z.device, dtype=colors_seq.dtype),
+    )
+    live_covered = observed_flat & (win_age == 0)
+    win_z = ((w_keys >> 20) & 0xFFFFFFFF).to(torch.int32).view(torch.float32).to(points_seq.dtype)
+    live_depth = torch.where(live_covered, win_z, torch.full_like(win_z, torch.inf))
+    return rgb_flat.reshape(h, w, 3), observed_flat.reshape(h, w), live_depth.reshape(h, w)

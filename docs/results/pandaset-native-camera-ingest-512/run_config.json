@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "source_result_commit": "77b3a6a",
+    "step": 700,
+    "adapter_sha256": "8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8",
+    "adapter_bytes": 24530672,
+    "visual_review_basis": "User-selected sharp EMA; earlier PSNR/VGG regression remains disclosed"
+  },
+  "depth": {
+    "source": {
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2.git",
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf"
+    },
+    "model": {
+      "repo": "depth-anything/Depth-Anything-V2-Metric-VKITTI-Small",
+      "revision": "c725b8589bdf6ab04072cab74c0467830db80d6d",
+      "filename": "depth_anything_v2_metric_vkitti_vits.pth",
+      "sha256": "9203e538d35255c90dda4b7fedb47ff33fe725497bcca3b1e53b3a65ee63f0cb"
+    },
+    "encoder": "vits",
+    "max_depth": 80,
+    "input_size": 518
+  },
+  "archive": {
+    "repo": "georghess/pandaset",
+    "filename": "pandaset.zip",
+    "revision": "e2e123aea3b3132c67f4b395ec6120f63e190271",
+    "bytes": 44520528731,
+    "sha256": "6e2f978fe8e98a8708ca00acae86415096868eccc2effe9826db57514582433e"
+  },
+  "validation": [
+    "047",
+    "074"
+  ],
+  "reserved_test_access": false,
+  "native_persisted": false,
+  "scope": "Ephemeral RAM HTTP-Range fetch of 047/074 native 1920x1080 JPEGs; live front-ref encode included in all steady-state loops"
+}

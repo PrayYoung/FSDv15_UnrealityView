@@ -1,0 +1,162 @@
+{
+  "rows": [
+    {
+      "scene": "047",
+      "yaw": -25,
+      "active_pixels": 157184,
+      "observed_pixels": 133158,
+      "winning_active_fraction": {
+        "0": 0.30496740341186523,
+        "1": 0.10867518186569214,
+        "2": 0.29400575160980225,
+        "3": 0.002169431885704398,
+        "4": 0.13732948899269104,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "047",
+      "yaw": -12,
+      "active_pixels": 157184,
+      "observed_pixels": 124096,
+      "winning_active_fraction": {
+        "0": 0.28147265315055847,
+        "1": 0.1579422801733017,
+        "2": 0.25928211212158203,
+        "3": 0.012679407373070717,
+        "4": 0.07811863720417023,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "047",
+      "yaw": 0,
+      "active_pixels": 157184,
+      "observed_pixels": 118516,
+      "winning_active_fraction": {
+        "0": 0.2794432044029236,
+        "1": 0.19284404814243317,
+        "2": 0.22651159763336182,
+        "3": 0.030212998390197754,
+        "4": 0.02498345822095871,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "047",
+      "yaw": 12,
+      "active_pixels": 157184,
+      "observed_pixels": 122203,
+      "winning_active_fraction": {
+        "0": 0.3056354224681854,
+        "1": 0.22145383059978485,
+        "2": 0.1533680260181427,
+        "3": 0.07739973068237305,
+        "4": 0.019594868645071983,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "047",
+      "yaw": 25,
+      "active_pixels": 157184,
+      "observed_pixels": 124289,
+      "winning_active_fraction": {
+        "0": 0.31658437848091125,
+        "1": 0.25413528084754944,
+        "2": 0.07498854398727417,
+        "3": 0.13053491711616516,
+        "4": 0.014479844830930233,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "074",
+      "yaw": -25,
+      "active_pixels": 157184,
+      "observed_pixels": 108446,
+      "winning_active_fraction": {
+        "0": 0.20787738263607025,
+        "1": 0.11501806229352951,
+        "2": 0.20920704305171967,
+        "3": 0.0089258449152112,
+        "4": 0.14890192449092865,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "074",
+      "yaw": -12,
+      "active_pixels": 157184,
+      "observed_pixels": 106500,
+      "winning_active_fraction": {
+        "0": 0.18801531195640564,
+        "1": 0.15049877762794495,
+        "2": 0.19025473296642303,
+        "3": 0.029137825593352318,
+        "4": 0.11964321881532669,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "074",
+      "yaw": 0,
+      "active_pixels": 157184,
+      "observed_pixels": 105277,
+      "winning_active_fraction": {
+        "0": 0.18399454653263092,
+        "1": 0.17428618669509888,
+        "2": 0.1742098331451416,
+        "3": 0.058778245002031326,
+        "4": 0.07850035279989243,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "074",
+      "yaw": 12,
+      "active_pixels": 157184,
+      "observed_pixels": 105466,
+      "winning_active_fraction": {
+        "0": 0.19360747933387756,
+        "1": 0.1965021789073944,
+        "2": 0.16324816644191742,
+        "3": 0.08645918220281601,
+        "4": 0.0311545692384243,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    },
+    {
+      "scene": "074",
+      "yaw": 25,
+      "active_pixels": 157184,
+      "observed_pixels": 107016,
+      "winning_active_fraction": {
+        "0": 0.2121971696615219,
+        "1": 0.22283437848091125,
+        "2": 0.12429381906986237,
+        "3": 0.11503715068101883,
+        "4": 0.0064701237715780735,
+        "5": 0.0
+      },
+      "note": "Exact z-buffer winner provenance across live and causal history; tie/live priority unchanged; pinhole-filled pixels excluded"
+    }
+  ],
+  "camera_names": [
+    "front",
+    "front_left",
+    "front_right",
+    "left",
+    "right",
+    "back"
+  ]
+}

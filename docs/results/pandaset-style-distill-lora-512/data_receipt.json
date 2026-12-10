@@ -1,0 +1,347 @@
+{
+  "train": [
+    "040",
+    "006",
+    "067",
+    "034",
+    "011",
+    "084",
+    "073",
+    "027",
+    "024",
+    "099"
+  ],
+  "val": [
+    "047",
+    "074"
+  ],
+  "manifests": [
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
+      "sequence": "040",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 46359776,
+      "raw_safetensors_sha256": "30c03c621dde6e117ed12dd5c571dfb37e21d041088ab6aa3e98edf606f29438",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 42772416,
+          "sha256": "27917afc50bfd64db130bde66392849bf7124ca879ac0bb6c4b1835d28a5a6f0"
+        },
+        "metadata.json": {
+          "bytes": 25185,
+          "sha256": "d777449a6364f37a5878e0c2c1fe87dd094f5963aa5baa6f0c74fa7841d537a1"
+        },
+        "quality.json": {
+          "bytes": 234,
+          "sha256": "de05e0bbd3b45eace900a3ef97b4dbd2e724d69775f6a381cbf428772815614d"
+        },
+        "inspection.png": {
+          "bytes": 1340675,
+          "sha256": "94de1c8ae2a749ee2b4431dd46baa5135f68779a6100d54e8dbccb7d471575be"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
+      "sequence": "006",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 47589962,
+      "raw_safetensors_sha256": "7e79e3e2f2d0a8246ba503db719654639e2fbd2c0957f9ef6ea9dd18cb81d395",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 43979224,
+          "sha256": "860e4dbb6ad9ba944ab747531846803328909b3c61cc811b1500d90f617aa8cb"
+        },
+        "metadata.json": {
+          "bytes": 25184,
+          "sha256": "d34684df775e4d7e691eb1ace7441e9c08f67425e6f0bc4d49dac4c0e985db5c"
+        },
+        "quality.json": {
+          "bytes": 233,
+          "sha256": "8f415ef468c5de3f4215667c3835a123524c4d611950b90b582174c2f72fcc0f"
+        },
+        "inspection.png": {
+          "bytes": 1344370,
+          "sha256": "a9c2f8ec756f841ba874ddf5d9b809065b86e1aad31f86cfc629f4331a17b9c8"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
+      "sequence": "067",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 42608714,
+      "raw_safetensors_sha256": "b276c2e38ffc6c0c30bfec46798fe95ca926d020e23274fe51a3b12463539869",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 38804240,
+          "sha256": "39f345638e991dcf9079fc506dcf892a2e455178134fdd47c8d2d0d846e94392"
+        },
+        "metadata.json": {
+          "bytes": 25188,
+          "sha256": "b35ca34db4a50ad711e846e5a583fbdb113105822f80a10b6d3b1c9f080bc8d0"
+        },
+        "quality.json": {
+          "bytes": 237,
+          "sha256": "b5cd982c17811055015777e868d6774edf04aefcad3d321a95fcf7bdaf16e136"
+        },
+        "inspection.png": {
+          "bytes": 1087192,
+          "sha256": "afa23669cd042821d72a13056c9edc419e764e75644cfb2781853775d3770cb0"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "sequence": "034",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 48099248,
+      "raw_safetensors_sha256": "ca65acc2841c5c497b968960e697e34c48c052167b097100db4ace25b4c67a5c",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 44713296,
+          "sha256": "3244e457ba63e33b79dedb17eb380df2d7c3234a8a95e561ee030abc93e0e953"
+        },
+        "metadata.json": {
+          "bytes": 25187,
+          "sha256": "0619d9507a6d8b6d246341ba15dff1ff771ed4287f81fcc82dd8de47846afc1d"
+        },
+        "quality.json": {
+          "bytes": 236,
+          "sha256": "6a7e7d312ca1b121c541663c92572d849b7511390189b0ac41a777c7e5b3b00f"
+        },
+        "inspection.png": {
+          "bytes": 1399098,
+          "sha256": "d363f1e20584b9d9445eac92363332706bb26a39ea561d30ef1f3995ed6065ea"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "sequence": "011",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 49222762,
+      "raw_safetensors_sha256": "01a2c4e2cf71261dd7c64afd4aa1f553acd00507c4f18bb574757cb3a0c51764",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 45731197,
+          "sha256": "90cc18c91138a7f09185d679b9c3e58d71d2afdff693021604b11b02ab227f0e"
+        },
+        "metadata.json": {
+          "bytes": 25186,
+          "sha256": "ec1a297171b1449bc65c841fbaa431fa5457883a5fa8f573f0aa9de740522206"
+        },
+        "quality.json": {
+          "bytes": 235,
+          "sha256": "4ff3977dc15cdb9f40aa27d26924b8e2b0469d132e603b4e6084ed389344e0ae"
+        },
+        "inspection.png": {
+          "bytes": 1401082,
+          "sha256": "bf4b80c51cc51167d31b3c97e101bdccb9624fdd95e5cf209920f04d3e92baec"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "sequence": "084",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 51562416,
+      "raw_safetensors_sha256": "4c7fc2154b59a6536d6876da542aebc662a1d09a19e7aad68d724fcbf54d8bb9",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 48354075,
+          "sha256": "1c968d2c716f28df4fdd95e03c9d3712f6d5b47fe466f6d0107a083c4bf9a360"
+        },
+        "metadata.json": {
+          "bytes": 25186,
+          "sha256": "01065c1c01a8e74ddfddc0f38a97b4c3a8cce7484f1b0d66748ded053b0adddf"
+        },
+        "quality.json": {
+          "bytes": 235,
+          "sha256": "44e44949ecfa5b7da26310ffd129f909574da119af9e7f16a1e9291335f84aca"
+        },
+        "inspection.png": {
+          "bytes": 1557994,
+          "sha256": "cb98fd78f18c63e4f9af009a3cab838e4d25b0377844119cf3517e407b9db760"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7f7b5ed304213c9bd1671fedf86d391e28bce53f2b1d996e778a0f97c10f040e",
+      "sequence": "073",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 44860812,
+      "raw_safetensors_sha256": "ee1ee6517380d707ff47d91ff3922075c52ce77846bee51a2031d926fb3e02bd",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 41111968,
+          "sha256": "4b73b4cf9e4a36409fd1d3b1b91bb20f3847af42e7fa98bf8dd892724e5c521c"
+        },
+        "metadata.json": {
+          "bytes": 25186,
+          "sha256": "d646aa147cccbaab96170eac039420674ebe5d32d77f958791d5d1c63d37c673"
+        },
+        "quality.json": {
+          "bytes": 235,
+          "sha256": "4b6960257591715b29603a9b323f0990c5c39be30fc15c609bac226120578fd1"
+        },
+        "inspection.png": {
+          "bytes": 1160036,
+          "sha256": "698ee7faba11d47618d0f71bdb5decd9fa4429f77a08de44b6c1d9958b452db7"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "sequence": "027",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 47774614,
+      "raw_safetensors_sha256": "909d9e6e327ded8b9a09d85a337d68b18faf5e85f94bdd1ff0e24045f5e2f96a",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 44234462,
+          "sha256": "ee2312a5ad9b890f5843503ad3c364813235417dc19815506ca1e88e4f98023d"
+        },
+        "metadata.json": {
+          "bytes": 25187,
+          "sha256": "13e7a751acd90fc2e3e917249e8d4ebf3ceb62b3a023a9522e39c57bd2b12c65"
+        },
+        "quality.json": {
+          "bytes": 236,
+          "sha256": "1365d70451f42c87c619ba9f883d81f546671d5c0ca6d449c7f2d598e02ea38f"
+        },
+        "inspection.png": {
+          "bytes": 1399196,
+          "sha256": "96a1c1eb552374cd7eb479330c8680046558c34bcf24b9020e078020c1e5e282"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "sequence": "024",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 47885860,
+      "raw_safetensors_sha256": "167d5a5813c61113508454fd3105692750ccb045e5ac06f9d34848f0db18195e",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 44392408,
+          "sha256": "c899962b8171756a14f15de94b63ec9782c47783d2be3b55d128b00474184d55"
+        },
+        "metadata.json": {
+          "bytes": 25186,
+          "sha256": "f5a0d8924b0ea0598df818205af2d69b70bf0d6dbffa825d3001abb19862a23f"
+        },
+        "quality.json": {
+          "bytes": 235,
+          "sha256": "68258d0dae6c5d1227de02d658435d7ffce4894313bbe49258196f9087ec44bb"
+        },
+        "inspection.png": {
+          "bytes": 1306076,
+          "sha256": "e8e26547336d9854e8b752f6da1a18fc9b66254fb30f3fa79fceec58792abfdd"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "sequence": "099",
+      "split": "train",
+      "frames": 68,
+      "raw_safetensors_bytes": 53773586,
+      "raw_safetensors_sha256": "59061ca4444803f89b569ae5a2048327f56b5bfbff887a68d983f54da3646a00",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 50636485,
+          "sha256": "cae4ad99c53d9421b717114460a3e24a6b631a450ef3019c342160e2c9654e1c"
+        },
+        "metadata.json": {
+          "bytes": 25187,
+          "sha256": "6277078d1d9a45f6f17b419a905d551e946d6c642e0ba1226038edf3dc924011"
+        },
+        "quality.json": {
+          "bytes": 236,
+          "sha256": "70e4fa1401dd1d755a818480f98868f42ec1a0d3141510f7fe853fac53f90ecc"
+        },
+        "inspection.png": {
+          "bytes": 1609446,
+          "sha256": "d3a638b47b9f48e92478ba399f831f30a6088a0e34d3fe52069b707a890adc9a"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "ae9b69e03f0a38e5e7bfa674124dc7c481fe461c80954cc282b82a715a9de339",
+      "sequence": "047",
+      "split": "val",
+      "frames": 68,
+      "raw_safetensors_bytes": 48944282,
+      "raw_safetensors_sha256": "9b3cac34445e1ef20a3c5d32c627be0e8c10c6a4f361a56bbe0538a692ac5e92",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 45474454,
+          "sha256": "c1b6fa04243d10e0c8702c1d41c0e9469156566b1cf0776e0a967055dff615be"
+        },
+        "metadata.json": {
+          "bytes": 25186,
+          "sha256": "6e2b6a4329db55c4fdc6b4036c3095df77ddf3fb52031cd58a0c150bc1d012fe"
+        },
+        "quality.json": {
+          "bytes": 237,
+          "sha256": "c285d8e24c35e74d99182132409121b5dc09ef3ddedb46256fe3660ec6f68a0b"
+        },
+        "inspection.png": {
+          "bytes": 1405538,
+          "sha256": "ca6ce6c4c02e01d1e923c7641f4830f2867a56cc8c18d8b9bb87be795b279595"
+        }
+      }
+    },
+    {
+      "schema": "unrealityview.flying.v1",
+      "recipe_hash": "7183d3f2c92b23f40bb24ae0da80b402dbc0c7233e1c19a2f270c33f4b6d5622",
+      "sequence": "074",
+      "split": "val",
+      "frames": 68,
+      "raw_safetensors_bytes": 46673022,
+      "raw_safetensors_sha256": "0b357ddf23c216e0499ac876e1591dc086154c5d80f12cb6be8ec3b36799346d",
+      "files": {
+        "cache.safetensors.gz": {
+          "bytes": 42864537,
+          "sha256": "ae4893399aecfeee0f8d75934cb7420b98a08cbdcdc40a4985c44a3f83ea918a"
+        },
+        "metadata.json": {
+          "bytes": 25184,
+          "sha256": "6efbb5e914c5126424fa39b0705c8e6e21aa0cbf6f028e90edae6d706ce1bf8c"
+        },
+        "quality.json": {
+          "bytes": 235,
+          "sha256": "0a69bf010076afc4f6681264843e599e550feeba7ba16c2f4d735d098e50b01d"
+        },
+        "inspection.png": {
+          "bytes": 1188697,
+          "sha256": "79ce38b46b60fc7431aa2b142d032ebd9af7d643b186abb77632ef877e138a1f"
+        }
+      }
+    }
+  ],
+  "reserved_test_access": false,
+  "native_archive_download": false,
+  "target": "Paired 4-step Depth+Canny ControlNet/LCM teachers generated on Reality; not real-world novel-view GT"
+}

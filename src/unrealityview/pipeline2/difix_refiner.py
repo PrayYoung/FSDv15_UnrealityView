@@ -63,6 +63,13 @@ class DifixRefiner(nn.Module):
         self.current_masks=torch.cat((mask,observed),1)
         try: return self.joint_step(interleave(rough,reference))[::2]
         finally: self.current_masks=None
+    def forward_both(self,rough,reference,mask,observed):
+        self.current_masks=torch.cat((mask,observed),1)
+        try:
+            both=self.joint_step(interleave(rough,reference))
+            return both[0::2],both[1::2]
+        finally:
+            self.current_masks=None
     def forward_single_view(self,rough,mask,observed):
         # The entry point imports stylizer before the custom loader patches attention.
         from unrealityview.demo.stylizer import single_view_attention

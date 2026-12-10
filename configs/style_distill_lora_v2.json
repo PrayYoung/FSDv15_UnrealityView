@@ -1,0 +1,39 @@
+{
+  "styles": ["comic", "ukiyoe"],
+  "prompts": {
+    "comic": "bold comic book graphic novel illustration of cars driving on a city street, heavy black ink outlines, vibrant cel shading, crisp lineart",
+    "ukiyoe": "traditional Japanese ukiyo-e woodblock print of vehicles on a city avenue, Hokusai and Hiroshige style, crisp sumi ink outlines, flat Prussian blue and warm ochre mineral pigments, carved woodgrain shading"
+  },
+  "difix_prompts": {
+    "reality": "remove degradation",
+    "comic": "comic book graphic novel street scene, bold black ink outlines, vibrant cel shading",
+    "ukiyoe": "traditional Japanese ukiyo-e woodblock print street scene, crisp sumi ink outlines, flat mineral pigments"
+  },
+  "teacher_settings": {
+    "comic": {"steps": 4, "strength": 0.70, "depth_scale": 0.75, "canny_scale": 0.30, "use_canny": true, "seed_base": 917},
+    "ukiyoe": {"steps": 4, "strength": 0.72, "depth_scale": 0.75, "canny_scale": 0.30, "use_canny": true, "seed_base": 931}
+  },
+  "rank": 16,
+  "alpha": 32,
+  "updates_per_style": 400,
+  "micro_batch": 4,
+  "grad_accum": 4,
+  "learning_rate": 0.0002,
+  "minimum_learning_rate": 0.00002,
+  "warmup_updates": 40,
+  "weight_decay": 0.01,
+  "ema_decay": 0.99,
+  "gradient_clip": 1.0,
+  "hole_dropout_prob": 0.30,
+  "reference_dropout_prob": 0.15,
+  "weights": {
+    "rgb_l1": 0.65,
+    "edge_l1": 0.85,
+    "perceptual": 0.75,
+    "patch_style": 0.75,
+    "latent": 0.30,
+    "ref_latent": 0.25,
+    "lights": 0.25,
+    "temporal": 0.35
+  }
+}

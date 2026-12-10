@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "training_updates": 0,
+  "validation_frames": 136,
+  "candidate": "fast_6cam_392_eager",
+  "fastest_compiled": "fast_6cam_336_compiled",
+  "temporal_gate_passed": true,
+  "default_promoted": false,
+  "visual_review_required": true,
+  "total_seconds": 540.115153676
+}

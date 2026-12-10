@@ -1,0 +1,178 @@
+{
+  "styles": [
+    "comic",
+    "ukiyoe"
+  ],
+  "prompts": {
+    "comic": "bold comic book graphic novel illustration of cars driving on a city street, heavy black ink outlines, vibrant cel shading, crisp lineart",
+    "ukiyoe": "traditional Japanese ukiyo-e woodblock print of vehicles on a city avenue, Hokusai and Hiroshige style, crisp sumi ink outlines, flat Prussian blue and warm ochre mineral pigments, carved woodgrain shading"
+  },
+  "teacher_settings": {
+    "comic": {
+      "steps": 4,
+      "strength": 0.7,
+      "depth_scale": 0.75,
+      "canny_scale": 0.3,
+      "use_canny": true,
+      "seed_base": 917
+    },
+    "ukiyoe": {
+      "steps": 4,
+      "strength": 0.72,
+      "depth_scale": 0.75,
+      "canny_scale": 0.3,
+      "use_canny": true,
+      "seed_base": 931
+    }
+  },
+  "rank": 16,
+  "alpha": 32,
+  "updates_per_style": 400,
+  "micro_batch": 4,
+  "grad_accum": 4,
+  "learning_rate": 0.0002,
+  "minimum_learning_rate": 2e-05,
+  "warmup_updates": 40,
+  "weight_decay": 0.01,
+  "ema_decay": 0.99,
+  "gradient_clip": 1.0,
+  "hole_dropout_prob": 0.3,
+  "reference_dropout_prob": 0.15,
+  "weights": {
+    "rgb_l1": 1.5,
+    "perceptual": 0.6,
+    "latent": 0.35,
+    "lights": 0.5,
+    "temporal": 0.75
+  },
+  "checkpoint": {
+    "source_result_commit": "77b3a6a",
+    "step": 700,
+    "adapter_sha256": "8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8",
+    "adapter_bytes": 24530672,
+    "visual_review_basis": "User-selected sharp EMA; earlier PSNR/VGG regression remains disclosed"
+  },
+  "depth": {
+    "source": {
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2.git",
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf"
+    },
+    "model": {
+      "repo": "depth-anything/Depth-Anything-V2-Metric-VKITTI-Small",
+      "revision": "c725b8589bdf6ab04072cab74c0467830db80d6d",
+      "filename": "depth_anything_v2_metric_vkitti_vits.pth",
+      "sha256": "9203e538d35255c90dda4b7fedb47ff33fe725497bcca3b1e53b3a65ee63f0cb"
+    },
+    "encoder": "vits",
+    "max_depth": 80,
+    "input_size": 518
+  },
+  "controlnet_pins": {
+    "base": {
+      "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "files": {
+        "model_index.json": {
+          "sha256": "e2f6f22e274374010aec30c79eb2d6e53fff4a36ac0225523a92cb2d41a83347",
+          "bytes": 541
+        },
+        "scheduler/scheduler_config.json": {
+          "sha256": "699cce92eb7c122e2eb7dfdea78e6187fda76a5ed4a8e42319b85610e620e091",
+          "bytes": 308
+        },
+        "unet/config.json": {
+          "sha256": "78f474de6bab3d893868f37be97b636ae65c0df3073ed3256ca458ff599b5f96",
+          "bytes": 743
+        },
+        "unet/diffusion_pytorch_model.fp16.safetensors": {
+          "sha256": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "bytes": 1719125304
+        },
+        "text_encoder/config.json": {
+          "sha256": "845df614cb9327ae7bbea027316246fae917827407da6df13572e41b5f93b4cc",
+          "bytes": 617
+        },
+        "text_encoder/model.fp16.safetensors": {
+          "sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "bytes": 246144864
+        },
+        "tokenizer/tokenizer_config.json": {
+          "sha256": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+          "bytes": 806
+        },
+        "tokenizer/special_tokens_map.json": {
+          "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+          "bytes": 472
+        },
+        "tokenizer/merges.txt": {
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+          "bytes": 524619
+        },
+        "tokenizer/vocab.json": {
+          "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+          "bytes": 1059962
+        },
+        "README.md": {
+          "sha256": "2079161f9df7524bd9eca5e53ff5911271b8551e0f868b7b5a92b84776df28a3",
+          "bytes": 14461
+        }
+      },
+      "model_card_license": "creativeml-openrail-m"
+    },
+    "lcm_lora": {
+      "repo": "latent-consistency/lcm-lora-sdv1-5",
+      "revision": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+      "files": {
+        "pytorch_lora_weights.safetensors": {
+          "sha256": "8f90d840e075ff588a58e22c6586e2ae9a6f7922996ee6649a7f01072333afe4",
+          "bytes": 134621556
+        },
+        "README.md": {
+          "sha256": "cdb9c82b7c7b6f43976b4b274e9eb594f60e6db20f224d2731db5be3ac70d741",
+          "bytes": 7214
+        }
+      },
+      "model_card_license": "openrail++"
+    },
+    "depth_controlnet": {
+      "repo": "lllyasviel/control_v11f1p_sd15_depth",
+      "revision": "539f99181d33db39cf1af2e517cd8056785f0a87",
+      "files": {
+        "config.json": {
+          "sha256": "ee789f6b46cd8c443c80ffb81e5c05e14b8b3cbec9e861829bfa3d2a6d3ee16f",
+          "bytes": 945
+        },
+        "diffusion_pytorch_model.fp16.safetensors": {
+          "sha256": "838f3e848cb93231d41084d858d117416ab32907a5c8c80c421a131d101ba1ef",
+          "bytes": 722598642
+        },
+        "README.md": {
+          "sha256": "f756a86480448fc1c8d5d45ea638e1c5ba4e7fbbedbc9b5f5657a390fe81f9b1",
+          "bytes": 16998
+        }
+      },
+      "model_card_license": "openrail"
+    },
+    "canny_controlnet": {
+      "repo": "lllyasviel/control_v11p_sd15_canny",
+      "revision": "115a470d547982438f70198e353a921996e2e819",
+      "files": {
+        "config.json": {
+          "sha256": "8f13c37bac4c495785d6b5edcd604c013776690794d2dddff7579bbc70960801",
+          "bytes": 996
+        },
+        "diffusion_pytorch_model.fp16.safetensors": {
+          "sha256": "9ed3a7f834aca0d2b26f9c7f186b3ee29465de1d13e152459e8c9cbb25a0c0bc",
+          "bytes": 722598642
+        },
+        "README.md": {
+          "sha256": "93ce5062d26a7ea3e9ac6377a153ba7afbadd338ecffadc4ccb3106767cc381d",
+          "bytes": 16599
+        }
+      },
+      "model_card_license": "openrail"
+    }
+  },
+  "gpu": "NVIDIA L4",
+  "inference": "Single merged Difix+TAESD UNet pass; 4-step ControlNet teacher offline"
+}

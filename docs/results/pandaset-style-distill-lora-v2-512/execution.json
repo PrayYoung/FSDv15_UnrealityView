@@ -1,0 +1,16 @@
+{
+  "backend": "colab",
+  "session": "uv-style_distill_v2-1210-212059",
+  "source_commit": "3a0c5984cf9087a62ea8a5d94933d4ac9f1f9609",
+  "classification": "SUCCESS",
+  "gpu": "L4",
+  "unit_ceiling": 5.5,
+  "unit_rate_per_hour": 2.73,
+  "released_verified": true,
+  "returned_bytes": 268036968,
+  "compute_units_used": 4.32,
+  "verification": {
+    "complete": true,
+    "visual_review_required": true
+  }
+}

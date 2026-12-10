@@ -18,6 +18,18 @@ PROMPTS = {
 
 
 class ExactStepControlNetPipeline(StableDiffusionControlNetImg2ImgPipeline):
+    @property
+    def device(self) -> torch.device:
+        return self.unet.device
+
+    @property
+    def dtype(self) -> torch.dtype:
+        return self.unet.dtype
+
+    @property
+    def _execution_device(self) -> torch.device:
+        return self.unet.device
+
     def get_timesteps(self, num_inference_steps, strength, device):
         if not isinstance(self.scheduler, LCMScheduler):
             raise TypeError('This inference contract requires LCMScheduler')
@@ -53,14 +65,17 @@ def reality_depth(model, reality):
 def canny_map(reality):
     import cv2
     import numpy as np
-    rgb = (reality[0,:,6:313].permute(1,2,0).float().cpu().numpy()*255).round().clip(0,255).astype(np.uint8)
-    edges = cv2.Canny(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), 100, 200)
-    result = torch.from_numpy(edges.copy()).to(reality.device).float()[None,None]/255
-    return F.pad(result.repeat(1,3,1,1), (0,0,6,7))
+    maps = []
+    for b in range(len(reality)):
+        rgb = (reality[b,:,6:313].permute(1,2,0).float().cpu().numpy()*255).round().clip(0,255).astype(np.uint8)
+        edges = cv2.Canny(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), 100, 200)
+        result = torch.from_numpy(edges.copy()).to(reality.device).float()[None,None]/255
+        maps.append(F.pad(result.repeat(1,3,1,1), (0,0,6,7)))
+    return torch.cat(maps, dim=0)
 
 
 class WildStyler:
-    def __init__(self, tiny):
+    def __init__(self, tiny, extra_prompts=None):
         pins = json.loads(Path('configs/controlnet_unreality_pins.json').read_text())
         for pin in pins.values(): pinned_files(pin)
         def load_net(key):
@@ -82,8 +97,11 @@ class WildStyler:
             unet=self.depth.unet, controlnet=[depth,canny],
             scheduler=LCMScheduler.from_config(self.depth.scheduler.config),
             safety_checker=None, feature_extractor=None, requires_safety_checker=False)
+        all_prompts = dict(PROMPTS)
+        if extra_prompts:
+            all_prompts.update(extra_prompts)
         self.embeds = {}
-        for name, prompt in PROMPTS.items():
+        for name, prompt in all_prompts.items():
             self.embeds[name] = self.depth.encode_prompt(prompt, 'cuda', 1, True)
         for pipe in (self.depth, self.comic):
             pipe.set_progress_bar_config(disable=True)
@@ -96,21 +114,23 @@ class WildStyler:
         self.pins = pins
 
     @torch.no_grad()
-    def __call__(self, reality, depth, canny, name, seed, strength=None, scale=None, steps=4, use_canny=None):
+    def __call__(self, reality, depth, canny, name, seed, strength=None, scale=None, steps=4, use_canny=None, canny_scale=0.30):
         comic = name == 'comic' if use_canny is None else use_canny
         strength = (.70 if name=='comic' else .85) if strength is None else strength
         scale = (.75 if name=='comic' else .80) if scale is None else scale
         pipe = self.comic if comic else self.depth
         prompt, negative = self.embeds[name]
+        batch_prompt = prompt.expand(len(reality), -1, -1)
+        batch_negative = negative.expand(len(reality), -1, -1)
         # Reset the generator for every frame and calibration cell. LCM also uses
         # generator noise between updates; reproducibility is not zero flicker.
         generator = torch.Generator(device=reality.device).manual_seed(seed)
         with single_view_attention(), torch.autocast('cuda', dtype=torch.bfloat16):
             rgb = pipe(image=reality.to(torch.bfloat16),
                 control_image=[depth,canny] if comic else depth,
-                prompt_embeds=prompt, negative_prompt_embeds=negative,
+                prompt_embeds=batch_prompt, negative_prompt_embeds=batch_negative,
                 strength=strength, num_inference_steps=steps, guidance_scale=1.5,
-                controlnet_conditioning_scale=[scale,.30] if comic else scale,
+                controlnet_conditioning_scale=[scale, canny_scale] if comic else scale,
                 generator=generator, output_type='pt').images.float().clamp(0,1)
         if len(pipe.scheduler.timesteps)!=steps or not torch.isfinite(rgb).all():
             raise ValueError('Denoising count/nonfinite output violated inference contract')

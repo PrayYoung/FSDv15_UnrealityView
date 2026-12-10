@@ -1,0 +1,520 @@
+{
+  "scenes": [
+    {
+      "scene": "047",
+      "variants": {
+        "comic_teacher_4step": {
+          "vgg_content_vs_reality": 1.4241083089043112,
+          "luma_hole_l1_vs_reality": 0.13226006223874934,
+          "signal_light_l1_vs_reality": 0.2832603849032346,
+          "signal_light_l1_vs_teacher": 0.32512370453161354,
+          "frame_delta_l1": 0.14491203427314758,
+          "motion_residual_l1": 0.1482413113117218,
+          "consecutive_frames": 68
+        },
+        "comic_distill_v2_alpha_0.4": {
+          "vgg_content_vs_reality": 0.6023144266184639,
+          "luma_hole_l1_vs_reality": 0.03839417755165521,
+          "signal_light_l1_vs_reality": 0.08106847677160711,
+          "signal_light_l1_vs_teacher": 0.24139698550981634,
+          "frame_delta_l1": 0.05997345969080925,
+          "motion_residual_l1": 0.043947216123342514,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 13.764336125742087,
+          "l1_vs_teacher": 0.15829193592071533,
+          "ssim_vs_teacher": 0.26561665534973145,
+          "vgg_perceptual_vs_teacher": 1.3020543210646685
+        },
+        "comic_distill_v2_alpha_0.7": {
+          "vgg_content_vs_reality": 0.9147697617025936,
+          "luma_hole_l1_vs_reality": 0.06700160661164452,
+          "signal_light_l1_vs_reality": 0.1351815931060735,
+          "signal_light_l1_vs_teacher": 0.2619315035202924,
+          "frame_delta_l1": 0.0766032263636589,
+          "motion_residual_l1": 0.06720982491970062,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 13.432147334595408,
+          "l1_vs_teacher": 0.1617875099182129,
+          "ssim_vs_teacher": 0.25234612822532654,
+          "vgg_perceptual_vs_teacher": 1.2896632446962244
+        },
+        "comic_distill_v2_alpha_1.0": {
+          "vgg_content_vs_reality": 1.1255391064812155,
+          "luma_hole_l1_vs_reality": 0.08676294040154009,
+          "signal_light_l1_vs_reality": 0.19420608439866235,
+          "signal_light_l1_vs_teacher": 0.2910716472303166,
+          "frame_delta_l1": 0.09167458117008209,
+          "motion_residual_l1": 0.08652854710817337,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 13.012819651015356,
+          "l1_vs_teacher": 0.16853448748588562,
+          "ssim_vs_teacher": 0.23400767147541046,
+          "vgg_perceptual_vs_teacher": 1.299202694612391
+        },
+        "ukiyoe_teacher_4step": {
+          "vgg_content_vs_reality": 1.4412801546209,
+          "luma_hole_l1_vs_reality": 0.10529347465318792,
+          "signal_light_l1_vs_reality": 0.2546326272627887,
+          "signal_light_l1_vs_teacher": 0.3029280787005144,
+          "frame_delta_l1": 0.10265107452869415,
+          "motion_residual_l1": 0.10945209115743637,
+          "consecutive_frames": 68
+        },
+        "ukiyoe_distill_v2_alpha_0.4": {
+          "vgg_content_vs_reality": 0.6023636425242704,
+          "luma_hole_l1_vs_reality": 0.03741764211479355,
+          "signal_light_l1_vs_reality": 0.08713153223781024,
+          "signal_light_l1_vs_teacher": 0.2518651651985505,
+          "frame_delta_l1": 0.05237577483057976,
+          "motion_residual_l1": 0.038960766047239304,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 15.598258301490349,
+          "l1_vs_teacher": 0.12064327299594879,
+          "ssim_vs_teacher": 0.32881900668144226,
+          "vgg_perceptual_vs_teacher": 1.3047647335950066
+        },
+        "ukiyoe_distill_v2_alpha_0.7": {
+          "vgg_content_vs_reality": 0.9290529910255881,
+          "luma_hole_l1_vs_reality": 0.059624578803777695,
+          "signal_light_l1_vs_reality": 0.1428754119312062,
+          "signal_light_l1_vs_teacher": 0.2689843616064857,
+          "frame_delta_l1": 0.06105953827500343,
+          "motion_residual_l1": 0.056393228471279144,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 15.558974578157441,
+          "l1_vs_teacher": 0.11927974224090576,
+          "ssim_vs_teacher": 0.31441637873649597,
+          "vgg_perceptual_vs_teacher": 1.284250764285817
+        },
+        "ukiyoe_distill_v2_alpha_1.0": {
+          "vgg_content_vs_reality": 1.1466858176624073,
+          "luma_hole_l1_vs_reality": 0.06527740333010168,
+          "signal_light_l1_vs_reality": 0.18360457613187678,
+          "signal_light_l1_vs_teacher": 0.2777053547256133,
+          "frame_delta_l1": 0.06488586217164993,
+          "motion_residual_l1": 0.06685475260019302,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 15.482310815801847,
+          "l1_vs_teacher": 0.11924327909946442,
+          "ssim_vs_teacher": 0.3024718761444092,
+          "vgg_perceptual_vs_teacher": 1.2785053884281832
+        }
+      }
+    },
+    {
+      "scene": "074",
+      "variants": {
+        "comic_teacher_4step": {
+          "vgg_content_vs_reality": 1.553740052615895,
+          "luma_hole_l1_vs_reality": 0.08255059776060722,
+          "signal_light_l1_vs_reality": 0.295586983070654,
+          "signal_light_l1_vs_teacher": 0.35262082780108733,
+          "frame_delta_l1": 0.08882126212120056,
+          "motion_residual_l1": 0.09123930335044861,
+          "consecutive_frames": 68
+        },
+        "comic_distill_v2_alpha_0.4": {
+          "vgg_content_vs_reality": 0.6949843448751113,
+          "luma_hole_l1_vs_reality": 0.0183396256145309,
+          "signal_light_l1_vs_reality": 0.07641036457875196,
+          "signal_light_l1_vs_teacher": 0.25358935489374046,
+          "frame_delta_l1": 0.023038040846586227,
+          "motion_residual_l1": 0.01770809479057789,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 16.045676007868384,
+          "l1_vs_teacher": 0.10431548207998276,
+          "ssim_vs_teacher": 0.3828328251838684,
+          "vgg_perceptual_vs_teacher": 1.3377899492488188
+        },
+        "comic_distill_v2_alpha_0.7": {
+          "vgg_content_vs_reality": 1.0741343217737533,
+          "luma_hole_l1_vs_reality": 0.04473451722194167,
+          "signal_light_l1_vs_reality": 0.11844660999143825,
+          "signal_light_l1_vs_teacher": 0.26408981137415943,
+          "frame_delta_l1": 0.031107870861887932,
+          "motion_residual_l1": 0.029114926233887672,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 15.848815876469944,
+          "l1_vs_teacher": 0.10313680022954941,
+          "ssim_vs_teacher": 0.3680313229560852,
+          "vgg_perceptual_vs_teacher": 1.320029483121984
+        },
+        "comic_distill_v2_alpha_1.0": {
+          "vgg_content_vs_reality": 1.2873309149461634,
+          "luma_hole_l1_vs_reality": 0.0762734798824086,
+          "signal_light_l1_vs_reality": 0.15017332881689072,
+          "signal_light_l1_vs_teacher": 0.2796555994188084,
+          "frame_delta_l1": 0.04009445756673813,
+          "motion_residual_l1": 0.04009287431836128,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 15.526984505195017,
+          "l1_vs_teacher": 0.106021448969841,
+          "ssim_vs_teacher": 0.3403674364089966,
+          "vgg_perceptual_vs_teacher": 1.3268509472117704
+        },
+        "ukiyoe_teacher_4step": {
+          "vgg_content_vs_reality": 1.510165060267729,
+          "luma_hole_l1_vs_reality": 0.048441102399545556,
+          "signal_light_l1_vs_reality": 0.34498610391336326,
+          "signal_light_l1_vs_teacher": 0.3922048737021053,
+          "frame_delta_l1": 0.055813372135162354,
+          "motion_residual_l1": 0.05931369587779045,
+          "consecutive_frames": 68
+        },
+        "ukiyoe_distill_v2_alpha_0.4": {
+          "vgg_content_vs_reality": 0.6701775368522195,
+          "luma_hole_l1_vs_reality": 0.01390672053265221,
+          "signal_light_l1_vs_reality": 0.08572824365075897,
+          "signal_light_l1_vs_teacher": 0.2623467988827649,
+          "frame_delta_l1": 0.02113235741853714,
+          "motion_residual_l1": 0.016423964872956276,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 19.65911392132464,
+          "l1_vs_teacher": 0.07488635182380676,
+          "ssim_vs_teacher": 0.48938730359077454,
+          "vgg_perceptual_vs_teacher": 1.3126150369644165
+        },
+        "ukiyoe_distill_v2_alpha_0.7": {
+          "vgg_content_vs_reality": 1.0669021115583532,
+          "luma_hole_l1_vs_reality": 0.02174536872874288,
+          "signal_light_l1_vs_reality": 0.13783913763130412,
+          "signal_light_l1_vs_teacher": 0.28104474001071034,
+          "frame_delta_l1": 0.026349645107984543,
+          "motion_residual_l1": 0.025331683456897736,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 19.929276991886272,
+          "l1_vs_teacher": 0.07156065106391907,
+          "ssim_vs_teacher": 0.46876734495162964,
+          "vgg_perceptual_vs_teacher": 1.3035681458080517
+        },
+        "ukiyoe_distill_v2_alpha_1.0": {
+          "vgg_content_vs_reality": 1.306200672598446,
+          "luma_hole_l1_vs_reality": 0.03597752684179474,
+          "signal_light_l1_vs_reality": 0.1817386080236996,
+          "signal_light_l1_vs_teacher": 0.2976955736384672,
+          "frame_delta_l1": 0.031982213258743286,
+          "motion_residual_l1": 0.03281981125473976,
+          "consecutive_frames": 68,
+          "psnr_vs_teacher_db": 20.004267715497868,
+          "l1_vs_teacher": 0.07010163366794586,
+          "ssim_vs_teacher": 0.43975430727005005,
+          "vgg_perceptual_vs_teacher": 1.3197518867604874
+        }
+      }
+    }
+  ],
+  "baselines": {
+    "controlnet": {
+      "scenes": [
+        {
+          "scene": "047",
+          "frames": 68,
+          "seed": 917,
+          "temporal": {
+            "reality": {
+              "frame_delta_l1": 0.040186114609241486,
+              "motion_residual_l1": 0.0,
+              "consecutive_frames": 68
+            },
+            "comic": {
+              "frame_delta_l1": 0.1467357873916626,
+              "motion_residual_l1": 0.14998596906661987,
+              "consecutive_frames": 68
+            },
+            "jets": {
+              "frame_delta_l1": 0.1278267651796341,
+              "motion_residual_l1": 0.13701623678207397,
+              "consecutive_frames": 68
+            },
+            "alien": {
+              "frame_delta_l1": 0.11339622735977173,
+              "motion_residual_l1": 0.12364709377288818,
+              "consecutive_frames": 68
+            }
+          }
+        },
+        {
+          "scene": "074",
+          "frames": 68,
+          "seed": 918,
+          "temporal": {
+            "reality": {
+              "frame_delta_l1": 0.016939198598265648,
+              "motion_residual_l1": 0.0,
+              "consecutive_frames": 68
+            },
+            "comic": {
+              "frame_delta_l1": 0.08867092430591583,
+              "motion_residual_l1": 0.09116491675376892,
+              "consecutive_frames": 68
+            },
+            "jets": {
+              "frame_delta_l1": 0.11912918090820312,
+              "motion_residual_l1": 0.12163759022951126,
+              "consecutive_frames": 68
+            },
+            "alien": {
+              "frame_delta_l1": 0.11266489326953888,
+              "motion_residual_l1": 0.11529957503080368,
+              "consecutive_frames": 68
+            }
+          }
+        }
+      ],
+      "reference": "Generated Reality active crop; not GT, fixed seed is not a no-flicker guarantee"
+    },
+    "sd_turbo": {
+      "scenes": [
+        {
+          "sequence": "047",
+          "frames": 68,
+          "temporal": {
+            "reality": {
+              "frame_delta_l1": 0.040187809616327286,
+              "motion_residual_l1": 0.0,
+              "consecutive_frames": 68
+            },
+            "comic": {
+              "frame_delta_l1": 0.03998282179236412,
+              "motion_residual_l1": 0.045100849121809006,
+              "consecutive_frames": 68
+            },
+            "cyberpunk": {
+              "frame_delta_l1": 0.04052288085222244,
+              "motion_residual_l1": 0.045659687370061874,
+              "consecutive_frames": 68
+            },
+            "alien": {
+              "frame_delta_l1": 0.04041757062077522,
+              "motion_residual_l1": 0.045650970190763474,
+              "consecutive_frames": 68
+            }
+          },
+          "fixed_noise_seed": 917
+        },
+        {
+          "sequence": "074",
+          "frames": 68,
+          "temporal": {
+            "reality": {
+              "frame_delta_l1": 0.016946809366345406,
+              "motion_residual_l1": 0.0,
+              "consecutive_frames": 68
+            },
+            "comic": {
+              "frame_delta_l1": 0.019200416281819344,
+              "motion_residual_l1": 0.022256145253777504,
+              "consecutive_frames": 68
+            },
+            "cyberpunk": {
+              "frame_delta_l1": 0.01968003250658512,
+              "motion_residual_l1": 0.0225555207580328,
+              "consecutive_frames": 68
+            },
+            "alien": {
+              "frame_delta_l1": 0.019675016403198242,
+              "motion_residual_l1": 0.022626139223575592,
+              "consecutive_frames": 68
+            }
+          },
+          "fixed_noise_seed": 918
+        }
+      ],
+      "note": "StyletemporalresidualrelativeReality;notgroundtruth;fixednoiseisnotzeroflickerguarantee"
+    },
+    "painter_v1": {
+      "scenes": [
+        {
+          "scene": "047",
+          "variants": {
+            "reality": {
+              "vgg_content_vs_reality": 0.0,
+              "signal_light_l1_vs_teacher": 0.23583054104272058,
+              "frame_delta_l1": 0.040182292461395264,
+              "motion_residual_l1": 0.0,
+              "consecutive_frames": 68
+            },
+            "vangogh_.7": {
+              "vgg_content_vs_reality": 1.304140231188606,
+              "signal_light_l1_vs_teacher": 0.2188282302197288,
+              "frame_delta_l1": 0.11920246481895447,
+              "motion_residual_l1": 0.11893479526042938,
+              "consecutive_frames": 68
+            },
+            "vangogh_1": {
+              "vgg_content_vs_reality": 1.4080123831244076,
+              "signal_light_l1_vs_teacher": 0.238823545329711,
+              "frame_delta_l1": 0.12490186095237732,
+              "motion_residual_l1": 0.12684017419815063,
+              "consecutive_frames": 68
+            },
+            "ukiyoe_1": {
+              "vgg_content_vs_reality": 1.2398114695268518,
+              "signal_light_l1_vs_teacher": 0.15200198003474405,
+              "frame_delta_l1": 0.11528410017490387,
+              "motion_residual_l1": 0.11847186088562012,
+              "consecutive_frames": 68
+            }
+          }
+        },
+        {
+          "scene": "074",
+          "variants": {
+            "reality": {
+              "vgg_content_vs_reality": 0.0,
+              "signal_light_l1_vs_teacher": 0.2444785062004538,
+              "frame_delta_l1": 0.01694229617714882,
+              "motion_residual_l1": 0.0,
+              "consecutive_frames": 68
+            },
+            "vangogh_.7": {
+              "vgg_content_vs_reality": 1.391799064243541,
+              "signal_light_l1_vs_teacher": 0.2536882766905953,
+              "frame_delta_l1": 0.09136888384819031,
+              "motion_residual_l1": 0.09035167098045349,
+              "consecutive_frames": 68
+            },
+            "vangogh_1": {
+              "vgg_content_vs_reality": 1.4885737895965576,
+              "signal_light_l1_vs_teacher": 0.2535064343143912,
+              "frame_delta_l1": 0.10111866891384125,
+              "motion_residual_l1": 0.10076054185628891,
+              "consecutive_frames": 68
+            },
+            "ukiyoe_1": {
+              "vgg_content_vs_reality": 1.3017598180209888,
+              "signal_light_l1_vs_teacher": 0.2999901964383967,
+              "frame_delta_l1": 0.09640160202980042,
+              "motion_residual_l1": 0.09688379615545273,
+              "consecutive_frames": 68
+            }
+          }
+        }
+      ],
+      "baseline_temporal_receipts": {
+        "controlnet": {
+          "scenes": [
+            {
+              "scene": "047",
+              "frames": 68,
+              "seed": 917,
+              "temporal": {
+                "reality": {
+                  "frame_delta_l1": 0.040186114609241486,
+                  "motion_residual_l1": 0.0,
+                  "consecutive_frames": 68
+                },
+                "comic": {
+                  "frame_delta_l1": 0.1467357873916626,
+                  "motion_residual_l1": 0.14998596906661987,
+                  "consecutive_frames": 68
+                },
+                "jets": {
+                  "frame_delta_l1": 0.1278267651796341,
+                  "motion_residual_l1": 0.13701623678207397,
+                  "consecutive_frames": 68
+                },
+                "alien": {
+                  "frame_delta_l1": 0.11339622735977173,
+                  "motion_residual_l1": 0.12364709377288818,
+                  "consecutive_frames": 68
+                }
+              }
+            },
+            {
+              "scene": "074",
+              "frames": 68,
+              "seed": 918,
+              "temporal": {
+                "reality": {
+                  "frame_delta_l1": 0.016939198598265648,
+                  "motion_residual_l1": 0.0,
+                  "consecutive_frames": 68
+                },
+                "comic": {
+                  "frame_delta_l1": 0.08867092430591583,
+                  "motion_residual_l1": 0.09116491675376892,
+                  "consecutive_frames": 68
+                },
+                "jets": {
+                  "frame_delta_l1": 0.11912918090820312,
+                  "motion_residual_l1": 0.12163759022951126,
+                  "consecutive_frames": 68
+                },
+                "alien": {
+                  "frame_delta_l1": 0.11266489326953888,
+                  "motion_residual_l1": 0.11529957503080368,
+                  "consecutive_frames": 68
+                }
+              }
+            }
+          ],
+          "reference": "Generated Reality active crop; not GT, fixed seed is not a no-flicker guarantee"
+        },
+        "sd_turbo": {
+          "scenes": [
+            {
+              "sequence": "047",
+              "frames": 68,
+              "temporal": {
+                "reality": {
+                  "frame_delta_l1": 0.040187809616327286,
+                  "motion_residual_l1": 0.0,
+                  "consecutive_frames": 68
+                },
+                "comic": {
+                  "frame_delta_l1": 0.03998282179236412,
+                  "motion_residual_l1": 0.045100849121809006,
+                  "consecutive_frames": 68
+                },
+                "cyberpunk": {
+                  "frame_delta_l1": 0.04052288085222244,
+                  "motion_residual_l1": 0.045659687370061874,
+                  "consecutive_frames": 68
+                },
+                "alien": {
+                  "frame_delta_l1": 0.04041757062077522,
+                  "motion_residual_l1": 0.045650970190763474,
+                  "consecutive_frames": 68
+                }
+              },
+              "fixed_noise_seed": 917
+            },
+            {
+              "sequence": "074",
+              "frames": 68,
+              "temporal": {
+                "reality": {
+                  "frame_delta_l1": 0.016946809366345406,
+                  "motion_residual_l1": 0.0,
+                  "consecutive_frames": 68
+                },
+                "comic": {
+                  "frame_delta_l1": 0.019200416281819344,
+                  "motion_residual_l1": 0.022256145253777504,
+                  "consecutive_frames": 68
+                },
+                "cyberpunk": {
+                  "frame_delta_l1": 0.01968003250658512,
+                  "motion_residual_l1": 0.0225555207580328,
+                  "consecutive_frames": 68
+                },
+                "alien": {
+                  "frame_delta_l1": 0.019675016403198242,
+                  "motion_residual_l1": 0.022626139223575592,
+                  "consecutive_frames": 68
+                }
+              },
+              "fixed_noise_seed": 918
+            }
+          ],
+          "note": "StyletemporalresidualrelativeReality;notgroundtruth;fixednoiseisnotzeroflickerguarantee"
+        }
+      },
+      "scope": "Soft perceptual/photometric diagnostics; no car-count/lane accuracy or true novel-view ground truth established",
+      "controlnet_baseline": "docs/results/pandaset-controlnet-unreality-512-retry1/temporal_metrics.json",
+      "sd_turbo_baseline": "docs/results/pandaset-unrealityview-demo-512-v3/temporal_metrics.json"
+    }
+  },
+  "scope": "Distill v2 student-vs-4-step-teacher fidelity plus Reality-relative preservation/temporal diagnostics"
+}

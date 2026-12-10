@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "completed_training_updates": 800,
+  "styles": [
+    "comic",
+    "ukiyoe"
+  ],
+  "updates_per_style": 400,
+  "preflight_updates_excluded": 3,
+  "train_scenes": 10,
+  "validation_frames": 136,
+  "total_seconds": 4073.703979448,
+  "visual_review_required": true,
+  "semantic_truthfulness_guaranteed": false,
+  "teacher": "4-step Depth+Canny ControlNet/LCM generated offline on Reality"
+}

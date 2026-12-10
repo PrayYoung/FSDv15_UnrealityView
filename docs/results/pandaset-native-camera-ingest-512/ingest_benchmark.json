@@ -1,0 +1,117 @@
+{
+  "gpu": "NVIDIA L4",
+  "scenes": [
+    {
+      "scene": "047",
+      "stages": {
+        "native_jpeg_total_mib": 100.28740692138672,
+        "native_jpeg_decode_resize_cpu_ms": {
+          "median_ms": 38.99552550001317,
+          "p95_ms": 48.90131600008659,
+          "repeats": 20
+        },
+        "proxy_taesd_cam_decode_ms": {
+          "median_ms": 9.725934000016423,
+          "p95_ms": 9.819673849978017,
+          "repeats": 20
+        },
+        "native_front_ref_encode_ms": {
+          "median_ms": 4.378221000024496,
+          "p95_ms": 4.421843249980384,
+          "repeats": 20
+        },
+        "proxy_front_ref_encode_ms": {
+          "median_ms": 7.753111499994247,
+          "p95_ms": 8.047879399998692,
+          "repeats": 20
+        },
+        "compiled_refiner_ms": {
+          "median_ms": 36.5404167175293,
+          "p95_ms": 37.81498718261719,
+          "batch_size": 1,
+          "warmup": 5,
+          "repeats": 20
+        }
+      },
+      "loops": {
+        "proxy_eager_392": {
+          "median_ms": 173.04376549998324,
+          "p95_ms": 211.60823000003944,
+          "fps": 5.778884879849063,
+          "overlay_median_ms": 1.1413199999878998,
+          "frames_measured": 60
+        },
+        "native_jpeg_eager_392": {
+          "median_ms": 226.60734200002253,
+          "p95_ms": 232.79775465000512,
+          "fps": 4.412919683775739,
+          "overlay_median_ms": 1.1483389999966676,
+          "frames_measured": 60
+        },
+        "native_jpeg_compiled_336": {
+          "median_ms": 154.93585350003514,
+          "p95_ms": 163.9634727000441,
+          "fps": 6.454283998246883,
+          "overlay_median_ms": 1.012089000028027,
+          "frames_measured": 60
+        }
+      }
+    },
+    {
+      "scene": "074",
+      "stages": {
+        "native_jpeg_total_mib": 62.101051330566406,
+        "native_jpeg_decode_resize_cpu_ms": {
+          "median_ms": 58.765996999909476,
+          "p95_ms": 59.09373994991256,
+          "repeats": 20
+        },
+        "proxy_taesd_cam_decode_ms": {
+          "median_ms": 9.966176499915491,
+          "p95_ms": 10.487733149864198,
+          "repeats": 20
+        },
+        "native_front_ref_encode_ms": {
+          "median_ms": 4.471100500040848,
+          "p95_ms": 4.537135749831123,
+          "repeats": 20
+        },
+        "proxy_front_ref_encode_ms": {
+          "median_ms": 8.243317999927058,
+          "p95_ms": 8.903211900133101,
+          "repeats": 20
+        },
+        "compiled_refiner_ms": {
+          "median_ms": 37.2172794342041,
+          "p95_ms": 38.24015312194824,
+          "batch_size": 1,
+          "warmup": 5,
+          "repeats": 20
+        }
+      },
+      "loops": {
+        "proxy_eager_392": {
+          "median_ms": 177.1851759999663,
+          "p95_ms": 179.8973347000242,
+          "fps": 5.643813001603419,
+          "overlay_median_ms": 0.9739939999917624,
+          "frames_measured": 60
+        },
+        "native_jpeg_eager_392": {
+          "median_ms": 225.59728149997227,
+          "p95_ms": 232.5798200500344,
+          "fps": 4.432677527632898,
+          "overlay_median_ms": 1.0083500000064305,
+          "frames_measured": 60
+        },
+        "native_jpeg_compiled_336": {
+          "median_ms": 153.49418549999427,
+          "p95_ms": 162.13849559994742,
+          "fps": 6.51490476165325,
+          "overlay_median_ms": 1.1199194999562678,
+          "frames_measured": 60
+        }
+      }
+    }
+  ]
+}

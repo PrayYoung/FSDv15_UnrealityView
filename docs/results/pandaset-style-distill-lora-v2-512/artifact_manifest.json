@@ -1,0 +1,176 @@
+{
+  "files": {
+    "backend.json": {
+      "bytes": 134,
+      "sha256": "77b2d90dda68d7f71c4e4342c199602ed7e33be60cbafb39dfed2890442ce913"
+    },
+    "blend_047.png": {
+      "bytes": 2053450,
+      "sha256": "9d6660b4493e9dce7e2358591d1e62a4ca26f49a453effa05669099dbd6ce0f7"
+    },
+    "blend_074.png": {
+      "bytes": 1641461,
+      "sha256": "c95a244c7dccc49fc5aa5b61c2ee7f204bc941a0176cf656ede06bbc9950e26f"
+    },
+    "comic_distill_v2_lora.safetensors": {
+      "bytes": 56035280,
+      "sha256": "cdf15e1d9435d845af4c6ad6ed64f58b9fd94999762f9675dd5e91fe5261c8c9"
+    },
+    "comic_prompt.safetensors": {
+      "bytes": 315472,
+      "sha256": "b14d99dbbebf08b5fac61466740d06447432c95741426a5239a97b1bae950c0d"
+    },
+    "cuda_preflight.json": {
+      "bytes": 2832,
+      "sha256": "1460e8dd28e9ddaf1806a8ca6285f8d0937f919fa5189aa20d8188ef5ed758d2"
+    },
+    "data_receipt.json": {
+      "bytes": 12270,
+      "sha256": "1f321d6f2caa9dde140e6473c7e2490e92452ef3cdb4e31dcc224119e788c4e2"
+    },
+    "evaluation.json": {
+      "bytes": 20665,
+      "sha256": "3d633c9048112ae58ad837d93e924ca261fe3a94eb1efd5588371ccd24ac6008"
+    },
+    "hero_047_distill_v2_4panel.png": {
+      "bytes": 1013181,
+      "sha256": "7de2bb9ac797d94d2dccbe083b2b1d548f823818aa65af8cacbc0dc9be66a29e"
+    },
+    "hero_047_distill_v2_4panel_ego.png": {
+      "bytes": 990301,
+      "sha256": "654ab85b2b289d3bd134d8f67fbf24d3af76fd748c8a23f28a1c9974555142d0"
+    },
+    "hero_074_distill_v2_4panel.png": {
+      "bytes": 793955,
+      "sha256": "0d4873e235a36988c0dcf0a376748c0790fd3f40ce1d86e47332e90f0b06cfed"
+    },
+    "hero_074_distill_v2_4panel_ego.png": {
+      "bytes": 778378,
+      "sha256": "cd8032f571b72104f57441b04161f4f3c5d26ccd56ecb10b7bde0db30e601dcd"
+    },
+    "latency_benchmark.json": {
+      "bytes": 10134,
+      "sha256": "9c7ceec7db3a2715b69983c026e5c8a6b8b51d554a5b0cac89632022e126d5e1"
+    },
+    "orbit_047_comic_distill_v2.gif": {
+      "bytes": 8127168,
+      "sha256": "019203a9378b1a4c51460d9df81797783353028b05343b22405839d56fe8ef4b"
+    },
+    "orbit_047_comic_distill_v2_angles.png": {
+      "bytes": 1375183,
+      "sha256": "18c101d5f930165924a25e1eb3f8690e6cda7c84af1aa02cb149626f2ed8a802"
+    },
+    "orbit_047_ukiyoe_distill_v2.gif": {
+      "bytes": 8619214,
+      "sha256": "37124a9df94a76991efea1440fefb1c3665c3695ba60722b804ac346f2bac50d"
+    },
+    "orbit_047_ukiyoe_distill_v2_angles.png": {
+      "bytes": 1448414,
+      "sha256": "d57cb0998d68f674c50f9640d97c51fd6db311af1715d848b0d9528608ab5053"
+    },
+    "orbit_074_comic_distill_v2.gif": {
+      "bytes": 7477257,
+      "sha256": "dab3b86fd0f072714216674684bfd0665363aa3ade5897a0889f9f2ccb3efcc4"
+    },
+    "orbit_074_comic_distill_v2_angles.png": {
+      "bytes": 1030041,
+      "sha256": "954df2fd6fb01b3fbd396367c47e4f9eb957e529c15fc187a873635aea7b1201"
+    },
+    "orbit_074_ukiyoe_distill_v2.gif": {
+      "bytes": 9552961,
+      "sha256": "8ca51e1f814d937f665b957cee4206ba39f17a7b6442cabd8c1c04c13ba1ce96"
+    },
+    "orbit_074_ukiyoe_distill_v2_angles.png": {
+      "bytes": 1144923,
+      "sha256": "b1bd63ef502c686f3e83705e20e4da4dea98be8d66790c4c96e5b02e1248262a"
+    },
+    "parameters.json": {
+      "bytes": 41344,
+      "sha256": "4b5a5511eaa1235dcc55aacd8229cd349e8c548f3f5e307c6b1f95d0808230aa"
+    },
+    "progress.json": {
+      "bytes": 88,
+      "sha256": "1407e8058189f48170df4ea27bcb292b93cd4dbfbca98dc38bdb8f076a2a6e70"
+    },
+    "progression_comic_047.png": {
+      "bytes": 1016851,
+      "sha256": "32abec58f5d9610987a013a9d6a4241196cf0560d62b43c822d5896634eaaa04"
+    },
+    "progression_comic_074.png": {
+      "bytes": 803997,
+      "sha256": "f54bf121e40c04d9ec9a53bcccd00b073bc38d1416954430ac8221af8daf550f"
+    },
+    "progression_ukiyoe_047.png": {
+      "bytes": 1056579,
+      "sha256": "5b6364b98687873ea2e9fd91f2727a9b39c81b7226768fe2ff40005e03e2a545"
+    },
+    "progression_ukiyoe_074.png": {
+      "bytes": 856014,
+      "sha256": "22c99919a13de6a221da2ddf6608cf175140787978ecbfac6e4f4841f42c7646"
+    },
+    "run_config.json": {
+      "bytes": 6606,
+      "sha256": "c244c1c3d12a7292fe384ce626de00768cd612dd19f2f667140d8983ac049dd7"
+    },
+    "summary.json": {
+      "bytes": 444,
+      "sha256": "712b651fd7e2a7e4090435ecbacf00771683e14cf8718f7fb33bd96ebbfba167"
+    },
+    "teacher_preview_047.png": {
+      "bytes": 842405,
+      "sha256": "f0479456c19f5d5bec66cebd96ee71ddd8436d66eeb8c6fecf4f9d934094c332"
+    },
+    "teacher_preview_074.png": {
+      "bytes": 618830,
+      "sha256": "0b83107ffaee2a84aae254dd42acd953e02694732cb72f2f8e302f7af646c94b"
+    },
+    "teacher_vs_student_047.png": {
+      "bytes": 2469946,
+      "sha256": "07856944f00827cf8b234be503e985739ca0488127f429c619f5cde24edaa252"
+    },
+    "teacher_vs_student_074.png": {
+      "bytes": 1992828,
+      "sha256": "638e9f4b3cb2e4aba9fefd4542dc8e1368f5a71393e66348348e11a9d330e735"
+    },
+    "training_curve.json": {
+      "bytes": 39074,
+      "sha256": "f4be327cc261db9116c26520054fe7a041fac15799266b6a7aaf78400e4823ea"
+    },
+    "ukiyoe_distill_v2_lora.safetensors": {
+      "bytes": 56035280,
+      "sha256": "41980acb3f661034371aed730efefca1847b800726a0c0e66f306319a527cf8e"
+    },
+    "ukiyoe_prompt.safetensors": {
+      "bytes": 315472,
+      "sha256": "0a43e1cf6cf98892eeb27bde48bfbaf8c3211be593823b0116a9fce91dc29418"
+    },
+    "unreality_047_distill_v2_4panel.gif": {
+      "bytes": 28151295,
+      "sha256": "92278dd3e107fef20687e18d6ba901123308d3f39c2df25ba659576f0ca76d64"
+    },
+    "unreality_047_distill_v2_4panel_ego.gif": {
+      "bytes": 27588103,
+      "sha256": "5e5dab879fd255529b62600a81c0fc50df626725fa9d6a0a97dd53b52d29ea4e"
+    },
+    "unreality_074_distill_v2_4panel.gif": {
+      "bytes": 26936724,
+      "sha256": "5bdc12a0293489299c3125c0956b21395fde7b9d6e3e8d02f1f51997e467ad43"
+    },
+    "unreality_074_distill_v2_4panel_ego.gif": {
+      "bytes": 26366113,
+      "sha256": "baf743a90eef155141edd68ae031b552f4ace76a300e796fa98f19e09ac305ce"
+    },
+    "validation_comic.json": {
+      "bytes": 1272,
+      "sha256": "ae0b83e740def4071b27281107a07109db3dc7944c9eb56910feae63962b3cdc"
+    },
+    "validation_ukiyoe.json": {
+      "bytes": 1267,
+      "sha256": "f71e692eb9e3796635f54a2580a6a51b9fa12eee3a5dd130b5d500d0b8bbdca0"
+    },
+    "worker.log": {
+      "bytes": 9682,
+      "sha256": "d747f8717d25b7ff7d08ce22a4f0fe38332df55f2e5e8b0faa95d8b35aa64aaa"
+    }
+  }
+}

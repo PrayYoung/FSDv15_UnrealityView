@@ -20,6 +20,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from unrealityview.checkpoint import load_checkpoint
 from unrealityview.data.cache import resolve_safe_subpath,load_episode,episode_grid
 from unrealityview.data.dataset import stage_uve_tokens
+from unrealityview.data.flying_cache import CAMERAS as FLYING_CAMERAS,decode_images,load_scene,unpack_mask
+from unrealityview.demo.ego_car import orbit_camera,render_ego_car
+from unrealityview.demo.orbit import ego_pose,encode_camera_reference
 from unrealityview.device import select_device,synchronize,autocast_for
 from unrealityview.geometry import ground_raycast,project_waypoints,ego_waypoints
 from unrealityview.models.pretrained_taesd import PretrainedTAESD
@@ -31,6 +34,23 @@ DATA_ROOT=Path(os.environ.get("UNREALITYVIEW_DATA","outputs/real_dataset")).reso
 CHECKPOINT=Path(os.environ.get("UNREALITYVIEW_CHECKPOINT","outputs/real_train/checkpoint")).resolve()
 LORA_DIR=Path(os.environ.get("UNREALITYVIEW_LORA_DIR","outputs/adapters")).resolve()
 STYLES_DATA_DIR=Path(os.environ.get("UNREALITYVIEW_STYLES_DATA","outputs/styles")).resolve()
+FLYING_CACHE_DIR=Path(os.environ.get("UNREALITYVIEW_FLYING_CACHE",".private/hybrid_p25_cache_links")).resolve()
+FLYING_STYLE_DIR=Path(os.environ.get("UNREALITYVIEW_FLYING_STYLE_DIR",".private/flying_style_adapters")).resolve()
+
+
+def _resolve_default_flying_adapter():
+    env_path=os.environ.get("UNREALITYVIEW_FLYING_ADAPTER")
+    if env_path:return Path(env_path).resolve()
+    state_path=Path(".private/difix_sharp_state.json")
+    if state_path.is_file():
+        try:
+            candidate=Path(json.loads(state_path.read_text())["result_dir"])/"best_val_ema.safetensors"
+            if candidate.is_file():return candidate.resolve()
+        except (OSError,ValueError,KeyError):pass
+    return Path("outputs/flying_train/best_val_ema.safetensors").resolve()
+
+
+FLYING_ADAPTER_PATH=_resolve_default_flying_adapter()
 PORT=int(os.environ.get("UNREALITYVIEW_PORT","8088"))
 app=FastAPI(title="UnrealityView",docs_url=None,redoc_url=None)
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=["127.0.0.1","localhost","testserver"])
@@ -41,6 +61,9 @@ _episode_cache=OrderedDict()
 _sessions=OrderedDict()
 _style_manager=None
 _adapter_cache={}
+_flying_cache=OrderedDict()
+_flying_runtime=None
+_flying_style_cache={}
 
 
 class TapGoal(BaseModel):
@@ -73,6 +96,63 @@ class RenderRequest(BaseModel):
         return value
 
 
+class FlyingRenderRequest(BaseModel):
+    model_config=ConfigDict(extra="forbid",allow_inf_nan=False,strict=True)
+    scene:str=Field(min_length=1,max_length=120)
+    chunk:int=Field(default=1,ge=1,le=9)
+    yaw:float=Field(default=0.,ge=-25.,le=25.)
+    ego_overlay:bool=True
+    source:Literal["model","teacher","rough"]="teacher"
+    style:Literal["reality","comic","ukiyoe"]="reality"
+    style_strength:float=Field(default=1.,ge=0.,le=1.)
+
+
+def flying_style_adapter_path(style):
+    if not FLYING_STYLE_DIR.is_dir():return None
+    for relative in (f"{style}_lora.safetensors",f"{style}_distill_v2_lora.safetensors",f"{style}_distill_lora.safetensors",f"{style}/{style}_lora.safetensors"):
+        path=resolve_safe_subpath(FLYING_STYLE_DIR,relative)
+        if path.is_file():return path
+    return None
+
+
+def flying_style_prompt_path(style):
+    if not FLYING_STYLE_DIR.is_dir():return None
+    for relative in (f"{style}_prompt.safetensors",f"{style}/{style}_prompt.safetensors"):
+        path=resolve_safe_subpath(FLYING_STYLE_DIR,relative)
+        if path.is_file():return path
+    return None
+
+
+def available_flying_styles():
+    return ["reality"]+[style for style in ("comic","ukiyoe") if flying_style_adapter_path(style) is not None]
+
+
+def flying_scenes_list():
+    if not FLYING_CACHE_DIR.is_dir():return []
+    selection_path=Path("configs/flying_export_selection.json")
+    entries={}
+    if selection_path.is_file():
+        selection=json.loads(selection_path.read_text())
+        for chunk in selection.get("chunks",[]):
+            for entry in chunk.get("scenes",[]):
+                if entry.get("split") in ("train","val"):
+                    entries[entry["sequence"]]=entry
+    rows=[]
+    for path in sorted(FLYING_CACHE_DIR.iterdir()):
+        if not path.is_dir():continue
+        seq=path.name
+        if entries and seq not in entries:continue
+        if not ((path/"manifest.json").is_file() and (path/"cache.safetensors.gz").is_file()):continue
+        try:
+            meta=json.loads((path/"metadata.json").read_text())
+            if meta.get("split") not in ("train","val"):continue
+            info=entries.get(seq,{})
+            rows.append({"id":seq,"split":meta["split"],"frames":int(len(meta.get("frame_indices",[])) or 68),
+                         "fps":10.0,"tags":info.get("tags",[]),"source":"pandaset"})
+        except (OSError,ValueError,KeyError):continue
+    return rows
+
+
 @app.middleware("http")
 async def local_security(request:Request,call_next):
     origin=request.headers.get("origin")
@@ -94,7 +174,11 @@ def index():
 def health():
     return {"status":"ok","device":str(select_device()),"checkpoint_available":(CHECKPOINT/"model.safetensors").is_file(),
             "dataset_available":any(DATA_ROOT.glob("*/*/episode.safetensors")),
-            "styles_available":available_styles(),"purpose":"Independent research prototype; no vehicle control"}
+            "styles_available":available_styles(),
+            "flying_scenes_available":bool(flying_scenes_list()),
+            "flying_model_available":bool(_flying_runtime is not None or (torch.cuda.is_available() and FLYING_ADAPTER_PATH.is_file())),
+            "flying_styles_available":available_flying_styles(),
+            "purpose":"Independent research prototype; no vehicle control"}
 
 
 def adapter_path(style):
@@ -320,21 +404,205 @@ def render(req:RenderRequest):
                              "stream_mode":"cached replay; staged frame arrivals emulated"}}
 
 
+def get_flying_scene(directory):
+    key=str(directory)
+    if key not in _flying_cache:
+        import torch.nn.functional as F
+        t,meta,_,_=load_scene(directory,recipe_hash=None,verify_rgb=False)
+        def rgb(role):
+            return torch.from_numpy(np.stack([np.array(im,copy=True) for im in decode_images(t,role+"_rgb_512")])).permute(0,3,1,2).contiguous()
+        m=unpack_mask(t["M_512_packed"],512)[:,None];obs=unpack_mask(t["observed_M_512_packed"],512)[:,None]
+        scene=dict(
+            camera_to_world=t["camera_to_world"],target_to_world=t["target_to_world"],
+            camera_intrinsics=t["camera_intrinsics"],target_intrinsics=t["target_intrinsics_512"],
+            cameras=t["camera_latents"],mask=F.avg_pool2d(m.float(),8).half(),observed=F.avg_pool2d(obs.float(),8).half(),
+            truth=rgb("target"),rough_rgb=rgb("rough"),
+        )
+        _flying_cache[key]=(scene,meta)
+        while len(_flying_cache)>2:_flying_cache.popitem(last=False)
+    _flying_cache.move_to_end(key)
+    return _flying_cache[key]
+
+
+def _get_flying_runtime():
+    global _flying_runtime
+    if _flying_runtime is not None:return _flying_runtime
+    if not torch.cuda.is_available():
+        raise HTTPException(409,"Flying-view model inference requires a CUDA GPU; select 3DGS+Difix teacher or Raw projection on CPU")
+    if not FLYING_ADAPTER_PATH.is_file():
+        raise HTTPException(409,"Flying-view Reality adapter checkpoint is not installed")
+    import copy,sys
+    from diffusers import AutoencoderTiny
+    from safetensors.torch import load_file
+    from unrealityview.demo.stylizer import single_view_attention  # noqa: F401
+    from unrealityview.demo.runtime import pinned_files
+    from unrealityview.pipeline2.difix_refiner import Codec,DifixRefiner
+    from unrealityview.pipeline2.painter_lora import ConvLinearPainterLoRA
+    contract=json.loads(Path("configs/difix_taesd_contract.json").read_text())
+    pinned_files(contract)
+    sys.path.insert(0,str(Path(".cache/third_party/difix/src").resolve()))
+    from pipeline_difix import DifixPipeline
+    pipe=DifixPipeline.from_pretrained(contract["model_repo"],revision=contract["model_revision"],
+        code_revision=contract["model_revision"],trust_remote_code=True,use_safetensors=True,torch_dtype=torch.bfloat16).to("cuda")
+    prompt=pipe.encode_prompt("remove degradation","cuda",1,False)[0].to(torch.bfloat16).detach()
+    model=DifixRefiner(pipe.unet,pipe.scheduler,prompt,16,32)
+    model.restore_adapter(load_file(str(FLYING_ADAPTER_PATH)))
+    model.eval().fuse();model.requires_grad_(False)
+    tiny_pin=json.loads(Path("configs/pixart_stateless_pins.json").read_text())["taesd"]
+    tiny=AutoencoderTiny.from_pretrained(tiny_pin["repo"],revision=tiny_pin["revision"],use_safetensors=True,torch_dtype=torch.bfloat16).cuda().eval().requires_grad_(False)
+    pipe.vae.to("cpu");pipe.text_encoder.to("cpu");pipe.vae=None;pipe.text_encoder=None;del pipe;torch.cuda.empty_cache()
+    from tools.chase_3dgs.explicit_proof import load_depth
+    depth_model,_=load_depth()
+    style_manager=ConvLinearPainterLoRA(model,16,32)
+    zero_state=style_manager.state()
+    _flying_runtime=dict(model=model,codec=Codec(tiny),front_tiny=copy.deepcopy(tiny).eval().requires_grad_(False),
+        depth_model=depth_model,style_manager=style_manager,zero_state=zero_state,base_prompt=prompt.clone(),frontends={})
+    return _flying_runtime
+
+
+def _apply_flying_style(rt,style,strength):
+    global _flying_style_cache
+    begin=time.perf_counter()
+    model=rt["model"];sm=rt["style_manager"];base_prompt=rt["base_prompt"]
+    if style=="reality" or strength==0:
+        sm.restore(rt["zero_state"]);sm.set_scale(0.);model.prompt.copy_(base_prompt)
+        return {"active_style":"reality","style_strength":0.,"lora_size_mb":0.,"lora_merge_ms":(time.perf_counter()-begin)*1000}
+    path=flying_style_adapter_path(style)
+    if path is None:raise HTTPException(409,f"No flying-view {style} adapter installed")
+    key=(str(path),path.stat().st_mtime_ns,path.stat().st_size)
+    if key not in _flying_style_cache:
+        from safetensors.torch import load_file
+        raw=load_file(str(path))
+        full={k:raw[k] if k in raw else (torch.zeros_like(v) if k.endswith("lora_b") else v.clone()) for k,v in rt["zero_state"].items()}
+        ppath=flying_style_prompt_path(style)
+        sprompt=load_file(str(ppath))["prompt"] if ppath is not None else None
+        _flying_style_cache[key]=(full,sprompt,path.stat().st_size/(1024*1024))
+    full_state,sprompt,size_mb=_flying_style_cache[key]
+    sm.restore(full_state);sm.set_scale(float(strength))
+    if sprompt is not None:
+        blended=((1.-float(strength))*base_prompt.float()+float(strength)*sprompt.to(base_prompt.device).float()).to(model.prompt.dtype)
+        model.prompt.copy_(blended)
+    else:model.prompt.copy_(base_prompt)
+    return {"active_style":style,"style_strength":float(strength),"lora_size_mb":size_mb,"lora_merge_ms":(time.perf_counter()-begin)*1000}
+
+
+@app.get("/api/flying/scenes")
+def flying_scenes():
+    return {"scenes":flying_scenes_list()}
+
+
+@app.post("/api/flying/render")
+@torch.no_grad()
+def flying_render(req:FlyingRenderRequest):
+    try:directory=resolve_safe_subpath(FLYING_CACHE_DIR,req.scene)
+    except ValueError as e:raise HTTPException(400,str(e))
+    if not (directory/"manifest.json").is_file():
+        raise HTTPException(404,"Flying scene cache not found")
+    with _lock:
+        scene,meta=get_flying_scene(directory)
+        total=int(len(scene["truth"]))
+        start=(req.chunk-1)*8
+        if start>=total:raise HTTPException(422,"Chunk exceeds scene length")
+        end=min(start+8,total)
+        camera_names=("FRONT","FRONT LEFT","FRONT RIGHT","LEFT","RIGHT","BACK")
+        if req.source in ("teacher","rough"):
+            if abs(req.yaw)>1e-6:
+                raise HTTPException(422,"Orbit yaw requires model inference; cached teacher/rough views are fixed at Pose B (0 deg)")
+            if req.style!="reality":
+                raise HTTPException(422,"Cached teacher/rough views only support reality; select Flying-View Difix model for styles")
+            src=scene["truth"] if req.source=="teacher" else scene["rough_rgb"]
+            frames=[];t0=time.perf_counter()
+            for i in range(start,end):
+                img=Image.fromarray(src[i].permute(1,2,0).numpy())
+                if req.ego_overlay:
+                    ego=ego_pose(scene["camera_to_world"][i,0].numpy())
+                    cam=np.linalg.inv(np.linalg.inv(ego)@scene["target_to_world"][i].numpy())
+                    img,_=render_ego_car(img,scene["target_intrinsics"][i].numpy(),cam,"reality")
+                frames.append(image_url(img))
+            overlay_ms=(time.perf_counter()-t0)*1000
+            return {"frames":frames,"cameras":[],"camera_frames":[],"waypoints":[],"projected_waypoints":[],
+                    "goal_xy":None,"source":"3DGS+Difix Teacher" if req.source=="teacher" else "Raw Camera Projection",
+                    "trained":False,"dataset_source":"pandaset","frame_start":start+12,"fps":10.0,
+                    "target_view":"elevated_chase","camera_names":camera_names,"camera_available":[True]*6,
+                    "telemetry":{"dit_ms":None,"decode_ms":None,"policy_ms":overlay_ms,"frontend_ms":None,"refiner_ms":None,"overlay_ms":overlay_ms,
+                                 "effective_fps":None,"active_style":"reality","style_strength":0.,"lora_merge_ms":0.,"lora_size_mb":0.,
+                                 "psnr_db":None,"psnr_reference":"unavailable","sram_mib":None,"uve_stage_frames":[],
+                                 "yaw_deg":0.,"ego_overlay":req.ego_overlay,"stream_mode":"cached flying-view archive"}}
+        rt=_get_flying_runtime()
+        style_metrics=_apply_flying_style(rt,req.style,req.style_strength)
+        model=rt["model"];codec=rt["codec"];front_tiny=rt["front_tiny"]
+        frontends=rt.setdefault("frontends",{})
+        if str(directory) not in frontends:
+            from unrealityview.demo.depth_benchmark import FastOrbitFrontend
+            frontends[str(directory)]=FastOrbitFrontend(front_tiny,scene,rt["depth_model"])
+        front=frontends[str(directory)]
+        device=next(model.parameters()).device if any(True for _ in model.parameters()) else torch.device("cpu")
+        from unrealityview.pipeline2.losses import decoded_rgb_for_loss
+        frames=[];camera_frames=[];fe_ms=0.;ref_ms=0.;ov_ms=0.;psnrs=[]
+        for i in range(start,end):
+            t0=time.perf_counter()
+            raw,mask,observed,cam,_=front.render(i,req.yaw)
+            if device.type=="cuda":torch.cuda.synchronize()
+            fe_ms+=(time.perf_counter()-t0)*1000
+            t1=time.perf_counter()
+            if device.type=="cuda":
+                with torch.autocast("cuda",dtype=torch.bfloat16):
+                    ref=encode_camera_reference(codec,scene,i,0)
+                    z,_=codec.encode(raw);z=model(z,ref,mask,observed)
+                    rgb=decoded_rgb_for_loss(codec.decode(z)).float().clamp(0,1)
+            else:
+                ref=encode_camera_reference(codec,scene,i,0)
+                z,_=codec.encode(raw);z=model(z,ref,mask,observed)
+                rgb=decoded_rgb_for_loss(codec.decode(z)).float().clamp(0,1)
+            rgb[:,:,:6]=0;rgb[:,:,313:]=0
+            if device.type=="cuda":torch.cuda.synchronize()
+            ref_ms+=(time.perf_counter()-t1)*1000
+            t2=time.perf_counter()
+            img=Image.fromarray((rgb[0].detach().cpu().permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8))
+            if req.ego_overlay:
+                img,_=render_ego_car(img,scene["target_intrinsics"][i].numpy(),cam,"reality")
+            ov_ms+=(time.perf_counter()-t2)*1000
+            frames.append(image_url(img))
+            if abs(req.yaw)<1e-6 and req.style=="reality":
+                truth=scene["truth"][i:i+1,:,6:313].float()/255.
+                mse=float((rgb[:,:,6:313].cpu()-truth).square().mean().clamp_min(1e-12))
+                psnrs.append(-10.*np.log10(mse))
+            tiny_dtype=next(front_tiny.parameters()).dtype
+            cam_dec=decoded_rgb_for_loss(front_tiny.decode(scene["cameras"][i].to(device=device,dtype=tiny_dtype)).sample).float().clamp(0,1)
+            camera_frames.append([image_url(Image.fromarray((cam_dec[c].detach().cpu().permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8))) for c in range(len(cam_dec))])
+        n_frames=max(1,end-start)
+        return {"frames":frames,"cameras":camera_frames[0] if camera_frames else [],"camera_frames":camera_frames,
+                "waypoints":[],"projected_waypoints":[],"goal_xy":None,"source":"Flying-View Difix+TAESD",
+                "trained":True,"checkpoint_step":700,"dataset_source":"pandaset","training_data_source":"OmniRe+Difix 12-scene export",
+                "frame_start":start+12,"fps":10.0,"target_view":"elevated_chase","camera_names":camera_names,"camera_available":[True]*6,
+                "telemetry":{"dit_ms":ref_ms,"decode_ms":fe_ms,"policy_ms":ov_ms,"frontend_ms":fe_ms,"refiner_ms":ref_ms,"overlay_ms":ov_ms,
+                             "effective_fps":(1000.*n_frames)/max(fe_ms+ref_ms+ov_ms,1e-3),
+                             "psnr_db":float(np.mean(psnrs)) if psnrs else None,
+                             "psnr_reference":"real_reference" if psnrs else "unavailable",
+                             **style_metrics,"sram_mib":None,"uve_stage_frames":[],"yaw_deg":req.yaw,
+                             "ego_overlay":req.ego_overlay,"stream_mode":"FastOrbitFrontend 9-ts causal splat + 1-step Difix+TAESD"}}
+
+
 def main():
-    global LORA_DIR,STYLES_DATA_DIR,DATA_ROOT,CHECKPOINT,PORT
+    global LORA_DIR,STYLES_DATA_DIR,DATA_ROOT,CHECKPOINT,PORT,FLYING_CACHE_DIR,FLYING_ADAPTER_PATH,FLYING_STYLE_DIR
     import argparse
     import uvicorn
     parser=argparse.ArgumentParser(description="UnrealityView local cockpit")
     parser.add_argument("--lora-dir",default=str(LORA_DIR));parser.add_argument("--styles-data-dir",default=str(STYLES_DATA_DIR))
     parser.add_argument("--data",default=str(DATA_ROOT));parser.add_argument("--checkpoint",default=str(CHECKPOINT))
+    parser.add_argument("--flying-cache",default=str(FLYING_CACHE_DIR))
+    parser.add_argument("--flying-adapter",default=str(FLYING_ADAPTER_PATH))
+    parser.add_argument("--flying-style-dir",default=str(FLYING_STYLE_DIR))
     parser.add_argument("--port",type=int,default=PORT)
     args=parser.parse_args()
     if not 1<=args.port<=65535:parser.error("port must be 1–65535")
     DATA_ROOT=Path(args.data).resolve();CHECKPOINT=Path(args.checkpoint).resolve();PORT=args.port
+    LORA_DIR=Path(args.lora_dir).resolve();STYLES_DATA_DIR=Path(args.styles_data_dir).resolve()
+    FLYING_CACHE_DIR=Path(args.flying_cache).resolve();FLYING_ADAPTER_PATH=Path(args.flying_adapter).resolve();FLYING_STYLE_DIR=Path(args.flying_style_dir).resolve()
     os.environ["UNREALITYVIEW_DATA"]=str(DATA_ROOT);os.environ["UNREALITYVIEW_CHECKPOINT"]=str(CHECKPOINT)
     os.environ["UNREALITYVIEW_PORT"]=str(PORT)
-    LORA_DIR=Path(args.lora_dir).resolve();STYLES_DATA_DIR=Path(args.styles_data_dir).resolve()
     os.environ["UNREALITYVIEW_LORA_DIR"]=str(LORA_DIR);os.environ["UNREALITYVIEW_STYLES_DATA"]=str(STYLES_DATA_DIR)
+    os.environ["UNREALITYVIEW_FLYING_CACHE"]=str(FLYING_CACHE_DIR);os.environ["UNREALITYVIEW_FLYING_ADAPTER"]=str(FLYING_ADAPTER_PATH);os.environ["UNREALITYVIEW_FLYING_STYLE_DIR"]=str(FLYING_STYLE_DIR)
     uvicorn.run("app.server:app",host="127.0.0.1",port=PORT,workers=1)
 
 

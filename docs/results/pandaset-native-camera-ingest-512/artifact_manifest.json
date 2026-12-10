@@ -1,0 +1,48 @@
+{
+  "files": {
+    "backend.json": {
+      "bytes": 135,
+      "sha256": "883a0a5d6595d9abc4b3cb643297ce20b25624590fa53f80e881abb997ad972c"
+    },
+    "ingest_benchmark.json": {
+      "bytes": 3449,
+      "sha256": "9578cfb52d2f5b9ea30722a4ab162c75f0d81ae00ec5a3a560239493263f4253"
+    },
+    "native_orbit_047.gif": {
+      "bytes": 8635134,
+      "sha256": "eb9e2c7ae9f15e3789b2edc091522b9766a51aeb616bc10e42c8729d2c5f9a24"
+    },
+    "native_orbit_074.gif": {
+      "bytes": 7584865,
+      "sha256": "128988744a36b8b0c5e2b02e67323547ace28270e1556475ba46765f54925bda"
+    },
+    "progress.json": {
+      "bytes": 102,
+      "sha256": "3c91e91b7cdc1a0ba2b3dad01da35804b2c5635129e62bcd236ef59d995e74bc"
+    },
+    "proxy_vs_native_047.png": {
+      "bytes": 1020111,
+      "sha256": "984d7cc1b30e6045edec37c12a6faf524ba91d2730240285515b61724083b583"
+    },
+    "proxy_vs_native_074.png": {
+      "bytes": 830638,
+      "sha256": "b884e9f8330cc42812cfb0d7b4b8f7b760bc1f186d09918219953180d3dbf2e7"
+    },
+    "run_config.json": {
+      "bytes": 1335,
+      "sha256": "98521999a2f3b9622402c5eb05ad7227bdd2fcae0b6467cccd46202beb888f9c"
+    },
+    "summary.json": {
+      "bytes": 178,
+      "sha256": "e758226c4808045fe663091040b71faebedb09d24de851200d857c465aa38e60"
+    },
+    "teacher_quality.json": {
+      "bytes": 1345,
+      "sha256": "77299a2d16844ca83c3319a60e6dc663e85bcc3accf74abe3e5642ed7bb6d25d"
+    },
+    "worker.log": {
+      "bytes": 9499,
+      "sha256": "15c8fff6903fa83b7bdea049784d072dbf7fb8daa67efe6cfedab4a504adb7de"
+    }
+  }
+}

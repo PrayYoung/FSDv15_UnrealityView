@@ -1,0 +1,51 @@
+{
+  "scenes": [
+    {
+      "scene": "047",
+      "variants": {
+        "proxy_eager_392": {
+          "psnr_db": 19.79711116363139,
+          "vgg": 1.2051120137467104,
+          "hole_l1": 0.07412600640536231,
+          "frames": 68
+        },
+        "native_jpeg_eager_392": {
+          "psnr_db": 19.939458699951608,
+          "vgg": 1.1755684701835407,
+          "hole_l1": 0.0841543527374811,
+          "frames": 68
+        },
+        "native_jpeg_compiled_336": {
+          "psnr_db": 19.983179813231384,
+          "vgg": 1.1926500113571392,
+          "hole_l1": 0.08093330877668717,
+          "frames": 68
+        }
+      }
+    },
+    {
+      "scene": "074",
+      "variants": {
+        "proxy_eager_392": {
+          "psnr_db": 23.54131471970235,
+          "vgg": 1.1614433404277353,
+          "hole_l1": 0.04006812454420416,
+          "frames": 68
+        },
+        "native_jpeg_eager_392": {
+          "psnr_db": 23.889646865944698,
+          "vgg": 1.1232484210939968,
+          "hole_l1": 0.03899412018740002,
+          "frames": 68
+        },
+        "native_jpeg_compiled_336": {
+          "psnr_db": 23.790442887409966,
+          "vgg": 1.1261764852439655,
+          "hole_l1": 0.0389872436712989,
+          "frames": 68
+        }
+      }
+    }
+  ],
+  "note": "Pose-B (yaw=0) 68 frames/scene vs generated 3DGS+Difix teacher"
+}

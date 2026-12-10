@@ -18,8 +18,8 @@
     <div id="status" class="notice" role="status">Loading local runtime…</div>
     <section class="style-studio panel" aria-label="UnrealityView Style Studio">
       <div><h2>Style Studio</h2><p>One scene. A different visual language.</p></div>
-      <label>STYLE<select id="style"><option value="reality">Reality</option><option value="comic">Comic / graphic novel</option><option value="cyberpunk">Cyberpunk neon</option><option value="hybrid">Comic + cyberpunk hybrid</option></select></label>
-      <label class="strength-control">STRENGTH <output id="strength-value" for="style-strength">1.00</output><input id="style-strength" type="range" min="0" max="1.5" step="0.05" value="1" aria-label="Style strength"></label>
+      <label>STYLE<select id="style"><option value="reality">Reality</option><option value="comic">Comic / graphic novel</option><option value="ukiyoe">Ukiyo-e woodblock</option><option value="cyberpunk">Cyberpunk neon</option><option value="hybrid">Comic + cyberpunk hybrid</option></select></label>
+      <label class="strength-control">STRENGTH <output id="strength-value" for="style-strength">1.00</output><input id="style-strength" type="range" min="0" max="1" step="0.05" value="1" aria-label="Style strength"></label>
       <label class="studio-loop"><input id="style-closed-loop" type="checkbox"> Closed-loop rollout</label>
       <div class="style-stats"><span>ADAPTER <strong id="lora-size">—</strong> MiB</span><span>SWITCH <strong id="lora-merge">—</strong> ms</span></div>
     </section>
@@ -32,15 +32,23 @@
       <aside class="controls-panel panel">
         <div class="panel-heading"><h2>Inference controls</h2><span class="small-label">CONFIG</span></div>
         <div class="control-body">
-          <label class="field-label" for="episode">EPISODE</label><select id="episode"></select>
-          <label class="field-label" for="source">VIEW SOURCE</label><select id="source"><option value="ground_truth">Reference frames</option><option value="model">Mean-Flow prediction</option></select>
-          <div class="field-label">FUNCTION EVALUATIONS</div><div class="segmented" role="group" aria-label="Function evaluations"><button class="selected" data-nfe="1" aria-pressed="true">1 NFE</button><button data-nfe="2" aria-pressed="false">2 NFE</button><button data-nfe="4" aria-pressed="false">4 NFE</button></div><p class="field-hint">Fewer steps, lower generation latency.</p>
-          <label class="field-label" for="rollout">CONTEXT MODE</label><select id="rollout"><option value="teacher_forced">Teacher forced</option><option value="closed_loop">Closed-loop rollout</option></select>
-          <div class="divider"></div>
-          <label class="toggle-row"><span><strong>UVE interleaving</strong><small>Refresh context at each DiT stage</small></span><input id="interleaving" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
-          <label class="toggle-row"><span><strong>SRAM tiled decode</strong><small>Module-wise halo tiled TAESD</small></span><input id="tiled" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
-          <div class="divider"></div>
-          <div class="goal-heading"><span class="field-label">TAP-TO-DRIVE</span><button id="clear-goal" class="text-button">Clear goal</button></div><p class="goal-readout" id="goal-readout">No destination selected</p><p class="field-hint">A ground-plane raycast conditions the planner in ego coordinates.</p>
+          <label class="field-label" for="engine">PIPELINE ENGINE</label><select id="engine"><option value="flying">Flying-View Orbit (Difix + TAESD)</option><option value="meanflow">Legacy Mean-Flow (Phase 1)</option></select>
+          <label class="field-label" for="episode">EPISODE / SCENE</label><select id="episode"></select>
+          <label class="field-label" for="source">VIEW SOURCE</label><select id="source"><option value="ground_truth">Reference frames</option><option value="model">Model prediction</option></select>
+          <div id="flying-controls" class="flying-controls" hidden>
+            <label class="field-label" for="orbit-yaw">ORBIT YAW <output id="yaw-value" for="orbit-yaw">0°</output></label>
+            <input id="orbit-yaw" class="yaw-slider" type="range" min="-25" max="25" step="1" value="0" aria-label="Orbit yaw degrees">
+            <label class="toggle-row"><span><strong>3D ego-car overlay</strong><small>Neutral fastback ground projection</small></span><input id="ego-overlay" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          </div>
+          <div id="meanflow-controls">
+            <div class="field-label">FUNCTION EVALUATIONS</div><div class="segmented" role="group" aria-label="Function evaluations"><button class="selected" data-nfe="1" aria-pressed="true">1 NFE</button><button data-nfe="2" aria-pressed="false">2 NFE</button><button data-nfe="4" aria-pressed="false">4 NFE</button></div><p class="field-hint">Fewer steps, lower generation latency.</p>
+            <label class="field-label" for="rollout">CONTEXT MODE</label><select id="rollout"><option value="teacher_forced">Teacher forced</option><option value="closed_loop">Closed-loop rollout</option></select>
+            <div class="divider"></div>
+            <label class="toggle-row"><span><strong>UVE interleaving</strong><small>Refresh context at each DiT stage</small></span><input id="interleaving" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+            <label class="toggle-row"><span><strong>SRAM tiled decode</strong><small>Module-wise halo tiled TAESD</small></span><input id="tiled" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
+            <div class="divider"></div>
+            <div class="goal-heading"><span class="field-label">TAP-TO-DRIVE</span><button id="clear-goal" class="text-button">Clear goal</button></div><p class="goal-readout" id="goal-readout">No destination selected</p><p class="field-hint">A ground-plane raycast conditions the planner in ego coordinates.</p>
+          </div>
         </div>
         <div class="runtime-label"><span id="runtime-state">WAITING FOR DATA</span><span>LOOPBACK ONLY</span></div>
       </aside>

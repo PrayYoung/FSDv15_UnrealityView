@@ -168,18 +168,43 @@ The earlier scene-040 input-392 diagnostic measured **72.28 ms GPU-resident proc
 
 [Exact v2 timings](docs/results/pandaset-unrealityview-demo-512-v2/latency_benchmark.json) · [Exact v3 timings and p95 values](docs/results/pandaset-unrealityview-demo-512-v3/latency_benchmark.json)
 
+### Post-v3 acceleration & stylization campaigns (Colab L4 & RTX 3090)
+
+| Campaign | Host / GPU | Key measured finding |
+| --- | --- | --- |
+| [Reality v4 compiled](docs/results/pandaset-reality-v4-compiled/ANALYSIS.md) | Colab L4 | `torch.compile` + `channels_last` cut encode+refiner+decode from **61.18 ms → 36.63 ms** (`27.30 FPS` component throughput), passing the decoded-RGB gate (`>= 40 dB`, `<= 0.01 L1`); old `< 0.01` latent gate still fails |
+| [Depth frontend v1](docs/results/pandaset-depth-frontend-accel-vast-retry1/ANALYSIS.md) | Vast RTX 3090 | Baseline synchronized loop **240.69–248.54 ms** (`4.02–4.15 FPS`); no accelerated variant approved due to compiler splat-shift PSNR drops and 90 s compile timeouts |
+| [Sync-free depth frontend v2](docs/results/pandaset-depth-frontend-accel-v2/ANALYSIS.md) | Colab L4 | Vectorized `align_camera_scales_fast` (`14.35 → 2.43 ms`) & cached world `rasterize_batched_history` (`27.9 → 7.1 ms`); `fast_6cam_392_eager` passes **120.00 dB** parity on all 10 probes + 136 orbit frames (**185.3–187.8 ms → 158.9–159.9 ms** loop); `fast_6cam_336_compiled` diagnostic reaches **49.47 ms** frontend / **85.4–85.6 ms (`11.7 FPS`)** loop (fails strict pixel parity due to 1-pixel splat shifts) |
+| [ControlNet-distilled style LoRAs v1](docs/results/pandaset-style-distill-lora-512/ANALYSIS.md) | Colab L4 | Distilled 4-step Depth+Canny ControlNet (`423.5 ms` teacher) into 1-step LoRAs (**36.76 ms** Comic / **36.48 ms** Ukiyo-e compiled, all compiled RGB gates passed), eliminating Painter v2's localized paint-blob collapse and cutting `frame_delta_l1` to **0.0242–0.0266**; stylized contrast remains softer than the 4-step teacher |
+| [ControlNet-distilled style LoRAs v2](docs/results/pandaset-style-distill-lora-v2-512/ANALYSIS.md) | Colab L4 | `ConvLinearPainterLoRA` (`3×3` ResNet + linears), style CLIP prompts, dual-view `forward_both`, and `4×8` spatial-tile + Sobel losses deliver bold comic ink outlines & Ukiyo-e woodblock palettes at **36.07–36.21 ms** compiled (**27.6–27.7 FPS**, vs **418.47 ms** 4-step teacher) while avoiding ControlNet stripe artifacts; `frame_delta_l1` rises to **0.0484–0.0659** at `α=1.0`, and 2–3/8 compiled probes sit slightly under `40 dB` (`36.12–39.98 dB`, `L1 <= 0.0076`) |
+| [Native 1080p JPEG ingest benchmark](docs/results/pandaset-native-camera-ingest-512/ANALYSIS.md) | Colab L4 | Ephemeral HTTP-Range RAM ingest of 6× `1920×1080` JPEGs decodes+resizes in **39.00–58.77 ms** CPU (vs **9.73–9.97 ms** GPU TAESD proxy) and speeds up `front_ref` encoding (**7.75–8.24 → 4.38–4.47 ms**); `native_jpeg_compiled_336` runs the synchronized loop in **153.49–154.94 ms (`6.45–6.51 FPS`)** with sharper traffic lights/taillights and higher teacher PSNR (**19.94–19.98** vs **19.80 dB** on `047`; **23.79–23.89** vs **23.54 dB** on `074`) |
+
+<details>
+<summary><strong>Style distillation comparison visual (Comic &amp; Ukiyo-e v2 vs 4-step teacher)</strong></summary>
+
+![Four-panel v2 distilled styles on scene 047 with ego overlay](docs/results/pandaset-style-distill-lora-v2-512/hero_047_distill_v2_4panel_ego.png)
+
+![Blend progression alpha 0, 0.4, 0.7, 1.0 on scene 047](docs/results/pandaset-style-distill-lora-v2-512/blend_047.png)
+
+</details>
+
 ## Limitations and next steps
 
-The [frozen orbit/ControlNet protocol](docs/ORBIT_CONTROLNET_PROTOCOL.md) defines the next two inference-only validation pilots: geometry/reference decomposition and depth-controlled Comic/Jets/Alien styling. Their implementation is prepared; this protocol is not a new results claim. Existing demonstrations still use SD-Turbo until the new evidence is reviewed.
+The [orbit/ControlNet protocol](docs/ORBIT_CONTROLNET_PROTOCOL.md) completed both inference-only diagnostics: [geometry/reference decomposition](docs/results/pandaset-orbit-geometry-diag-512/README.md) (confirming the `0.12` log-depth filter reduces grazing-angle car smearing) and [4-step Depth+Canny ControlNet wild themes](docs/results/pandaset-controlnet-unreality-512-retry1/README.md) (`202.5–258.8 ms` on RTX 3090, spatially uniform geometry preservation with per-frame temporal flicker).
 
-The subsequent [Reality v4 and painter-LoRA protocol](docs/REALITY_V4_PAINTER_PROTOCOL.md) completed on Colab L4. [V4 results](docs/results/pandaset-reality-v4-compiled/ANALYSIS.md) measured **61.2→36.6ms** refiner component latency under the explicitly new RGB gate, while retaining old latent-gate failures. [Painter results](docs/results/pandaset-painter-lora-512/ANALYSIS.md) completed600updates per style at approximately **64.6ms** versus64.2msReality. Strong painting texture also changes cars and scenery, and temporal/light diagnostics remain mixed; these are not truthfulness-preserving or production-ready styles.
+The [Reality v4 and painter-LoRA protocol](docs/REALITY_V4_PAINTER_PROTOCOL.md) and [Brushwork v2 / Depth protocol](docs/BRUSHWORK_DEPTH_PROTOCOL.md) completed on Colab L4 and Vast RTX 3090: [Painter v1](docs/results/pandaset-painter-lora-512/ANALYSIS.md) (`~64.6 ms` vs `64.2 ms` Reality on L4) distorted vehicles and lights (`3×/6×` temporal delta), while [Painter v2](docs/results/pandaset-painter-lora-v2-512-vast-retry1/ANALYSIS.md) improved scalar metrics but suffered **spatial blob mode-collapse** due to global Gram/AdaIN statistics fighting local Reality anchors.
 
-- **Geometry:** adjacent-car grazing-angle depth distortion remains in scene 047. The history filter cannot repair live-frame depth, unseen surfaces or refiner hallucinations. Next: separate live-only projection, filtered history and learned refinement in a controlled diagnosis.
-- **Style fidelity:** one-step SD-Turbo still changes cars, lane markings and lights. Fixed noise does not guarantee zero hallucinated vehicles or flicker. Single-pass style LoRAs are a planned replacement, not the models behind these demos.
-- **Ego presentation:** the procedural mesh uses an assumed pose and painter-sorted approximation, without verified physical scene occlusion. Faster rendering does not establish geometric accuracy.
-- **Evaluation:** 047 / 074 were used for model selection. The eight reserved test scenes remain untouched; these are not independent-test or unseen-scene results.
-- **Runtime:** real-time end-to-end performance and compiled equivalence are unproven. Next: isolate channels-last versus compilation while retaining the strict parity gate, and measure full native-camera ingest separately.
-- **Application integration:** the legacy `app/server.py` MeanFlow cockpit is **not yet wired to the Difix + TAESD showcase pipeline**. Its planner, controls and style-adapter UI belong to a separate Phase-1 implementation.
+The [Next Campaigns protocol](docs/NEXT_CAMPAIGNS_PROTOCOL.md) completed all four follow-up campaigns on Colab L4:
+- **Sync-free depth frontend v2** ([report](docs/results/pandaset-depth-frontend-accel-v2/ANALYSIS.md)): `fast_6cam_392_eager` preserves bit-exact parity (`120.00 dB`) and accelerates scale alignment (`5.9×`) and reprojection (`3.9×`), while `fast_6cam_336_compiled` demonstrates **11.7 FPS** (`85.4 ms`) synchronized loop throughput on L4 (requiring visual acceptance of 1-pixel splat differences rather than pixelwise PSNR parity).
+- **Native 1080p JPEG camera ingest** ([report](docs/results/pandaset-native-camera-ingest-512/ANALYSIS.md)): true `1920×1080` PandaSet JPEG ingest via parallel `cv2.imdecode` removes TAESD proxy blur on small traffic signals/taillights and reaches **6.45–6.51 FPS** (`153.5–154.9 ms`) end-to-end with compiled `336` depth, at higher CPU decode cost (`39.0–58.8 ms`) than GPU proxy decode (`9.7–10.0 ms`).
+- **ControlNet-distilled style LoRAs (v1 & v2)** ([v1](docs/results/pandaset-style-distill-lora-512/ANALYSIS.md) · [v2](docs/results/pandaset-style-distill-lora-v2-512/ANALYSIS.md)): v1 achieved tight temporal consistency (`0.024–0.027` frame delta) at **36.5–36.8 ms** compiled on L4 with mild contrast; v2 (`ConvLinearPainterLoRA`, style CLIP prompts, dual-view `forward_both`, `4×8` tile + Sobel losses) delivers strong cel-shaded Comic ink outlines and Ukiyo-e woodblock palettes at **36.07–36.21 ms** compiled (without the 4-step teacher's striped road artifacts), trading higher `frame_delta_l1` (`0.0484–0.0659`) and sub-`40 dB` compiled-vs-eager rounding on 2–3/8 crisp-edge probes (`36.12–39.98 dB`, `L1 <= 0.0076`).
+
+- **Geometry:** adjacent-car grazing-angle depth distortion remains in scene 047. The history filter cannot repair live-frame depth, unseen surfaces or refiner hallucinations.
+- **Style fidelity:** v2 distilled 1-step LoRAs resolve SD-Turbo hallucinated cars, Painter v2 blob collapse, and v1 low contrast at single-pass speed; further tightening `frame_delta_l1` at high style strength remains future work.
+- **Ego presentation:** the procedural mesh uses an assumed pose and painter-sorted approximation, without verified physical scene occlusion.
+- **Evaluation:** 047 / 074 were used for model selection. The eight reserved PandaSet test scenes remain untouched; independent unseen-scene evaluation is pending final pipeline freeze.
+- **Runtime:** online pose estimation remains outside measured scope (recorded PandaSet camera calibration and ego poses are inputs).
+- **Interactive cockpit:** `app/server.py` now integrates both **Flying-View Orbit (`512×320`)** (`FastOrbitFrontend` + `DifixRefiner` + single-pass distilled styles + `-25°..+25°` Orbit Yaw slider + 3D Ego-Car Overlay + CPU fallback to cached teacher/rough views) and the **Phase-1 MeanFlow** engine.
 
 ## Setup and tests
 
@@ -195,18 +220,21 @@ The normal suite uses software fixtures; downloaded-pretrained tests are opt-in.
 
 The GPU showcase uses an **isolated pinned runtime**, not the root development environment: Torch 2.5.1, Triton 3.1.0, setuptools 75.8.0, the pinned Difix implementation and private verified validation caches/adapter. See [demo setup](scripts/demo_setup.sh), [CUDA compiler preflight](scripts/demo_compile_preflight.py), [showcase entry point](scripts/unrealityview_demo_job.sh), and the [protocol](docs/UNREALITYVIEW_DEMO_PROTOCOL.md). The shell entry point expects staged private inputs; it is not a ready-to-run public checkpoint download.
 
-### Legacy Phase-1 code
-
-<details>
-<summary><strong>MeanFlow cockpit, cached training and style adapters</strong></summary>
-
-This independent path includes the six-camera encoder, temporal MeanFlow model, isolated waypoint planner and Style Studio. It does not run the v3 flying-view refiner.
+### Interactive Cockpit (Flying-View Orbit + Phase-1 MeanFlow)
 
 ```bash
-uv run --no-sync python -m app.server
+uv run --no-sync python -m app.server \
+  --flying-cache .private/hybrid_p25_cache_links \
+  --flying-adapter .private/difix_sharp/best_val_ema.safetensors \
+  --flying-style-dir .private/flying_style_adapters
 ```
 
-Open `http://127.0.0.1:8088`. An empty installation asks for imported real recordings. Server options include `--data`, `--checkpoint`, `--port`, `--lora-dir` and `--styles-data-dir`; it binds to localhost. Configure `UNREALITYVIEW_DATA`, `UNREALITYVIEW_CHECKPOINT`, `UNREALITYVIEW_LORA_DIR` and `UNREALITYVIEW_STYLES_DATA` for local assets.
+Open `http://127.0.0.1:8088`. The **Flying-View Orbit (`512×320`)** engine exposes the **Orbit Yaw (`-25°..+25°`)** slider, **3D Ego-Car Overlay** toggle, **Reality / Comic / Ukiyo-e** single-pass styles with strength blending, and live per-stage latency telemetry (`frontend_ms`, `refiner_ms`, `overlay_ms`, `lora_merge_ms`). On hosts without CUDA, it falls back cleanly to cached **3DGS+Difix teacher** or **Raw Camera Projection** views while preserving the **Phase-1 MeanFlow** routes (`/api/episodes`, `/api/render`).
+
+<details>
+<summary><strong>Phase-1 MeanFlow CLI flags &amp; legacy training scripts</strong></summary>
+
+Server options include `--data`, `--checkpoint`, `--port`, `--lora-dir`, `--styles-data-dir`, `--flying-cache`, `--flying-adapter`, and `--flying-style-dir` (all bound to `127.0.0.1`); matching environment variables are `UNREALITYVIEW_*`. Configure local assets in `.private/` (outside Git).
 
 Legacy entry points: [data preparation](prepare_real_data.py), [cached MeanFlow training](train_cached_meanflow.py), [evaluation](evaluate.py), [style-cache preparation](prepare_style_cache.py), [style LoRA training](train_style_lora.py), [style benchmarking](benchmark_styles.py), and [legacy style demo](render_style_demo.py). Their experimental metrics and adapters are distinct from the current SD-Turbo showcase.
 
@@ -220,6 +248,16 @@ Each row links preserved evidence, including negative results and setup failures
 
 | Track | Experiment / preserved report | Recorded outcome |
 | --- | --- | --- |
+| Style distillation | [ControlNet-distilled style LoRAs v2](docs/results/pandaset-style-distill-lora-v2-512/README.md) | 800 updates on L4 (`ConvLinearPainterLoRA` + style prompts + dual-view + `4×8` tile/Sobel losses); **36.07–36.21 ms** compiled, strong ink/woodblock stylization (`frame_delta_l1 0.048–0.066`), 2–3/8 compiled probes `< 40 dB` (`L1 <= 0.0076`) |
+| Native ingest | [Native 1080p JPEG camera ingest](docs/results/pandaset-native-camera-ingest-512/README.md) | On L4: ephemeral HTTP-Range RAM decode (`39.0–58.8 ms` CPU); `native_jpeg_compiled_336` hits **153.5–154.9 ms** (`6.45–6.51 FPS`) with sharper signals & higher PSNR (`19.94–23.89 dB`) |
+| Style distillation | [ControlNet-distilled style LoRAs v1](docs/results/pandaset-style-distill-lora-512/README.md) | 800 updates on L4; uniform spatially & smooth (`0.024–0.027` delta), `36.5–36.8 ms` compiled; milder contrast than 4-step teacher |
+| Depth acceleration | [Sync-free depth frontend v2](docs/results/pandaset-depth-frontend-accel-v2/README.md) | On L4: `fast_6cam_392_eager` passes `120.0 dB` exact parity (`185.3→158.9 ms` loop); `fast_6cam_336_compiled` hits `85.4 ms` (`11.7 FPS`) diagnostic |
+| Depth acceleration | [Depth frontend v1](docs/results/pandaset-depth-frontend-accel-vast-retry1/README.md) | On RTX 3090: `240.7–248.5 ms` loop; zero accelerated variants approved (compile timeouts & splat-shift PSNR drops) |
+| Brushwork training | [Painter LoRA v2](docs/results/pandaset-painter-lora-v2-512-vast-retry1/README.md) | 800 updates on RTX 3090; scalar metrics improved, but visual review shows localized paint-blob mode collapse |
+| Brushwork training | [Painter LoRA v1](docs/results/pandaset-painter-lora-512/README.md) | 1,200 updates on L4; `64.6 ms` single-pass eager, heavy texture alters cars/lights |
+| Compiled Reality | [Reality v4 compiled](docs/results/pandaset-reality-v4-compiled/README.md) | On L4: `61.18→36.63 ms` encode+refine+decode passing `>= 40 dB` RGB gate; old `< 0.01` latent gate fails |
+| Wild themes | [Depth-ControlNet / LCM](docs/results/pandaset-controlnet-unreality-512-retry1/README.md) | On RTX 3090: `202.5–258.8 ms` 4-step teacher; uniform geometry preservation with per-frame flicker |
+| Geometry diagnostics | [Orbit geometry & reference](docs/results/pandaset-orbit-geometry-diag-512/README.md) | On RTX 3090: `0.12` log-depth filter reduces grazing-angle adjacent-car smearing |
 | Current showcase | [v3 camera-only orbit + styles](docs/results/pandaset-unrealityview-demo-512-v3/README.md) | All media complete; CPU targets missed; compiled parity rejected |
 | Current showcase | [v3 initial setup failure](docs/results/pandaset-unrealityview-demo-512-v3/attempts/initial-setup-failure/README.md) | Missing setuptools; later [Colab CUDA smoke test](docs/results/pandaset-unrealityview-demo-512-v3/triton_colab_smoke.json) passed |
 | Current showcase | [v2](docs/results/pandaset-unrealityview-demo-512-v2/README.md) | All media complete; Triton unavailable for compilation |

@@ -42,7 +42,7 @@ def select_angle_matched_camera(camera_to_world,target_to_world):
 
 @torch.no_grad()
 def encode_camera_reference(codec,data,index,camera):
-    latent=data['cameras'][index,camera][None].to(next(codec.vae.parameters()).device)
+    p=next(codec.vae.parameters());latent=data['cameras'][index,camera][None].to(device=p.device,dtype=p.dtype)
     rgb=decoded_rgb_for_loss(codec.decode(latent)).clamp(0,1)
     resized=F.interpolate(rgb.float(),size=(307,512),mode='bilinear',align_corners=False)
     return codec.encode(F.pad(resized,(0,0,6,7)))[0]
