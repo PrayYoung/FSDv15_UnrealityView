@@ -1,0 +1,45 @@
+{
+  "rule": "Programmatic argmax/argmin of mean_front_camera_luminance (Rec.709 Y = 0.2126R + 0.7152G + 0.0722B over active rows 6:313, 68 frames/scene); zero manual cherry-picking.",
+  "brightest_day": {
+    "scene": "051",
+    "mean_luma": 0.4106144905090332
+  },
+  "darkest_night": {
+    "scene": "065",
+    "mean_luma": 0.21787333488464355
+  },
+  "all_scenes": [
+    {
+      "scene": "001",
+      "mean_luma": 0.3779851496219635
+    },
+    {
+      "scene": "005",
+      "mean_luma": 0.3737630844116211
+    },
+    {
+      "scene": "008",
+      "mean_luma": 0.3514747619628906
+    },
+    {
+      "scene": "020",
+      "mean_luma": 0.3903326392173767
+    },
+    {
+      "scene": "035",
+      "mean_luma": 0.33198410272598267
+    },
+    {
+      "scene": "051",
+      "mean_luma": 0.4106144905090332
+    },
+    {
+      "scene": "055",
+      "mean_luma": 0.40160366892814636
+    },
+    {
+      "scene": "065",
+      "mean_luma": 0.21787333488464355
+    }
+  ]
+}

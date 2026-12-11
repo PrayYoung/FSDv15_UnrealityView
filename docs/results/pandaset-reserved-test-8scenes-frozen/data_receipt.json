@@ -1,0 +1,54 @@
+{
+  "scenes": [
+    {
+      "scene": "001",
+      "native_jpeg_bytes": 103591185,
+      "frames": 80,
+      "eval_frames": 68
+    },
+    {
+      "scene": "005",
+      "native_jpeg_bytes": 110772493,
+      "frames": 80,
+      "eval_frames": 68
+    },
+    {
+      "scene": "008",
+      "native_jpeg_bytes": 121434718,
+      "frames": 80,
+      "eval_frames": 68
+    },
+    {
+      "scene": "020",
+      "native_jpeg_bytes": 96773549,
+      "frames": 80,
+      "eval_frames": 68
+    },
+    {
+      "scene": "035",
+      "native_jpeg_bytes": 100608806,
+      "frames": 80,
+      "eval_frames": 68
+    },
+    {
+      "scene": "051",
+      "native_jpeg_bytes": 110578759,
+      "frames": 80,
+      "eval_frames": 68
+    },
+    {
+      "scene": "055",
+      "native_jpeg_bytes": 95033024,
+      "frames": 80,
+      "eval_frames": 68
+    },
+    {
+      "scene": "065",
+      "native_jpeg_bytes": 77012055,
+      "frames": 80,
+      "eval_frames": 68
+    }
+  ],
+  "ephemeral_ram_only": true,
+  "jpegs_persisted": false
+}

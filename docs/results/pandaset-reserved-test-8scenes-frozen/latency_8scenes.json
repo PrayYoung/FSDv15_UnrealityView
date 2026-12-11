@@ -1,0 +1,251 @@
+{
+  "gpu": "NVIDIA L4",
+  "scenes": [
+    {
+      "scene": "001",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 224.13903949995984,
+        "p95_ms": 899.0776374999541,
+        "fps": 4.461516397281515
+      },
+      "reality_336_compiled": {
+        "median_ms": 154.39190299997563,
+        "p95_ms": 166.95720465002634,
+        "fps": 6.477023604017355
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 59.31612699998823,
+        "depth_ms": 34.27481650004438,
+        "scale_align_ms": 3.3975074999830213,
+        "splat_ms": 8.044930499977454,
+        "front_ref_ms": 4.4648269999925105,
+        "refiner_ms": 33.4701245000133,
+        "overlay_ms": 1.0207889999946929
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 58.95336899999393,
+        "depth_ms": 105.13175099998762,
+        "scale_align_ms": 3.372457500006476
+      }
+    },
+    {
+      "scene": "005",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 225.06838849994892,
+        "p95_ms": 235.76424135004572,
+        "fps": 4.4430939709697475
+      },
+      "reality_336_compiled": {
+        "median_ms": 154.26965500000733,
+        "p95_ms": 163.50600574991176,
+        "fps": 6.482156195915214
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 59.03574999990724,
+        "depth_ms": 34.29291349993946,
+        "scale_align_ms": 3.382191000014245,
+        "splat_ms": 7.893441000078383,
+        "front_ref_ms": 4.486287000077027,
+        "refiner_ms": 33.598254999901656,
+        "overlay_ms": 1.0722155000166822
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 58.99501749991032,
+        "depth_ms": 105.68433550008649,
+        "scale_align_ms": 3.37135400002353
+      }
+    },
+    {
+      "scene": "008",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 224.8837250000406,
+        "p95_ms": 231.83498880001707,
+        "fps": 4.446742422110891
+      },
+      "reality_336_compiled": {
+        "median_ms": 155.1083545000438,
+        "p95_ms": 165.7060663999914,
+        "fps": 6.447105980998062
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 59.76939350000521,
+        "depth_ms": 34.3622080000614,
+        "scale_align_ms": 3.4347539999544097,
+        "splat_ms": 7.925045999968461,
+        "front_ref_ms": 4.473564500017346,
+        "refiner_ms": 33.65873699999611,
+        "overlay_ms": 1.033016999940628
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 60.13391299995874,
+        "depth_ms": 105.59651400012626,
+        "scale_align_ms": 3.3992579999448935
+      }
+    },
+    {
+      "scene": "020",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 223.95490750000135,
+        "p95_ms": 228.93719010007771,
+        "fps": 4.4651845818560325
+      },
+      "reality_336_compiled": {
+        "median_ms": 154.06781249998858,
+        "p95_ms": 212.49006600001832,
+        "fps": 6.490648395491915
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 58.58481900008883,
+        "depth_ms": 34.333504000073845,
+        "scale_align_ms": 3.412682999965,
+        "splat_ms": 8.068067000067458,
+        "front_ref_ms": 4.463328500037278,
+        "refiner_ms": 33.652047000032326,
+        "overlay_ms": 1.079953500038755
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 58.37533599992639,
+        "depth_ms": 105.59382899998582,
+        "scale_align_ms": 3.382571999964057
+      }
+    },
+    {
+      "scene": "035",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 224.57164349998493,
+        "p95_ms": 233.1687696498875,
+        "fps": 4.452921946933461
+      },
+      "reality_336_compiled": {
+        "median_ms": 153.32764250001674,
+        "p95_ms": 161.82728349991748,
+        "fps": 6.521981188094579
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 55.85629150004934,
+        "depth_ms": 34.37417399993592,
+        "scale_align_ms": 3.365190500062454,
+        "splat_ms": 8.053358500092145,
+        "front_ref_ms": 4.494790999956422,
+        "refiner_ms": 33.70615450000969,
+        "overlay_ms": 1.1093640000581217
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 58.70372000003954,
+        "depth_ms": 105.76976000004379,
+        "scale_align_ms": 3.399578999960795
+      }
+    },
+    {
+      "scene": "051",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 224.88634149999598,
+        "p95_ms": 1111.931523749945,
+        "fps": 4.446690685303437
+      },
+      "reality_336_compiled": {
+        "median_ms": 155.0763279997227,
+        "p95_ms": 175.08519020002495,
+        "fps": 6.448437443023464
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 59.55904550000923,
+        "depth_ms": 34.313978000000134,
+        "scale_align_ms": 3.3462010001130693,
+        "splat_ms": 8.005717500054743,
+        "front_ref_ms": 4.483319999962987,
+        "refiner_ms": 33.635045999972135,
+        "overlay_ms": 1.096817999950872
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 59.40035299977353,
+        "depth_ms": 105.53942150022522,
+        "scale_align_ms": 3.3850509998956113
+      }
+    },
+    {
+      "scene": "055",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 224.2404334999719,
+        "p95_ms": 228.49182720003682,
+        "fps": 4.459499049265463
+      },
+      "reality_336_compiled": {
+        "median_ms": 153.4949020001477,
+        "p95_ms": 169.2092754000896,
+        "fps": 6.514874350674121
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 58.18145150010423,
+        "depth_ms": 34.312204999878304,
+        "scale_align_ms": 3.3509405000131665,
+        "splat_ms": 8.016184000098292,
+        "front_ref_ms": 4.546273499954623,
+        "refiner_ms": 33.70598649985368,
+        "overlay_ms": 1.0803924999436276
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 58.2114865001131,
+        "depth_ms": 105.57873850007127,
+        "scale_align_ms": 3.432575500028179
+      }
+    },
+    {
+      "scene": "065",
+      "frames_measured": 60,
+      "reality_392_eager": {
+        "median_ms": 224.3210654999075,
+        "p95_ms": 232.41403524987163,
+        "fps": 4.457896086448521
+      },
+      "reality_336_compiled": {
+        "median_ms": 153.57057549999809,
+        "p95_ms": 161.73720859983405,
+        "fps": 6.511664078513611
+      },
+      "reality_336_compiled_breakdown_ms": {
+        "jpeg_decode_cpu_ms": 58.11594199985848,
+        "depth_ms": 34.35003699974004,
+        "scale_align_ms": 3.413125000179207,
+        "splat_ms": 7.982636999940951,
+        "front_ref_ms": 4.490350999958537,
+        "refiner_ms": 33.605680000164284,
+        "overlay_ms": 1.1118124998574785
+      },
+      "reality_392_prepare_ms": {
+        "jpeg_decode_cpu_ms": 58.431634500038854,
+        "depth_ms": 105.53771100012455,
+        "scale_align_ms": 3.363183000146819
+      }
+    }
+  ],
+  "macro_average": {
+    "reality_392_eager": {
+      "median_ms": 224.50819306247638,
+      "p95_ms": 425.20252669997944,
+      "fps": 4.454193142521134
+    },
+    "reality_336_compiled": {
+      "median_ms": 154.16339662498757,
+      "p95_ms": 172.06478756247674,
+      "fps": 6.48673640459104
+    },
+    "reality_336_compiled_breakdown_ms": {
+      "jpeg_decode_cpu_ms": 58.55235250000135,
+      "depth_ms": 34.326729499959185,
+      "scale_align_ms": 3.3878240625355716,
+      "splat_ms": 7.998672687534736,
+      "front_ref_ms": 4.487842812494591,
+      "refiner_ms": 33.6290038124929,
+      "overlay_ms": 1.0755452499751073
+    }
+  },
+  "scope": "60 steady-state native-JPEG frames after 8-frame warmup per scene; includes JPEG decode+resize, depth, scale alignment, 9-ts history splat, live front-ref TAESD encode, fused compiled 1-step refiner, and OpenCV ego overlay."
+}

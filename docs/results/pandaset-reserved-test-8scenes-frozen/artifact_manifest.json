@@ -1,0 +1,112 @@
+{
+  "files": {
+    "backend.json": {
+      "bytes": 134,
+      "sha256": "01e8fed5ba2e8c9f38a2709a88c4e235eb49a36f9494dc86d41f7f83ccd69984"
+    },
+    "data_receipt.json": {
+      "bytes": 1012,
+      "sha256": "89304a7988826fc3ef632eaa415d6e111b413327d2a79742d9a159a3c8df4193"
+    },
+    "evaluation_8scenes.json": {
+      "bytes": 14594,
+      "sha256": "0902c9bb77d5820d97714d3b36ff2b646be6b28ab943465d13c7cdd25638e2d3"
+    },
+    "hero_051_test_4panel_ego.png": {
+      "bytes": 1024293,
+      "sha256": "5b44ed5d3a5f24dcd269b661bcebb51c530a7138303af664764fbe31f1e5072b"
+    },
+    "hero_065_test_4panel_ego.png": {
+      "bytes": 901374,
+      "sha256": "9b0c31c1d35986ab3ebfbac72a8317993b73b7806b6aa652ab3c03aa3b93d8cf"
+    },
+    "latency_8scenes.json": {
+      "bytes": 8062,
+      "sha256": "71f1d655039cd5d0472dc4b202a0f9b951708879a695a00a3bc77784362307bc"
+    },
+    "orbit_051_comic_v2_test.gif": {
+      "bytes": 9328259,
+      "sha256": "f28f047e1a74cf9aa7bca10caf5044297cd42a61fd9165c4d090b1a5b7045f7e"
+    },
+    "orbit_051_comic_v2_test_angles.png": {
+      "bytes": 1391948,
+      "sha256": "845c5b2512fd613afb66eea5bc1c5df4ed23be3a5896c083bb3e27513a493fad"
+    },
+    "orbit_051_reality_v4_test.gif": {
+      "bytes": 9254906,
+      "sha256": "5da55205216b80c2fe5630486fa13df6b20e96bb75183a9d8418c82720a286b3"
+    },
+    "orbit_051_reality_v4_test_angles.png": {
+      "bytes": 1273011,
+      "sha256": "dbedf211ecfa40e9d386820c4d802a65ec8de1efad7398ac73ff55799bdde2e8"
+    },
+    "orbit_051_ukiyoe_v2_test.gif": {
+      "bytes": 9535787,
+      "sha256": "f6339d4b3998d8a1bf9266d9fddc086a017deaf77ccebddf358904271297dee2"
+    },
+    "orbit_051_ukiyoe_v2_test_angles.png": {
+      "bytes": 1460914,
+      "sha256": "b4e46291424fa275220aed9cd14c884e1fbee357f2fd1fc4c066ae03bd0f571e"
+    },
+    "orbit_065_comic_v2_test.gif": {
+      "bytes": 8186344,
+      "sha256": "68fc058b6a841ecaf6ad06545e82933b5ed18b22c853ee24b319e78964ea4213"
+    },
+    "orbit_065_comic_v2_test_angles.png": {
+      "bytes": 1152928,
+      "sha256": "ac3168c0ce0866c219c72fd5069ecd1af5dcbc37f61cf8151a8f30a736f7ab7e"
+    },
+    "orbit_065_reality_v4_test.gif": {
+      "bytes": 8120929,
+      "sha256": "65b9430a8fc2a11dd0ad74971c011c6e0866bc7e70831b1c1092aaf6ed89a0a0"
+    },
+    "orbit_065_reality_v4_test_angles.png": {
+      "bytes": 1046085,
+      "sha256": "d2062e1a71b447fad7911774fd14f9813c09c34a99fdde118629d60785488328"
+    },
+    "orbit_065_ukiyoe_v2_test.gif": {
+      "bytes": 9636714,
+      "sha256": "d393a9d7525462d823449625e3c5ac9dd57fa7ab67e29ab7cfea5447a17627b6"
+    },
+    "orbit_065_ukiyoe_v2_test_angles.png": {
+      "bytes": 1327112,
+      "sha256": "90f1d5968bddfa0581939525f2279cbdccfcf0d60a363f72c847d6247cf2d7d8"
+    },
+    "progress.json": {
+      "bytes": 51,
+      "sha256": "f0b1eea9e7326534f373727a52a861d31124e36c04b919e71e54817221ae05b8"
+    },
+    "run_config.json": {
+      "bytes": 2224,
+      "sha256": "171ac9a604058d197248b91c0ccc0e6700c14ec50fb69dba3974987dd42b756e"
+    },
+    "selection_receipt.json": {
+      "bytes": 959,
+      "sha256": "1bf0d07682645e146153c8219ac0273d2787b2d0e77ca4f7796404ffce7998f8"
+    },
+    "summary.json": {
+      "bytes": 210,
+      "sha256": "7a4f964cdef401f1f9ec69999259e122b6ab9ddc13aff6e858562572c82ca929"
+    },
+    "test_8scenes_orbits_5yaw.png": {
+      "bytes": 9633491,
+      "sha256": "0d0c9d21a47e5833fa65dd55fd9dbe6c0999ceb81f9a2a4a0c2b65ef7adb871e"
+    },
+    "test_8scenes_overview_frame55.png": {
+      "bytes": 10732502,
+      "sha256": "03054336d01b44c1f07ee1481a5f78167e5477731beb97e41d7c70777ccdbe42"
+    },
+    "unreality_051_test_4panel_ego.gif": {
+      "bytes": 33149107,
+      "sha256": "1ba53f22c3e58a45f36a03b9899726271df34a28c70e863d0c25f722c265cf24"
+    },
+    "unreality_065_test_4panel_ego.gif": {
+      "bytes": 30641262,
+      "sha256": "6ed4530061922b8b33831bd5c8da9e82dbe682512b48d6aac0cf5b5af3bb7368"
+    },
+    "worker.log": {
+      "bytes": 9367,
+      "sha256": "e7c810e5dafb20ab4325e08ddaadedfee57799e29d509c793d7d9f5d16576063"
+    }
+  }
+}

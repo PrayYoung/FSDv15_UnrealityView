@@ -1,0 +1,12 @@
+{
+  "backend": "colab",
+  "source_commit": "ec4f63f46601a0fa40c057a41a691a68cdfba01d",
+  "classification": "SUCCESS",
+  "gpu": "L4",
+  "released_verified": true,
+  "returned_bytes": 146255284,
+  "verification": {
+    "complete": true,
+    "visual_review_required": true
+  }
+}
