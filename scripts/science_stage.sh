@@ -12,6 +12,14 @@ case "$1" in
     script=scripts/benchmark_native_camera_ingest.py
     ;;
   style_distill_v2) script=scripts/train_style_distill_lora_v2.py ;;
+  reserved_test_8scenes)
+    uv pip install --python .venv/bin/python "fsspec[http]>=2024.10,<2027"
+    mkdir -p outputs/science_return
+    exec .venv/bin/python scripts/evaluate_reserved_test_8scenes.py \
+      --adapter inputs/model_adapter.safetensors \
+      --styles-dir inputs/styles \
+      --output outputs/science_return
+    ;;
   *) exit 2 ;;
 esac
 mkdir -p outputs/science_return

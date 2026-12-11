@@ -1,4 +1,5 @@
 """Native full-resolution JPEG camera ingest and sync-free depth orbit frontend."""
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import cv2
@@ -6,6 +7,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from unrealityview.demo.depth_benchmark import graph_connected
 from unrealityview.demo.ego_car import orbit_camera
 from unrealityview.demo.orbit import ego_pose, past_point_mask
 from unrealityview.explicit3d.preprocess import preprocess_rgb
@@ -86,6 +88,7 @@ class NativeOrbitFrontend:
         device=None,
         match_cache_window=True,
         workers=6,
+        record_diagnostics=False,
     ):
         self.depth = depth_model
         self.jpeg_frames = jpeg_frames
@@ -93,12 +96,17 @@ class NativeOrbitFrontend:
         self.size = int(size)
         self.flying_pixel_max_log_diff = flying_pixel_max_log_diff
         self.match_cache_window = bool(match_cache_window)
+        self.record_diagnostics = bool(record_diagnostics)
         self.device = torch.device(device) if device is not None else torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         self._poses_all = torch.as_tensor(camera_to_world, device=self.device, dtype=torch.float32)
         self._front_cpu = np.asarray(camera_to_world[:, 0], dtype=np.float64)
         self._target_w2c_cpu = np.asarray(target_to_world, dtype=np.float64)
         self._target_k_all = torch.as_tensor(target_intrinsics, device=self.device, dtype=torch.float32)
         self.world_cache = {}
+        self.stage_timings = []
+        self.graphs = []
+        self.last_pixel_masks = None
+        self.last_splat_ms = None
         self._pool = ThreadPoolExecutor(max_workers=workers) if workers > 1 else None
 
     def close(self):
@@ -113,16 +121,21 @@ class NativeOrbitFrontend:
     def prepare(self, native_idx):
         if native_idx in self.world_cache:
             return
+        t0 = time.perf_counter() if self.record_diagnostics else 0.0
         depth_np, splat_np, k_np, front_np = decode_and_resize_jpegs(
             self.jpeg_frames[native_idx],
             self.native_ks,
             executor=self._pool,
         )
+        t1 = time.perf_counter() if self.record_diagnostics else 0.0
         depth_rgb = torch.from_numpy(depth_np).to(self.device, dtype=torch.float32) / 255.0
         splat_rgb = torch.from_numpy(splat_np).to(self.device, dtype=torch.float32) / 255.0
         front_ref = torch.from_numpy(front_np).to(self.device, dtype=torch.float32).permute(2, 0, 1)[None] / 255.0
         k = torch.from_numpy(k_np).to(self.device, dtype=torch.float32)
         poses = self._poses_all[native_idx]
+        if self.record_diagnostics and self.device.type == 'cuda':
+            torch.cuda.synchronize()
+        t_d0 = time.perf_counter() if self.record_diagnostics else 0.0
         batch = preprocess_rgb(depth_rgb, self.size)
         if self.device.type == 'cuda':
             with torch.autocast('cuda', dtype=torch.float16):
@@ -130,9 +143,26 @@ class NativeOrbitFrontend:
         else:
             raw = self.depth(batch)
         depth = F.interpolate(raw.float()[:, None], (160, 256), mode='bilinear', align_corners=True)[:, 0]
+        if self.record_diagnostics and self.device.type == 'cuda':
+            torch.cuda.synchronize()
+        t_d1 = time.perf_counter() if self.record_diagnostics else 0.0
         if not torch.isfinite(depth).all():
             raise ValueError('Nonfinite native metric depth')
-        aligned, _, _ = align_camera_scales_fast(depth, k, poses, record_edges=False)
+        aligned, _, edges = align_camera_scales_fast(depth, k, poses, record_edges=self.record_diagnostics)
+        if self.record_diagnostics and self.device.type == 'cuda':
+            torch.cuda.synchronize()
+        t_s1 = time.perf_counter() if self.record_diagnostics else 0.0
+        if self.record_diagnostics:
+            self.stage_timings.append(
+                dict(
+                    native_idx=native_idx,
+                    jpeg_decode_cpu_ms=(t1 - t0) * 1000.0,
+                    depth_ms=(t_d1 - t_d0) * 1000.0,
+                    scale_align_ms=(t_s1 - t_d1) * 1000.0,
+                )
+            )
+            if edges is not None:
+                self.graphs.append(graph_connected(len(k), edges))
         valid = torch.isfinite(aligned) & (aligned > 0.05) & (aligned < 120.0)
         if self.flying_pixel_max_log_diff is not None:
             valid = valid & filter_flying_pixels(aligned, self.flying_pixel_max_log_diff)
@@ -151,6 +181,9 @@ class NativeOrbitFrontend:
         start_j = max(min_hist, native_idx - 8) if history else native_idx
         for j in range(start_j, native_idx + 1):
             self.prepare(j)
+        if self.record_diagnostics and self.device.type == 'cuda':
+            torch.cuda.synchronize()
+        t_sp0 = time.perf_counter() if self.record_diagnostics else 0.0
         indices = [native_idx] + (list(range(native_idx - 1, start_j - 1, -1)) if history else [])
         colors_seq = torch.stack([self.world_cache[j][0] for j in indices], dim=0)
         points_seq = torch.stack([self.world_cache[j][1] for j in indices], dim=0)
@@ -171,6 +204,11 @@ class NativeOrbitFrontend:
         mask[313:] = False
         observed[:6] = False
         observed[313:] = False
+        if self.record_diagnostics:
+            if self.device.type == 'cuda':
+                torch.cuda.synchronize()
+            self.last_splat_ms = (time.perf_counter() - t_sp0) * 1000.0
+            self.last_pixel_masks = (observed.detach().clone(), mask.detach().clone())
         for old in list(self.world_cache):
             if old < native_idx - 8:
                 del self.world_cache[old]

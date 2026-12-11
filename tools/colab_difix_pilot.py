@@ -41,7 +41,7 @@ def prepare(repo,resume=None,make_parts=True,backend='colab',allowed_splits=('tr
     stage=Path(tempfile.mkdtemp(prefix='unrealityview-colab-',dir='/private/tmp'));files={};cache_bytes=0
     tracked=subprocess.check_output(['git','-C',str(repo),'ls-files','-z'],text=True).split('\0')
     for name in tracked:
-        if not name or not (name.startswith(('src/','scripts/','tools/','configs/')) or name in ('pyproject.toml','LICENSE','docs/results/pandaset-hybrid-p25-flying-512/evaluation.json','docs/results/pandaset-hybrid-p25-flying-512-v2/evaluation.json','docs/results/pandaset-difix-taesd-flying-512/vast-resume300/evaluation.json')):continue
+        if not name or not (name.startswith(('src/','scripts/','tools/','configs/')) or name in ('pyproject.toml','LICENSE','docs/RESERVED_TEST_EVAL_PROTOCOL.md','docs/results/pandaset-hybrid-p25-flying-512/evaluation.json','docs/results/pandaset-hybrid-p25-flying-512-v2/evaluation.json','docs/results/pandaset-difix-taesd-flying-512/vast-resume300/evaluation.json')):continue
         source=repo/name;target=stage/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
         files[name]=dict(bytes=source.stat().st_size,sha256=sha(source))
     selection=json.loads((repo/'configs/flying_export_selection.json').read_text())
@@ -57,7 +57,7 @@ def prepare(repo,resume=None,make_parts=True,backend='colab',allowed_splits=('tr
             if not source.is_file():raise ValueError('Missing resume artifact: '+name)
             target=stage/'inputs/resume'/name;target.parent.mkdir(parents=True,exist_ok=True);os.link(source,target)
             files[str(target.relative_to(stage))]=dict(bytes=source.stat().st_size,sha256=sha(source))
-    expected_bytes=90985832 if tuple(allowed_splits)==('val',) else 549583822
+    expected_bytes=0 if tuple(allowed_splits)==() else (90985832 if tuple(allowed_splits)==('val',) else 549583822)
     if cache_bytes!=expected_bytes:raise ValueError('Unexpected frozen cache transfer size')
     commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
     atomic_json(stage/'SOURCE_MANIFEST.json',dict(source_commit=commit,backend=backend,files=files,cache_upload_bytes=cache_bytes))

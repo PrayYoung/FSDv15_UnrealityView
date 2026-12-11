@@ -60,7 +60,7 @@ def main():
                 ('reality_v4',['.venv/bin/python','scripts/benchmark_reality_v4.py','--cache','inputs/flying_scenes','--adapter','inputs/model_adapter.safetensors','--output','outputs/reality_painter_return/reality_v4']),
                 ('painter',['.venv/bin/python','scripts/train_painter_lora.py','--cache','inputs/flying_scenes','--adapter','inputs/model_adapter.safetensors','--output','outputs/reality_painter_return/painter'])]
             if SCIENCE_KIND:
-                if SCIENCE_KIND not in ('painter_v2','depth_accel','depth_accel_v2','style_distill_v1','native_ingest_v1','style_distill_v2'):raise ValueError('Unknown science campaign')
+                if SCIENCE_KIND not in ('painter_v2','depth_accel','depth_accel_v2','style_distill_v1','native_ingest_v1','style_distill_v2','reserved_test_8scenes'):raise ValueError('Unknown science campaign')
                 stages=[('setup',['bash','scripts/demo_setup.sh']),(SCIENCE_KIND,['bash','scripts/science_stage.sh',SCIENCE_KIND])]
             for stage,command in stages:
                 remaining=limit-(time.monotonic()-started)

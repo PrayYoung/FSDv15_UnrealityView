@@ -82,6 +82,26 @@ SPECS = {
             'src/unrealityview/demo/controlnet.py',
         ),
     ),
+    'reserved_test_8scenes': dict(
+        result='docs/results/pandaset-reserved-test-8scenes-frozen',
+        units=3.0,
+        colab_max_seconds=3600,
+        vast_cap_usd=0.45,
+        vast_max_seconds=3300,
+        split=(),
+        required_files=(
+            'docs/RESERVED_TEST_EVAL_PROTOCOL.md',
+            'scripts/evaluate_reserved_test_8scenes.py',
+            'src/unrealityview/demo/native_ingest.py',
+        ),
+    ),
+}
+
+FROZEN_STYLE_SHA256 = {
+    'comic_lora.safetensors': 'cdf15e1d9435d845af4c6ad6ed64f58b9fd94999762f9675dd5e91fe5261c8c9',
+    'ukiyoe_lora.safetensors': '41980acb3f661034371aed730efefca1847b800726a0c0e66f306319a527cf8e',
+    'comic_prompt.safetensors': 'b14d99dbbebf08b5fac61466740d06447432c95741426a5239a97b1bae950c0d',
+    'ukiyoe_prompt.safetensors': '0a43e1cf6cf98892eeb27bde48bfbaf8c3211be593823b0116a9fce91dc29418',
 }
 
 
@@ -98,6 +118,7 @@ def stage_campaign(repo, kind, backend='colab'):
     adapter = Path(prior['result_dir']) / 'best_val_ema.safetensors'
     if sha(adapter) != '8430d14b59756f9fef987188d31e8b1f215b8f5bc2a04f798e373c843397c7d8':
         raise ValueError('Wrong frozen Reality adapter checksum')
+    (root / 'inputs').mkdir(parents=True, exist_ok=True)
     os.link(adapter, root / 'inputs/model_adapter.safetensors')
     atomic_json(
         root / 'inputs/checkpoint_selection.json',
@@ -110,6 +131,17 @@ def stage_campaign(repo, kind, backend='colab'):
         ),
     )
     extra = ['inputs/model_adapter.safetensors', 'inputs/checkpoint_selection.json']
+
+    if kind == 'reserved_test_8scenes':
+        style_dir = repo / '.private/flying_style_adapters'
+        for fname, expected_sha in FROZEN_STYLE_SHA256.items():
+            src = style_dir / fname
+            if not src.is_file() or sha(src) != expected_sha:
+                raise ValueError(f'Frozen style artifact mismatch: {fname}')
+            dst = root / 'inputs/styles' / fname
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            os.link(src, dst)
+            extra.append(str(dst.relative_to(root)))
 
     if kind in ('style_distill_v1', 'style_distill_v2'):
         baselines = {
@@ -191,6 +223,18 @@ def verify_campaign(root, kind):
                 check_gif(root / f'unreality_{scene}_distill_v2_4panel{suffix}.gif', (1024, 640))
             for name in ('comic', 'ukiyoe'):
                 check_gif(root / f'orbit_{scene}_{name}_distill_v2.gif', (512, 320))
+    elif kind == 'reserved_test_8scenes':
+        if s['training_updates'] != 0 or s['scenes_evaluated'] != 8 or s['unseen_frames_evaluated'] != 544:
+            raise ValueError('Wrong reserved 8-scene evaluation scope')
+        for name in ('evaluation_8scenes.json', 'latency_8scenes.json', 'selection_receipt.json', 'test_8scenes_overview_frame55.png', 'test_8scenes_orbits_5yaw.png'):
+            if not (root / name).exists():
+                raise ValueError('Missing reserved test evidence: ' + name)
+        sel = json.loads((root / 'selection_receipt.json').read_text())
+        for key in ('brightest_day', 'darkest_night'):
+            sc = sel[key]['scene']
+            check_gif(root / f'unreality_{sc}_test_4panel_ego.gif', (1024, 640))
+            for mode in ('reality_v4', 'comic_v2', 'ukiyoe_v2'):
+                check_gif(root / f'orbit_{sc}_{mode}_test.gif', (512, 320))
     else:
         if s['completed_training_updates'] != 800 or s['updates_per_style'] != 400:
             raise ValueError('Wrong distill training scope')
@@ -237,13 +281,18 @@ def publish_campaign(repo, root, s):
         'style_distill_v1': 'Paired ControlNet-distilled single-pass style LoRAs',
         'native_ingest_v1': 'Native 1920x1080 JPEG camera ingest vs 256x160 TAESD proxy',
         'style_distill_v2': 'Conv+Linear dual-view ControlNet-distilled single-pass style LoRAs v2',
+        'reserved_test_8scenes': 'Strictly frozen 8-scene reserved test evaluation (544 unseen frames)',
     }
     title = titles[kind]
     hw_note = f"GPU **{s.get('gpu')}** ({s.get('backend')})."
     scope_note = (
         'Only validation scenes (`047`, `074`) were fetched ephemerally in RAM via HTTP Range (zero JPEGs persisted, zero reserved test scenes accessed) along with the compact val cache and sharp step-700 Reality adapter.'
         if kind == 'native_ingest_v1'
-        else 'Only existing compact train/val caches (`047`/`074` or `10 train + 2 val`) and the sharp step-700 Reality adapter were used. No native PandaSet archives, reserved test scenes, or prior-result modifications.'
+        else (
+            'Evaluates all 8 reserved test scenes (`001, 005, 008, 020, 035, 051, 055, 065`, 544 unseen frames) strictly frozen with zero tuning via ephemeral native-JPEG RAM streaming; no offline 3DGS teacher is fitted on test scenes.'
+            if kind == 'reserved_test_8scenes'
+            else 'Only existing compact train/val caches (`047`/`074` or `10 train + 2 val`) and the sharp step-700 Reality adapter were used. No native PandaSet archives, reserved test scenes, or prior-result modifications.'
+        )
     )
     lines = [
         f'# {title}',
@@ -259,7 +308,8 @@ def publish_campaign(repo, root, s):
         lines += [f'![{p.stem}]({p.name})', '']
     for p in sorted(destination.glob('*.gif')):
         lines += [f'![{p.stem}]({p.name})', '']
-    lines += ['[Frozen protocol](../../NEXT_CAMPAIGNS_PROTOCOL.md)', '']
+    proto_file = 'RESERVED_TEST_EVAL_PROTOCOL.md' if kind == 'reserved_test_8scenes' else 'NEXT_CAMPAIGNS_PROTOCOL.md'
+    lines += [f'[Frozen protocol](../../{proto_file})', '']
     (destination / 'README.md').write_text('\n'.join(lines))
 
     analysis = [
@@ -268,7 +318,7 @@ def publish_campaign(repo, root, s):
         f'Verification: `{verification}`. Visual inspection is still required before promoting any default.',
         '',
     ]
-    for name in (('summary.json',) if kind in ('depth_accel_v2', 'native_ingest_v1') else ('cuda_preflight.json', 'summary.json')):
+    for name in (('summary.json',) if kind in ('depth_accel_v2', 'native_ingest_v1', 'reserved_test_8scenes') else ('cuda_preflight.json', 'summary.json')):
         p = root / name
         if p.exists():
             data = json.loads(p.read_text())
@@ -389,6 +439,57 @@ def publish_campaign(repo, root, s):
                     f"| {sc['scene']} | {arm_name} | {row['psnr_db']:.2f} | {row['vgg']:.4f} | {row['hole_l1']:.4f} |"
                 )
         analysis.append('')
+
+    if (root / 'evaluation_8scenes.json').exists() and (root / 'latency_8scenes.json').exists():
+        ev8 = json.loads((root / 'evaluation_8scenes.json').read_text())
+        lat8 = json.loads((root / 'latency_8scenes.json').read_text())
+        sel = json.loads((root / 'selection_receipt.json').read_text())
+        analysis += [
+            '## Reserved 8-scene out-of-sample evaluation (544 unseen frames, zero 3DGS teacher)',
+            '',
+            f"Programmatic highlight selection (`mean_front_camera_luminance`): brightest day `{sel['brightest_day']['scene']}` ({sel['brightest_day']['mean_luma']:.4f}), darkest night `{sel['darkest_night']['scene']}` ({sel['darkest_night']['mean_luma']:.4f}).",
+            '',
+            '| Scene | Luma | ObsRatio | HoleRatio | ConnFrac | Obs PSNR | Obs L1 | R-392 Delta | R-336 Delta | Comic VGG / Delta | Ukiyo-e VGG / Delta |',
+            '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |',
+        ]
+        for sc in ev8.get('scenes', []):
+            g = sc['geometry_coverage']
+            ob = sc['observed_real_pixel_fidelity']
+            tm = sc['temporal']
+            st = sc['style_vs_reality']
+            analysis.append(
+                f"| {sc['scene']} | {g['mean_front_camera_luminance']:.3f} | {g['rough_observed_ratio']:.3f} | {g['hole_ratio']:.3f} | {g['scale_align_connected_frac']:.3f} | "
+                f"{ob['psnr_db']:.2f} | {ob['l1']:.4f} | {tm['reality_392_eager']['frame_delta_l1']:.4f} | {tm['reality_336_compiled']['frame_delta_l1']:.4f} | "
+                f"{st['comic_v2_a1']['vgg_content_vs_reality']:.3f} / {tm['comic_v2_a1']['frame_delta_l1']:.4f} | "
+                f"{st['ukiyoe_v2_a1']['vgg_content_vs_reality']:.3f} / {tm['ukiyoe_v2_a1']['frame_delta_l1']:.4f} |"
+            )
+        m = ev8['macro_average']
+        analysis += [
+            f"| **Macro avg (8)** | **{m['geometry_coverage']['mean_front_camera_luminance']:.3f}** | **{m['geometry_coverage']['rough_observed_ratio']:.3f}** | **{m['geometry_coverage']['hole_ratio']:.3f}** | **{m['geometry_coverage']['scale_align_connected_frac']:.3f}** | "
+            f"**{m['observed_real_pixel_fidelity']['psnr_db']:.2f}** | **{m['observed_real_pixel_fidelity']['l1']:.4f}** | **{m['temporal']['reality_392_eager']['frame_delta_l1']:.4f}** | **{m['temporal']['reality_336_compiled']['frame_delta_l1']:.4f}** | "
+            f"**{m['style_vs_reality']['comic_v2_a1']['vgg_content_vs_reality']:.3f} / {m['temporal']['comic_v2_a1']['frame_delta_l1']:.4f}** | "
+            f"**{m['style_vs_reality']['ukiyoe_v2_a1']['vgg_content_vs_reality']:.3f} / {m['temporal']['ukiyoe_v2_a1']['frame_delta_l1']:.4f}** |",
+            '',
+            '## Reserved 8-scene native-JPEG synchronized latency (60 steady-state frames)',
+            '',
+            '| Scene | R-392 Eager ms (FPS) | R-336 Compiled ms (FPS) | JPEG decode ms | Depth ms | Scale align ms | Splat ms | Front ref ms | Refiner ms | Overlay ms |',
+            '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+        ]
+        for sc in lat8.get('scenes', []):
+            b = sc['reality_336_compiled_breakdown_ms']
+            r1 = sc['reality_392_eager']
+            r2 = sc['reality_336_compiled']
+            analysis.append(
+                f"| {sc['scene']} | {r1['median_ms']:.1f} ({r1['fps']:.2f}) | {r2['median_ms']:.1f} ({r2['fps']:.2f}) | "
+                f"{b['jpeg_decode_cpu_ms']:.1f} | {b['depth_ms']:.1f} | {b['scale_align_ms']:.1f} | {b['splat_ms']:.1f} | {b['front_ref_ms']:.1f} | {b['refiner_ms']:.1f} | {b['overlay_ms']:.1f} |"
+            )
+        lm = lat8['macro_average']
+        lb = lm['reality_336_compiled_breakdown_ms']
+        analysis += [
+            f"| **Macro avg (8)** | **{lm['reality_392_eager']['median_ms']:.1f} ({lm['reality_392_eager']['fps']:.2f})** | **{lm['reality_336_compiled']['median_ms']:.1f} ({lm['reality_336_compiled']['fps']:.2f})** | "
+            f"**{lb['jpeg_decode_cpu_ms']:.1f}** | **{lb['depth_ms']:.1f}** | **{lb['scale_align_ms']:.1f}** | **{lb['splat_ms']:.1f}** | **{lb['front_ref_ms']:.1f}** | **{lb['refiner_ms']:.1f}** | **{lb['overlay_ms']:.1f}** |",
+            '',
+        ]
 
     (destination / 'ANALYSIS.md').write_text('\n'.join(analysis))
     verify_v1(repo, s['baseline_files'])
